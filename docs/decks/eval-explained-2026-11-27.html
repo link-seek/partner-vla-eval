@@ -277,36 +277,37 @@
     <div class="chapter-no">02</div>
     <div class="eyebrow">Chapter 02 · 通用评价方法</div>
     <h1>从论文提炼七步评价法</h1>
-    <p class="lead">定义问题 → 设计变量 → 基线 → 多考场 → 统计 → 失败分析 → 结论边界。</p>
-    <div class="chip-row"><span class="chip">研究问题</span><span class="chip">实验矩阵</span><span class="chip">基线/消融</span><span class="chip">泛化</span><span class="chip">统计</span><span class="chip">失败分析</span><span class="chip">结论模板</span></div>
+    <p class="lead">定义问题 → 设计变量 → 选基线 → 多考场 → 指标与统计 → 失败分析 → 结论边界。</p>
+    <div class="chip-row"><span class="chip">研究问题</span><span class="chip">实验矩阵</span><span class="chip">基线/消融</span><span class="chip">泛化</span><span class="chip">指标与统计</span><span class="chip">失败分析</span><span class="chip">结论模板</span></div>
     <div class="foot"><span>11 第二章</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <section class="slide" data-screen-label="12 通用流程">
-    <div class="eyebrow">从论文提炼 · 通用评价流程 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
+  <section class="slide" data-screen-label="12 七步总览">
+    <div class="eyebrow">从论文提炼 · 七步总览 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
     <h2>评价一个模型，按这七步走</h2>
     <div class="flow" style="flex-wrap:wrap">
-      <div class="node"><b>1 问题</b><span>要证明什么？</span></div><div class="arr">→</div>
-      <div class="node"><b>2 变量</b><span>改什么、固定什么？</span></div><div class="arr">→</div>
-      <div class="node"><b>3 基线</b><span>和谁比？</span></div><div class="arr">→</div>
-      <div class="node"><b>4 考场</b><span>同分布/OOD/跨考场</span></div><div class="arr">→</div>
-      <div class="node"><b>5 指标</b><span>成功率之外还要什么？</span></div><div class="arr">→</div>
-      <div class="node"><b>6 统计</b><span>n/重复/区间/显著性</span></div><div class="arr">→</div>
-      <div class="node"><b>7 结论</b><span>证据、失败、边界</span></div>
+      <div class="node"><b>1 定义问题</b><span>要证明什么？<br/><span style="color:var(--primary)">13 页</span></span></div><div class="arr">→</div>
+      <div class="node"><b>2 设计变量</b><span>改什么、看什么<br/><span style="color:var(--primary)">14–15 页</span></span></div><div class="arr">→</div>
+      <div class="node"><b>3 选基线</b><span>和谁比？<br/><span style="color:var(--primary)">16 页</span></span></div><div class="arr">→</div>
+      <div class="node"><b>4 多考场</b><span>同分布/OOD/跨考场<br/><span style="color:var(--primary)">17 页</span></span></div><div class="arr">→</div>
+      <div class="node"><b>5 指标与统计</b><span>看什么数、稳不稳<br/><span style="color:var(--primary)">18 页</span></span></div><div class="arr">→</div>
+      <div class="node"><b>6 失败分析</b><span>错在哪、为什么<br/><span style="color:var(--primary)">19 页</span></span></div><div class="arr">→</div>
+      <div class="node"><b>7 结论边界</b><span>证据、能外推到哪<br/><span style="color:var(--primary)">20 页</span></span></div>
     </div>
     <div class="cols3">
       <div class="card"><div class="t">输入</div><div class="v">研究问题 + 模型/数据/方法/预算 + 基线</div></div>
       <div class="card"><div class="t">过程</div><div class="v">受控实验 + 多条件评测 + 原始证据留存</div></div>
       <div class="card good"><div class="t">输出</div><div class="v">能力画像 + 效应量 + 不确定性 + 失败模式 + 适用边界</div></div>
     </div>
+    <p class="sub" style="margin-top:4px">七步各占一页，第 2 步占两页（14–15）：先定改什么、看什么，再固定其余条件。</p>
     <p class="quote">论文不会问“怎么把 shell 跑完”，它们先问“什么实验能回答研究问题”。工程只是让实验可执行、可复现。</p>
     <div class="gloss"><b>名词解释</b>OOD = 分布外；效应量 = 差异有多大；显著性 = 差异是否超过随机噪声；边界 = 结论不能外推到哪里。</div>
-    <div class="foot"><span>12 通用流程</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>12 七步总览</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
   <!-- 10 -->
   <section class="slide" data-screen-label="13 定义问题">
-    <div class="eyebrow">方法 1 · 定义研究问题 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
+    <div class="eyebrow">第 1 步 · 定义问题 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
     <h2>先把“模型好不好”拆成可验证的问题</h2>
     <div class="cols3">
       <div class="card"><div class="t">能力</div><div class="v">零样本能不能操作？长程组合行不行？失败恢复呢？</div></div>
@@ -323,8 +324,8 @@
   </section>
 
   <!-- 11 -->
-  <section class="slide" data-screen-label="14 问题到变量">
-    <div class="eyebrow">方法 1 · 定义问题（续） <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
+  <section class="slide" data-screen-label="14 设计变量">
+    <div class="eyebrow">第 2 步 · 设计变量 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
     <h2>问题定了，还要说清“改什么、看什么”</h2>
     <table>
       <tr><th style="width:15%">问题类型</th><th style="width:45%">自变量：你主动改变什么</th><th>因变量：你看什么数</th></tr>
@@ -338,11 +339,11 @@
     <div class="formula">训练类（数据、方法）比“训练前 → 训练后”的增益；<br/>能力比绝对成功率，鲁棒性和泛化比掉分，效率比曲线。</div>
     <p class="sub" style="margin-top:10px">表里没出现的层——模型、预算、协议——这一页全部固定；下一页再把它们记成实验矩阵。</p>
     <div class="gloss"><b>名词解释</b>自变量 = 你主动改变的那一个因素；因变量 = 用来判断效果的那个数；其余固定 = 防止把别的因素算成效果。</div>
-    <div class="foot"><span>14 问题到变量</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>14 设计变量</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <section class="slide" data-screen-label="15 实验矩阵">
-    <div class="eyebrow">方法 2 · 实验矩阵 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
+  <section class="slide" data-screen-label="15 固定条件">
+    <div class="eyebrow">第 2 步（续）· 固定其余条件 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
     <h2>固定模型与预算，只让要研究的变量变化</h2>
     <table>
       <tr><th style="width:20%">层</th><th style="width:34%">固定/记录</th><th style="width:26%">可变化</th><th>为什么</th></tr>
@@ -355,12 +356,12 @@
     <p class="sub" style="margin-top:12px">上一页已经定下“改什么、看什么”；这一页把剩下的层固定住，并逐项记录。</p>
     <div class="formula">R01：ACT/DP × {50 clean, 50 clean+500 randomized} × {Easy, Hard} × 5 task<br/>= 40 格；每格 50 episode，共 2000 episode。<br/>主分析：ACT A→B、DP A→B 的训练增益；跨模型最终分只作单独参考表。</div>
     <div class="gloss"><b>名词解释</b>自变量 = 主动改变的因素；控制变量 = 保持不变的条件；算力预算 = 训练步数/GPU 小时/成本；训练增益 = 后−前。</div>
-    <div class="foot"><span>15 实验矩阵</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>15 固定条件</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
   <!-- 12 -->
   <section class="slide" data-screen-label="16 基线与消融">
-    <div class="eyebrow">方法 3 · 基线与消融 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
+    <div class="eyebrow">第 3 步 · 选基线 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
     <h2>没有参照，差异只是“看起来不同”</h2>
     <div class="cols">
       <div class="col"><h3>基线</h3><ul><li>官方 checkpoint</li><li>简单策略/随机动作</li><li>同模型不同条件</li><li>同任务历史最佳</li></ul></div>
@@ -373,7 +374,7 @@
 
   <!-- 13 -->
   <section class="slide" data-screen-label="17 多考场与泛化">
-    <div class="eyebrow">方法 4 · 多考场与泛化 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
+    <div class="eyebrow">第 4 步 · 多考场与泛化 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
     <h2>一个考场的高分，不等于模型有泛化能力</h2>
     <table><tr><th>评测域</th><th>怎么设计</th><th>能说明</th><th>不能说明</th></tr><tr><td>同分布</td><td>同任务/场景/数据口径</td><td>是否学会目标能力</td><td>换环境行不行</td></tr><tr><td>分布外 OOD</td><td>换物体/材质/光照/位姿</td><td>鲁棒性</td><td>跨本体一定行</td></tr><tr><td>跨考场</td><td>RoboTwin + LIBERO + …</td><td>能力迁移</td><td>合成一个总分</td></tr><tr><td>跨本体</td><td>不同关节/相机/动作</td><td>embodiment 泛化</td><td>adapter 无偏差</td></tr><tr><td>Sim2Real</td><td>仿真训练、真机测试</td><td>真实外部效度</td><td>仿真可替代真机</td></tr></table>
     <div class="formula">覆盖度 = 考了多少题；泛化 = 没见过的条件还能不能用。两者分开报告。</div>
@@ -382,9 +383,10 @@
   </section>
 
   <!-- 14 -->
-  <section class="slide" data-screen-label="18 统计与重复">
-    <div class="eyebrow">方法 5 · 统计与重复 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
+  <section class="slide" data-screen-label="18 指标与统计">
+    <div class="eyebrow">第 5 步 · 指标与统计 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
     <h2>论文用 seeds、区间和显著性，不靠一句“更高”</h2>
+    <p class="sub" style="margin:0 0 8px">指标 = 你看的数；统计 = 这个数稳不稳。论文的做法是：</p>
     <div class="cols3">
       <div class="card"><div class="t">样本量 n</div><div class="v">RoboTwin 100 rollouts/task；LIBERO 3 seeds；SimplerEnv 288 episodes。</div></div>
       <div class="card"><div class="t">不确定性</div><div class="v">LIBERO 报均值±标准误；CALVIN 用长程成功率分布；我们每格报 95% CI。</div></div>
@@ -393,13 +395,13 @@
       <div class="card"><div class="t">重复轮</div><div class="v">同配置 r2/r3，区分模型差异与运行方差。</div></div>
       <div class="card warn"><div class="t">表述</div><div class="v">“未观察到显著差异”不等于“证明没有差异”。</div></div>
     </div>
-    <div class="gloss"><b>名词解释</b>标准误 = 均值的不确定性；p-value = 在“没有差异”假设下看到当前结果的概率；macro-average = 每 task 先算再平均。</div>
-    <div class="foot"><span>18 统计与重复</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="gloss"><b>名词解释</b>指标 = 你看的数（成功率、完成度、耗时）；统计 = 这个数稳不稳；标准误 = 均值的不确定性；p-value = 在“没有差异”假设下看到当前结果的概率；macro-average = 每 task 先算再平均。</div>
+    <div class="foot"><span>18 指标与统计</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
   <!-- 15 -->
   <section class="slide" data-screen-label="19 失败分析">
-    <div class="eyebrow">方法 6 · 失败分析 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
+    <div class="eyebrow">第 6 步 · 失败分析 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
     <h2>论文靠失败模式解释分数，不只看平均值</h2>
     <div class="cols">
       <div class="col"><h3>量化</h3><ul><li>per-task 热力图与长尾</li><li>fail/error/timeout 分开</li><li>步数、耗时、重试分布</li><li>最难 task / 最坏种子</li></ul></div>
@@ -412,7 +414,7 @@
 
   <!-- 16 -->
   <section class="slide" data-screen-label="20 结论模板">
-    <div class="eyebrow">方法 7 · 结论模板 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
+    <div class="eyebrow">第 7 步 · 结论边界 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
     <h2>结论必须同时写清证据、条件和边界</h2>
     <div class="formula">在 [模型/权重] + [训练条件] + [考场/协议] + [资源] 下，<br/>相对 [基线]，[指标] 变化 [效应量 + 区间]；<br/>适用于 [范围]，不适用于 [未测条件]。</div>
     <div class="cols"><div class="card bad"><div class="t">不合格</div><div class="v">“ACT 比 DP 好。”<br/>“数据越多越好。”<br/>“这个模型泛化强。”</div></div><div class="card good"><div class="t">可检验</div><div class="v">“V100 fp32、同 40k 步、RoboTwin 5 task 下，数据 B 对 ACT Hard 成功率提升 X pp（95% CI …），对 DP 未观察到同样收益；不跨本体、不跨真机。”</div></div></div>
