@@ -156,11 +156,12 @@
       </div>
     </div>
     <div class="kpi-row">
-      <div class="kpi pri"><div class="n">+10.6pp</div><div class="l">RDT 平均提升<br/>领域随机化数据</div></div>
-      <div class="kpi pri"><div class="n">+8.8pp</div><div class="l">Pi0 平均提升<br/>领域随机化数据</div></div>
-      <div class="kpi ok"><div class="n">+33pp</div><div class="l">真机最复杂场景<br/>10 real + 1k synthetic</div></div>
-      <div class="kpi warn"><div class="n">40.3pp</div><div class="l">Pi0 Easy→Hard 下降<br/>鲁棒性仍是难题</div></div>
+      <div class="kpi pri"><div class="n">+10.6pp</div><div class="l">RDT 总提升<br/>预训练 14.8 → R2.0 25.4</div></div>
+      <div class="kpi ok"><div class="n">+8.8pp</div><div class="l">RDT 随机化净提升<br/>R1.0 16.6 → R2.0 25.4</div></div>
+      <div class="kpi pri"><div class="n">+8.8pp</div><div class="l">Pi0 总提升<br/>预训练 21.0 → R2.0 29.8</div></div>
+      <div class="kpi ok"><div class="n">+9.2pp</div><div class="l">Pi0 随机化净提升<br/>R1.0 20.6 → R2.0 29.8</div></div>
     </div>
+    <p class="sub" style="margin-top:12px"><strong>真机实验</strong>另有 +33pp：10 条 real demos vs 10 real + 1k synthetic，比较的是“纯真机数据”和“真机+合成数据”，不是上面的 R1.0/R2.0 对照。Pi0 从 Easy 到 Hard 仍下降 40.3pp，说明随机化数据提升明显，但没有消除鲁棒性差距。</p>
     <p class="quote">论文的做法是：<strong>让数据口径成为自变量，让 Easy/Hard 和真机场景成为检验泛化的因变量。</strong></p>
     <p class="small" style="margin-top:10px">来源：RoboTwin 2.0，arXiv:2506.18088，§4.3–4.5。</p>
     <div class="gloss"><b>名词解释</b>领域随机化 = 训练时主动改变光照/背景/位姿等；未见 task = 训练时没出现过的新题；因变量 = 你观察的结果指标。</div>
