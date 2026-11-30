@@ -326,37 +326,37 @@
   <!-- 11 -->
   <section class="slide" data-screen-label="14 设计变量">
     <div class="eyebrow">第 2 步 · 设计变量 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
-    <h2>问题定了，还要说清“改什么、看什么”</h2>
+    <h2>问题定了，还要说清：改什么、看什么、其余固定什么</h2>
     <table>
-      <tr><th style="width:15%">问题类型</th><th style="width:45%">自变量：你主动改变什么</th><th>因变量：你看什么数</th></tr>
-      <tr><td><strong>能力</strong></td><td>任务难度、子技能、干扰项、是否给示范</td><td>绝对成功率、子步骤完成率、失败模式</td></tr>
-      <tr><td><strong>数据</strong></td><td>数据量、多样性、来源</td><td>训练增益（pp）</td></tr>
-      <tr><td><strong>方法</strong></td><td>全参 vs LoRA、optimizer</td><td>同预算训练增益</td></tr>
-      <tr><td><strong>鲁棒性</strong></td><td>光照、纹理、位姿、物体</td><td>Hard 分、Easy→Hard 掉分</td></tr>
-      <tr><td><strong>泛化</strong></td><td>考场、本体、仿真→真机</td><td>跨域分数、跨域掉分</td></tr>
-      <tr><td><strong>效率</strong></td><td>预算、batch、推理频率</td><td>成功率—成本曲线、延迟</td></tr>
+      <tr><th style="width:13%">问题类型</th><th style="width:33%">自变量：你主动改变什么</th><th style="width:32%">因变量：你看什么数</th><th>其余固定</th></tr>
+      <tr><td><strong>能力</strong></td><td>任务难度、子技能、干扰项</td><td>绝对成功率、子步骤完成率</td><td>模型、预算、task 集、种子</td></tr>
+      <tr><td><strong>数据</strong></td><td>数据量、多样性、来源</td><td>训练增益（pp）</td><td>模型、方法、预算、协议</td></tr>
+      <tr><td><strong>方法</strong></td><td>全参 vs LoRA、optimizer</td><td>同预算训练增益</td><td>模型、数据、预算、协议</td></tr>
+      <tr><td><strong>鲁棒性</strong></td><td>光照、纹理、位姿、物体</td><td>Hard 分、Easy→Hard 掉分</td><td>模型、数据、预算、task 集</td></tr>
+      <tr><td><strong>泛化</strong></td><td>考场、本体、仿真→真机</td><td>跨域分数、跨域掉分</td><td>模型、数据、预算</td></tr>
+      <tr><td><strong>效率</strong></td><td>预算、batch、推理频率</td><td>成功率—成本曲线、延迟</td><td>模型、数据、task 集</td></tr>
     </table>
     <div class="formula">训练类（数据、方法）比“训练前 → 训练后”的增益；<br/>能力比绝对成功率，鲁棒性和泛化比掉分，效率比曲线。</div>
-    <p class="sub" style="margin-top:10px">表里没出现的层——模型、预算、协议——这一页全部固定；下一页再把它们记成实验矩阵。</p>
+    <p class="sub" style="margin-top:10px">每一行的“其余固定”不一样，但规则相同：只留一个自变量。下一页把其中一行变成可执行的矩阵。</p>
     <div class="gloss"><b>名词解释</b>自变量 = 你主动改变的那一个因素；因变量 = 用来判断效果的那个数；其余固定 = 防止把别的因素算成效果。</div>
     <div class="foot"><span>14 设计变量</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <section class="slide" data-screen-label="15 固定条件">
-    <div class="eyebrow">第 2 步（续）· 固定其余条件 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
-    <h2>固定模型与预算，只让要研究的变量变化</h2>
+  <section class="slide" data-screen-label="15 实验矩阵">
+    <div class="eyebrow">第 2 步（续）· 产出实验矩阵 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
+    <h2>设计变量的产出，是一张能直接跑的矩阵</h2>
     <table>
-      <tr><th style="width:20%">层</th><th style="width:34%">固定/记录</th><th style="width:26%">可变化</th><th>为什么</th></tr>
-      <tr><td>模型</td><td>模型族、训练前基线、checkpoint、动作空间</td><td>族内训练方案；跨模型另表</td><td>避免直接最终分排名</td></tr>
-      <tr><td>数据</td><td>来源、清洗、数量、任务分布</td><td>clean/randomized、50/550</td><td>回答数据价值</td></tr>
-      <tr><td>方法</td><td>ACT/DP、超参、seed、日志</td><td>全参/LoRA、optimizer</td><td>避免混淆归因</td></tr>
-      <tr><td>预算</td><td>优化步数、GPU 小时、精度</td><td>等步数/等成本</td><td>固定 epoch 会偏袒大数据</td></tr>
-      <tr><td>协议</td><td>task、Easy/Hard、种子、max_steps、n</td><td>不同考场/难度</td><td>保证可比</td></tr>
+      <tr><th style="width:14%">模型族</th><th style="width:36%">数据</th><th style="width:14%">Easy</th><th style="width:14%">Hard</th><th>task</th></tr>
+      <tr><td><strong>ACT</strong></td><td>A：50 clean</td><td>50 ep</td><td>50 ep</td><td>×5</td></tr>
+      <tr><td><strong>ACT</strong></td><td>B：50 + 500 randomized</td><td>50 ep</td><td>50 ep</td><td>×5</td></tr>
+      <tr><td><strong>DP</strong></td><td>A：50 clean</td><td>50 ep</td><td>50 ep</td><td>×5</td></tr>
+      <tr><td><strong>DP</strong></td><td>B：50 + 500 randomized</td><td>50 ep</td><td>50 ep</td><td>×5</td></tr>
     </table>
-    <p class="sub" style="margin-top:12px">上一页已经定下“改什么、看什么”；这一页把剩下的层固定住，并逐项记录。</p>
-    <div class="formula">R01：ACT/DP × {50 clean, 50 clean+500 randomized} × {Easy, Hard} × 5 task<br/>= 40 格；每格 50 episode，共 2000 episode。<br/>主分析：ACT A→B、DP A→B 的训练增益；跨模型最终分只作单独参考表。</div>
-    <div class="gloss"><b>名词解释</b>自变量 = 主动改变的因素；控制变量 = 保持不变的条件；算力预算 = 训练步数/GPU 小时/成本；训练增益 = 后−前。</div>
-    <div class="foot"><span>15 固定条件</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="formula">2 模型族 × 2 数据 × 2 难度 × 5 task = 40 格；每格 50 ep = 2000 ep</div>
+    <p class="sub" style="margin-top:10px">整张表只有“数据”在变：模型族各自内部固定，方法、预算、种子、评测栈全部固定。</p>
+    <p class="sub" style="margin-top:6px">预算固定 40k 优化步，不按 epoch：B 组数据多 11 倍，按 epoch 会比成算力。</p>
+    <div class="gloss"><b>名词解释</b>矩阵 = 所有条件组合；一格 = 一次实验；episode = 一次完整试跑；训练增益 = 训练后−训练前。</div>
+    <div class="foot"><span>15 实验矩阵</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
   <!-- 12 -->
