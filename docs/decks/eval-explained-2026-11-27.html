@@ -309,13 +309,14 @@
     <div class="cols3">
       <div class="card"><div class="t">能力</div><div class="v">零样本能不能操作？长程组合行不行？失败恢复呢？</div></div>
       <div class="card"><div class="t">数据</div><div class="v">50 vs 550 条、clean vs randomized，数据多样性值多少分？</div></div>
-      <div class="card"><div class="t">方法</div><div class="v">ACT vs DP、全参 vs LoRA，同预算谁更有效？</div></div>
+      <div class="card"><div class="t">方法</div><div class="v">同模型族内比较全参 vs LoRA；跨模型只比较同预算训练增益，不直接排名。</div></div>
       <div class="card"><div class="t">鲁棒性</div><div class="v">换光照、材质、位姿、物体后，性能掉多少？</div></div>
       <div class="card"><div class="t">泛化</div><div class="v">跨考场、跨本体、跨场景、仿真到真机，结论还成立吗？</div></div>
       <div class="card"><div class="t">效率</div><div class="v">成功率、延迟、训练成本、样本效率怎么权衡？</div></div>
     </div>
-    <div class="formula">问题模板：在 [条件] 下，模型 [M] 相对 [基线 B]，在 [任务/指标] 上表现如何，差异是否超过噪声？</div>
-    <div class="gloss"><b>名词解释</b>claim = 想证明的一句话；零样本 = 不在目标 task 上微调；样本效率 = 达到同样效果需要多少数据。</div>
+    <div class="formula">训练增益模板：固定 [模型族/训练前基线] + [预算] + [协议]，<br/>比较 [训练前] → [训练后] 的提升；<br/>跨模型只比较增益，不直接比较最终成功率。</div>
+    <p class="sub" style="margin-top:10px"><strong>R01 主比较</strong>：ACT-A→ACT-B、DP-A→DP-B；ACT-B vs DP-B 是另一张跨模型表，不能用来证明数据效果。</p>
+    <div class="gloss"><b>名词解释</b>训练增益 = 训练后−训练前；同预算 = 同步数或同 GPU 小时；跨模型增益 = 各自相对自己基线的提升量。</div>
     <div class="foot"><span>13 定义问题</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
@@ -325,14 +326,14 @@
     <h2>固定模型与预算，只让要研究的变量变化</h2>
     <table>
       <tr><th style="width:20%">层</th><th style="width:34%">固定/记录</th><th style="width:26%">可变化</th><th>为什么</th></tr>
-      <tr><td>模型</td><td>checkpoint、revision、架构、动作空间</td><td>不同基模</td><td>分清模型与权重</td></tr>
+      <tr><td>模型</td><td>模型族、训练前基线、checkpoint、动作空间</td><td>族内训练方案；跨模型另表</td><td>避免直接最终分排名</td></tr>
       <tr><td>数据</td><td>来源、清洗、数量、任务分布</td><td>clean/randomized、50/550</td><td>回答数据价值</td></tr>
       <tr><td>方法</td><td>ACT/DP、超参、seed、日志</td><td>全参/LoRA、optimizer</td><td>避免混淆归因</td></tr>
       <tr><td>预算</td><td>优化步数、GPU 小时、精度</td><td>等步数/等成本</td><td>固定 epoch 会偏袒大数据</td></tr>
       <tr><td>协议</td><td>task、Easy/Hard、种子、max_steps、n</td><td>不同考场/难度</td><td>保证可比</td></tr>
     </table>
-    <div class="formula">R01：ACT/DP × {50 clean, 50 clean+500 randomized} × {Easy, Hard} × 5 task<br/>= 40 格；每格 50 episode，共 2000 episode。</div>
-    <div class="gloss"><b>名词解释</b>自变量 = 主动改变的因素；控制变量 = 保持不变的条件；算力预算 = 训练步数/GPU 小时/成本。</div>
+    <div class="formula">R01：ACT/DP × {50 clean, 50 clean+500 randomized} × {Easy, Hard} × 5 task<br/>= 40 格；每格 50 episode，共 2000 episode。<br/>主分析：ACT A→B、DP A→B 的训练增益；跨模型最终分只作单独参考表。</div>
+    <div class="gloss"><b>名词解释</b>自变量 = 主动改变的因素；控制变量 = 保持不变的条件；算力预算 = 训练步数/GPU 小时/成本；训练增益 = 后−前。</div>
     <div class="foot"><span>14 实验矩阵</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
