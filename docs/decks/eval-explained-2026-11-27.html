@@ -345,6 +345,7 @@
   <section class="slide" data-screen-label="15 实验矩阵">
     <div class="eyebrow">第 2 步（续）· 产出实验矩阵 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
     <h2>设计变量的产出，是一张能直接跑的矩阵</h2>
+    <p class="sub" style="margin:0 0 10px"><strong>以 R01 为例</strong>：把第 14 页“数据”那一行乘开。</p>
     <table>
       <tr><th style="width:14%">模型族</th><th style="width:36%">数据</th><th style="width:14%">Easy</th><th style="width:14%">Hard</th><th>task</th></tr>
       <tr><td><strong>ACT</strong></td><td>A：50 clean</td><td>50 ep</td><td>50 ep</td><td>×5</td></tr>
@@ -355,6 +356,7 @@
     <div class="formula">2 模型族 × 2 数据 × 2 难度 × 5 task = 40 格；每格 50 ep = 2000 ep</div>
     <p class="sub" style="margin-top:10px">整张表只有“数据”在变：模型族各自内部固定，方法、预算、种子、评测栈全部固定。</p>
     <p class="sub" style="margin-top:6px">预算固定 40k 优化步，不按 epoch：B 组数据多 11 倍，按 epoch 会比成算力。</p>
+    <p class="sub" style="margin-top:6px">矩阵形状由研究问题决定：换 3 个模型、4 种数据，就是 3 × 4 × 2 × 5；R01 只是其中一种取值。</p>
     <div class="gloss"><b>名词解释</b>矩阵 = 所有条件组合；一格 = 一次实验；episode = 一次完整试跑；训练增益 = 训练后−训练前。</div>
     <div class="foot"><span>15 实验矩阵</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
