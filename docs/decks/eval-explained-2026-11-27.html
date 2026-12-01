@@ -334,30 +334,41 @@
       <tr><td><strong>方法</strong></td><td>全参 vs LoRA、optimizer</td><td>同预算训练增益</td><td>模型、数据、预算、协议</td></tr>
       <tr><td><strong>鲁棒性</strong></td><td>光照、纹理、位姿、物体</td><td>Hard 分、Easy→Hard 掉分</td><td>模型、数据、预算、task 集</td></tr>
       <tr><td><strong>泛化</strong></td><td>考场、本体、仿真→真机</td><td>跨域分数、跨域掉分</td><td>模型、数据、预算</td></tr>
-      <tr><td><strong>效率</strong></td><td>预算、batch、推理频率</td><td>成功率—成本曲线、延迟</td><td>模型、数据、task 集</td></tr>
+      <tr><td><strong>效率</strong></td><td>预算、batch、推理频率</td><td>成功率—成本曲线、延迟</td><td>数据、task 集、协议</td></tr>
     </table>
     <div class="formula">训练类（数据、方法）比“训练前 → 训练后”的增益；<br/>能力比绝对成功率，鲁棒性和泛化比掉分，效率比曲线。</div>
-    <p class="sub" style="margin-top:10px">每一行的“其余固定”不一样，但规则相同：只留一个自变量。下一页用 R01 把“数据”这一行走一遍，从设计到结果。</p>
+    <p class="sub" style="margin-top:10px">每一行的“其余固定”不一样，但规则相同：只留一个自变量。下一页用 R01 走一遍：固定数据扫预算，同一张图能读数据效果和效率。</p>
     <div class="gloss"><b>名词解释</b>自变量 = 你主动改变的那一个因素；因变量 = 用来判断效果的那个数；其余固定 = 防止把别的因素算成效果。</div>
     <div class="foot"><span>14 设计变量</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <section class="slide" data-screen-label="15 例子：R01">
-    <div class="eyebrow">第 2 步 · 例子：R01 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
-    <h2>设计跑完，就是这四行</h2>
-    <div class="formula">设计：ACT/DP × {A：50 clean，B：50 + 500 randomized} × {Easy, Hard} × 5 task<br/>= 40 格；每格 50 ep；一个结果格 = 5 task × 50 ep = 250 ep</div>
-    <table>
-      <tr><th style="width:16%">模型</th><th style="width:36%">数据</th><th style="width:16%">Easy</th><th>Hard</th></tr>
-      <tr><td><strong>ACT</strong></td><td>A：50 clean</td><td>62%</td><td>41%</td></tr>
-      <tr><td><strong>ACT</strong></td><td>B：50 + 500 randomized</td><td>74%</td><td>58%</td></tr>
-      <tr><td><strong>DP</strong></td><td>A：50 clean</td><td>55%</td><td>35%</td></tr>
-      <tr><td><strong>DP</strong></td><td>B：50 + 500 randomized</td><td>63%</td><td>47%</td></tr>
-    </table>
-    <p class="sub" style="margin-top:10px"><strong>读法</strong>：只看同一模型的 A→B —— ACT +12 / +17，DP +8 / +12；ACT 与 DP 之间不下结论。</p>
-    <p class="sub" style="margin-top:6px">对应第 14 页：改什么 → 行；看什么 → 列；其余固定 → 不出现在表里。模型族只是分组。数字为示意值，真实结果见 R01 报告。</p>
-    <p class="sub" style="margin-top:6px">协议固定 = 同一套 task、种子、集数；Easy/Hard 是协议内的两个评测条件，不是第二个自变量。</p>
-    <div class="gloss"><b>名词解释</b>增益 = B − A；pp = 百分点；示意值只说明表结构，不作结论。</div>
-    <div class="foot"><span>15 例子：R01</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <section class="slide" data-screen-label="15 例子：R01 预算曲线">
+    <div class="eyebrow">第 2 步 · 例子：R01 预算曲线 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
+    <h2>曲线还没跑出来，读法可以先定</h2>
+    <p class="sub" style="margin:0 0 6px">下面只是结构示意，横纵轴都没有刻度，不含任何数据。R01 的预算轴跑完后，按这套读法出结论。</p>
+    <div style="display:flex;gap:26px;align-items:center;font-size:16px;color:var(--muted);margin:0 0 4px">
+      <span style="display:inline-flex;align-items:center;gap:8px"><i style="width:36px;border-top:4px solid #60a5fa;display:inline-block"></i>ACT · 数据 B</span>
+      <span style="display:inline-flex;align-items:center;gap:8px"><i style="width:36px;border-top:4px dashed #60a5fa;display:inline-block"></i>ACT · 数据 A</span>
+      <span style="display:inline-flex;align-items:center;gap:8px"><i style="width:36px;border-top:4px solid #a78bfa;display:inline-block"></i>DP · 数据 B</span>
+      <span style="display:inline-flex;align-items:center;gap:8px"><i style="width:36px;border-top:4px dashed #a78bfa;display:inline-block"></i>DP · 数据 A</span>
+    </div>
+    <svg viewBox="0 0 1720 400" style="width:100%;height:380px;display:block" xmlns="http://www.w3.org/2000/svg">
+      <line x1="110" y1="30" x2="110" y2="330" stroke="#26304a"/>
+      <line x1="110" y1="330" x2="1600" y2="330" stroke="#26304a"/>
+      <path d="M110,250 C260,232 380,222 520,212 C700,200 820,186 960,178 C1120,170 1260,164 1400,162 L1600,160" fill="none" stroke="#60a5fa" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M110,275 C260,260 380,252 520,244 C700,234 820,226 960,220 C1120,214 1260,212 1400,211 L1600,210" fill="none" stroke="#60a5fa" stroke-width="3.5" stroke-dasharray="10 8" stroke-linecap="round" opacity=".55"/>
+      <path d="M110,292 C260,278 380,270 520,260 C700,248 820,240 960,232 C1120,225 1260,221 1400,219 L1600,218" fill="none" stroke="#a78bfa" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M110,306 C260,294 380,288 520,280 C700,270 820,264 960,258 C1120,252 1260,249 1400,248 L1600,247" fill="none" stroke="#a78bfa" stroke-width="3.5" stroke-dasharray="10 8" stroke-linecap="round" opacity=".55"/>
+      <text x="855" y="372" fill="#93a1bb" font-size="18" font-family="monospace" text-anchor="middle">训练预算（步数 / GPU 小时）→</text>
+      <text x="62" y="180" fill="#93a1bb" font-size="18" font-family="monospace" text-anchor="middle" transform="rotate(-90 62 180)">成功率 →</text>
+    </svg>
+    <div class="cols3" style="margin-top:6px">
+      <div class="card"><div class="t">竖着比</div><div class="v">同一预算下，A 与 B 的垂直距离 = 数据效果。</div></div>
+      <div class="card good"><div class="t">沿横轴比</div><div class="v">同一数据的斜率 = 效率；两条线相交 = 交叉点。</div></div>
+      <div class="card"><div class="t">看尾部</div><div class="v">曲线趋平 = 饱和，再加预算不划算。</div></div>
+    </div>
+    <div class="gloss"><b>名词解释</b>曲线 = 预算—效果；单点只能回答“这个预算下谁增益大”，回答不了“谁更高效”。</div>
+    <div class="foot"><span>15 例子：R01 预算曲线</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
   <!-- 12 -->
