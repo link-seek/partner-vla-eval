@@ -9,6 +9,7 @@ nav_order: 3
 > 这一页回答一个教程前面没回答的问题：**哪个基模强**。
 > 前置：`quickstart`（能跑一轮）+ `explanation/01-stack-effects`（知道栈会差多少分）。
 > 状态：首批已出数（X-VLA Easy×50ep 5 task；CogACT Easy×50ep 按公开覆盖 3 task）；Hard 待补。
+> 官方值、我们的复现和能不能直接比：见 [官方基线清单](official-baselines.html)。
 
 ## 考场（固定这四项，缺一项就不进榜）
 
