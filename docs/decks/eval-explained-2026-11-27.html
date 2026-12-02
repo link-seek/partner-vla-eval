@@ -374,7 +374,7 @@
   <!-- 12 -->
   <section class="slide" data-screen-label="16 官方参照">
     <div class="eyebrow">第 3 步 · 选基线（1/2）· 官方参照 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
-    <h2>官方参照：一套协议、一份快照、一个入口</h2>
+    <h2>官方参照：一套口径、一份快照、一组来源</h2>
     <div class="cols" style="grid-template-columns:1.12fr .88fr;gap:28px">
       <div class="col">
         <h3>官方怎么跑</h3>
@@ -383,7 +383,7 @@
           <tr><td><strong>训练数据</strong></td><td>50 demo_clean × 50 task = 2,500 demos</td></tr>
           <tr><td><strong>评测协议</strong></td><td>100 trials/task；Easy=clean，Hard=randomized</td></tr>
           <tr><td><strong>接口</strong></td><td>XPolicyLab 标准接口</td></tr>
-          <tr><td><strong>硬件/精度</strong></td><td>榜单未逐条披露；论文/代码仓为 bf16</td></tr>
+          <tr><td><strong>硬件/精度</strong></td><td>榜单未逐条披露；论文口径为 bf16</td></tr>
           <tr><td><strong>排名</strong></td><td>50 task 平均，Easy / Hard 分开</td></tr>
         </table>
       </div>
@@ -402,10 +402,10 @@
       <strong style="color:var(--primary);font-family:var(--mono);font-size:13px;letter-spacing:.06em">来源</strong>　
       榜单页 <code>robotwin-platform.github.io/leaderboard</code>　｜　
       官方 JSON <code>…/data/robotwin_leaderboard.json</code>　｜　
-      本仓快照 <code>docs/data/official/robotwin_leaderboard_2026-11-20.json</code>
+      固定版快照 <code>2026-11-20</code>
     </div>
     <p class="sub" style="margin-top:10px">快照是 <strong>37 个模型条目 × 50 个 task</strong> 的只读副本；榜单会变，引用必须带版本。</p>
-    <p style="margin-top:6px;font-size:17px;line-height:1.6;color:var(--muted)">官方值不手抄：由 <code>calibration_row.py</code> 从快照读取，生成对照行。整理成清单：<a href="../tutorial/official-baselines.html" style="color:var(--primary)">tutorial/official-baselines</a>。</p>
+    <p style="margin-top:6px;font-size:17px;line-height:1.6;color:var(--muted)">官方值不手抄：统一从固定版快照读取，再生成对照行。完整清单见<a href="../tutorial/official-baselines.html" style="color:var(--primary)">《官方基线清单》</a>。</p>
     <p class="quote" style="margin-top:12px">官方值是作者机器上的结果，不是我们机器上的真值；所以要拿官方 ckpt 在我们机器上再跑一遍。</p>
     <div class="gloss"><b>名词解释</b>快照 = 官方 JSON 在某天的只读副本；锚点 = 用来核对尺子的固定 task；50 task 均值 = 官方排名口径，不是单个 task 的分数。</div>
     <div class="foot"><span>16 官方参照</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
@@ -429,7 +429,7 @@
     <div class="formula" style="font-size:26px;margin:16px 0 8px">Δ(伙伴, 官方) ≈ [伙伴 − 我们复现] + [我们复现 − 官方]</div>
     <p class="sub" style="margin-top:0">第一项同栈直接测；第二项是校准偏移；两项相加只能给区间，不能给精确值。不能拿伙伴分数直接减榜单值。</p>
     <p class="sub" style="margin-top:6px"><strong>三种参照</strong>：自身基线（同模型 A 组）算增益；外部基线（官方 ckpt）定位差距；<br/>下限基线（随机动作）排除白送。</p>
-    <div class="gloss"><b>名词解释</b>同栈 = 同机器、同镜像、同协议；ep = trial = 一次完整尝试；校准 = 用官方 ckpt 验我们的尺子；偏移 = 系统性差；间接比较 = 通过共同参照传递。完整清单：<a href="../tutorial/official-baselines.html" style="color:var(--primary)">tutorial/official-baselines</a>。</div>
+    <div class="gloss"><b>名词解释</b>同栈 = 同机器、同镜像、同协议；ep = trial = 一次完整尝试；校准 = 用官方 ckpt 验我们的尺子；偏移 = 系统性差；间接比较 = 通过共同参照传递。完整清单见<a href="../tutorial/official-baselines.html" style="color:var(--primary)">《官方基线清单》</a>。</div>
     <div class="foot"><span>17 对照链</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 

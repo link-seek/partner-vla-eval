@@ -170,7 +170,7 @@ status: living
 
 > 官方协议：50 个 demo_clean × 50 个 task，共 2,500 条训练数据；评测是每 task 100 trials，Easy 用 demo_clean，Hard 用 demo_randomized；统一走 XPolicyLab 接口；排名是 50 task 平均，Easy 和 Hard 分开。
 
-> 数据在哪：榜单页、官方 JSON、本仓快照。我们用的是 2026-11-20 的快照，37 个 entry × 50 个 task。为什么入库快照：榜单会变，分数引用了哪一版必须能追；官方值也不手抄，由 calibration_row.py 从快照读。
+> 数据在哪：榜单页、官方 JSON、固定版快照。我们用的是 2026-11-20 的快照，37 个 entry × 50 个 task。为什么用固定版快照：榜单会变，分数引用了哪一版必须能追；官方值也不手抄，统一从固定版快照读取。
 
 > 官方锚点：ACT 的 click_bell 是 58%，50 task Easy 29.74%，Hard 1.74%；DP 是 54 / 28.04 / 0.64；X-VLA 是 100 / 67.96 / 20.95。
 
@@ -190,7 +190,7 @@ status: living
 
 > ACT 和 DP 要特别说：公开 ckpt 是 100-demo，官方榜单是 50-demo，所以 92/80 对 58/54 是口径差，不是我们尺子松。这两个只能作参考，不能当校准。
 
-> 三种参照各管一件事：自身基线算增益，外部基线定位水平，下限基线排除白送。完整清单在 docs/tutorial/official-baselines。
+> 三种参照各管一件事：自身基线算增益，外部基线定位水平，下限基线排除白送。完整清单见配套的《官方基线清单》。
 
 ---
 
