@@ -37,7 +37,7 @@ while [ $# -gt 0 ]; do
 done
 
 [ -n "$TASK" ] || { echo "--task 必填" >&2; exit 2; }
-case "$REGIME" in clean_50|randomized_500) ;; *) echo "--regime 只允许 clean_50|randomized_500" >&2; exit 2 ;; esac
+case "$REGIME" in clean_50|randomized_500|b550) ;; *) echo "--regime 只允许 clean_50|randomized_500|b550" >&2; exit 2 ;; esac
 
 SRC="$DATA_ROOT/data/$TASK/$REGIME/aloha-agilex_$REGIME"
 [ -d "$SRC/data" ] || { echo "数据不存在：$SRC/data" >&2; exit 3; }
@@ -49,6 +49,8 @@ if [ -z "$EPOCHS" ]; then
   EPOCHS=$(( (STEPS + BATCHES - 1) / BATCHES ))
 fi
 RUN_NAME="${TASK}-${REGIME}-s${SEED}"
+# 2026-12-02 修复：--dry-run 曾把产物写进真实产物目录（会覆盖已训练 ckpt）。干跑改写到 -dry 目录、不写 manifest。
+[ "$DRY" = "1" ] && RUN_NAME="${RUN_NAME}-dry"
 OUT="$CKPT_ROOT/$RUN_NAME"
 LOG_DIR="$CKPT_ROOT/logs"
 mkdir -p "$OUT" "$LOG_DIR"
@@ -64,7 +66,9 @@ docker run --rm --ipc=host --gpus "\"device=$GPU\"" \
   --entrypoint bash "$IMAGE" -lc "
 set -e
 mkdir -p /app/RoboTwin/data/$TASK
-ln -sfn /data/data/$TASK/$REGIME/aloha-agilex_$REGIME /app/RoboTwin/data/$TASK/$REGIME
+# 旧 run 的 $REGIME 目录可能还留着 → ln -sfn 会把 symlink 建到里面去（2026-12-01 实测：adjust_bottle 路径失效）
+rm -rf /app/RoboTwin/data/$TASK/$REGIME
+ln -s /data/data/$TASK/$REGIME/aloha-agilex_$REGIME /app/RoboTwin/data/$TASK/$REGIME
 cd /app/RoboTwin/policy/ACT
 echo '[S3] process_data'
 conda run -n robotwin python process_data.py $TASK $REGIME $N >/tmp/process.log 2>&1
@@ -83,6 +87,7 @@ test -f /out/$RUN_NAME/dataset_stats.pkl
 ls -lh /out/$RUN_NAME/policy_last.ckpt /out/$RUN_NAME/dataset_stats.pkl
 " 2>&1 | tee "$LOG"
 
+if [ "$DRY" != "1" ]; then
 python3 - "$OUT" "$TASK" "$REGIME" "$N" "$EPOCHS" "$SEED" <<'PY'
 import json, os, sys, pathlib
 out, task, regime, n, epochs, seed = sys.argv[1:7]
@@ -92,6 +97,7 @@ man = {"task": task, "regime": regime, "episodes": int(n), "epochs": int(epochs)
 (pathlib.Path(out) / "run.json").write_text(json.dumps(man, ensure_ascii=False, indent=2))
 print("[S3] manifest ->", pathlib.Path(out) / "run.json")
 PY
+fi
 
-[ "$DRY" = "1" ] && echo "[S3] dry-run 完成（epochs=$EPOCHS），产物仅供链路验证"
+[ "$DRY" = "1" ] && echo "[S3] dry-run 完成（epochs=$EPOCHS），写到 -dry 目录，未触碰真实产物"
 echo "[S3] OK $RUN_NAME"

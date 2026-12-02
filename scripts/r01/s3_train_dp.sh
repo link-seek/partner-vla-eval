@@ -51,8 +51,17 @@ if [ -z "$EPOCHS" ]; then
   EPOCHS=$(( (STEPS + BATCHES - 1) / BATCHES ))
 fi
 RUN_NAME="${TASK}-${REGIME}-dp-s${SEED}"
+# 2026-12-02 修复：--dry-run 曾把 1 epoch 垃圾 ckpt 直接覆盖到真实 serve 目录（干跑毁掉已训练产物）。
+# 干跑改为写到 _dryrun/ 下，且不写 manifest；真实产物路径不受影响。
+if [ "$DRY" = "1" ]; then
+  RUN_NAME="${RUN_NAME}-dry"
+  SERVE_REL="_dryrun/serve"
+  SERVE_OUT="$CKPT_ROOT/_dryrun/serve/$TASK-$REGIME-$N-$SEED"
+else
+  SERVE_REL="serve"
+  SERVE_OUT="$CKPT_ROOT/serve/$TASK-$REGIME-$N-$SEED"
+fi
 OUT="$CKPT_ROOT/$RUN_NAME"
-SERVE_OUT="$CKPT_ROOT/serve/$TASK-$REGIME-$N-$SEED"
 mkdir -p "$OUT" "$CKPT_ROOT/logs"
 LOG="$CKPT_ROOT/logs/$RUN_NAME.log"
 
@@ -63,6 +72,7 @@ docker run --rm --ipc=host --gpus "\"device=$GPU\"" \
   -v "$DATA_ROOT":/data \
   -v "$CKPT_ROOT":/out \
   -e WANDB_MODE=offline \
+  -e SERVE_REL="$SERVE_REL" \
   --entrypoint bash "$IMAGE" -lc "
 set -e
 mkdir -p /app/RoboTwin/data/$TASK
@@ -85,11 +95,12 @@ conda run -n robotwin python train.py --config-name=robot_dp_14.yaml \
 # save_checkpoint 的 path 是相对 CWD（policy/DP），不在 hydra.run.dir 下
 CK=\$(find /app/RoboTwin/policy/DP/checkpoints -name '*.ckpt' | tail -1)
 [ -n \"\$CK\" ] || { echo '没找到 DP ckpt'; exit 4; }
-mkdir -p /out/serve/$TASK-$REGIME-$N-$SEED
-cp \"\$CK\" /out/serve/$TASK-$REGIME-$N-$SEED/$N.ckpt
-ls -lh /out/serve/$TASK-$REGIME-$N-$SEED/$N.ckpt
+mkdir -p /out/\$SERVE_REL/$TASK-$REGIME-$N-$SEED
+cp \"\$CK\" /out/\$SERVE_REL/$TASK-$REGIME-$N-$SEED/$N.ckpt
+ls -lh /out/\$SERVE_REL/$TASK-$REGIME-$N-$SEED/$N.ckpt
 " 2>&1 | tee "$LOG"
 
+if [ "$DRY" != "1" ]; then
 python3 - "$SERVE_OUT/$N.ckpt" "$TASK" "$REGIME" "$N" "$EPOCHS" "$SEED" <<'PY'
 import json, os, sys, pathlib
 ck, task, regime, n, epochs, seed = sys.argv[1:7]
@@ -99,6 +110,7 @@ pathlib.Path(ck).parent.mkdir(parents=True, exist_ok=True)
 pathlib.Path(ck).parent.joinpath("run.json").write_text(json.dumps(man, ensure_ascii=False, indent=2))
 print("[S3-DP] manifest ->", pathlib.Path(ck).parent / "run.json")
 PY
+fi
 
-[ "$DRY" = "1" ] && echo "[S3-DP] dry-run 完成（epochs=$EPOCHS）"
+[ "$DRY" = "1" ] && echo "[S3-DP] dry-run 完成（epochs=$EPOCHS），写到 _dryrun/，未触碰真实 serve"
 echo "[S3-DP] OK $RUN_NAME"

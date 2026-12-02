@@ -72,15 +72,33 @@ ssh root@114.116.228.0 'for d in /root/r01/r01-ckpt/*-s0; do
   每个 ckpt 可跑 Easy/Hard 两列
 - 计划：20 ckpt × 2 难度 × 50 ep = 2000 集；按 ckpt 逐条跑，聚合进 R01 表
 
-## DP 进度（2026-11-29 19:17Z）
+## DP 进度（2026-12-02 01:47Z 校正）
 
-| ckpt | 状态 | 备注 |
+口径与 ACT 对齐为 **clean_50 / b550**（b550 = 50 clean + 500 randomized = 550 集），
+`randomized_500`（仅 500）不再作为 B 口径。
+
+| ckpt | 状态 | 依据 |
 |---|---|---|
-| grab_roller clean_50 | ✅ | 9h28m；1 集 smoke 0/1（num_errors=0，链路正常） |
-| grab_roller randomized_500 | 🔄 | 19:17Z 起 |
-| 其余 8 个 | ⏳ | 链条自动继续 |
+| grab_roller clean_50 | ✅ | ckpt 内 epoch=1379（完成 1380/1380） |
+| adjust_bottle clean_50 | ✅ | ckpt 内 epoch=1379（完成 1380/1380） |
+| grab_roller b550 | 🔄 重训 | 旧产物被 1-epoch 干跑覆盖（epoch=0），已由链条重训 |
+| adjust_bottle b550 | ⏳ | 链条继续 |
+| place_phone_stand clean_50 / b550 | ⏳ | 链条继续 |
+| click_bell clean_50 / b550 | ⏳ | 链条继续 |
+| handover_block clean_50 / b550 | ⏳ | 链条继续 |
 
-DP 单 ckpt 实测 **9h28m**（原估 7.4h），10 个预计约 **4 天**。
+### 2026-12-02 事故与修复（干跑覆盖真实产物）
+
+- **事故**：`s3_train_dp.sh --dry-run` / `s3_train_act.sh --dry-run` 会把 1-epoch 垃圾产物直接写进**真实产物目录**
+  （DP 写到 `serve/<task>-<regime>-N-0/`），把已训练好的 `grab_roller b550`（9h28m）覆盖成 epoch=0。
+- **修复**：干跑改为写 `_dryrun/`（ACT 写 `-dry` 目录），且不写 `run.json`；真实路径不再受干跑影响。
+  - 验证：对 `adjust_bottle clean_50` 干跑前后，真实 `serve/.../50.ckpt` 的 md5 完全一致
+    （`fcaa0dd142214dbb4cec92d2a7e48c0f`），干跑产物落在 `_dryrun/serve/...`。
+- **完成度判定改为读 ckpt 自身字段**：`run.json` 可能缺失/被干跑污染，链改为直接读 ckpt 的 `epoch`
+  （`epoch+1 >= 期望 epoch` 才算完成）。审计实测：grab clean_50=1379、adjust clean_50=1379、grab b550=0（垃圾）。
+- **重复训练防护**：`s3_dp_chain.sh` / host 链条跳过前先验 epoch，避免把 0-epoch 产物当完成。
+
+DP 单 ckpt 实测约 **9h28m**（原估 7.4h），剩余 8 个预计约 **3–4 天**（单卡串行）。
 
 ## 里程碑 1：ACT 10/10（2026-11-29 09:17Z）
 
