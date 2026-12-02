@@ -71,6 +71,15 @@ ssh root@114.116.228.0 'for d in /root/r01/r01-ckpt/*-s0; do
   `--dry-plan` 实测（2026-12-02T02:1xZ）：ACT 10 个 ckpt 全就绪 → 20 组（×demo_clean/demo_randomized）；
   DP 2 个真 ckpt → 4 组；`grab_roller/b550` 判 `WAIT 0/126`，其余 5 个 DP ckpt 判 `SKIP missing`；合计 PLAN=24（DP 齐后应为 40）。
   DP 齐后 `bash scripts/r01/s4_eval.sh --episodes 50 --gpu 1`；ACT 那 20 组可提前并行跑（`--policy act`）。
+
+### S4 执行（2026-12-02 起）
+
+- **ACT pilot**（grab_roller clean_50 Easy，1 集）：`1/1 success, num_errors=0 → PASS`
+  → ACT serve 镜像 `vla-serve-robotwin-act:0.8.2-dev` 验证通过（aggregate `/root/r01/smoke_actpilot/results/act/grab_roller_aggregate.json`）。
+- **已并行启动 ACT 半区 S4**：`s4_eval.sh --policy act --episodes 50 --gpu 1`（GPU1；20 组顺序、可续跑；
+  日志 `/root/r01/r01-ckpt/logs/s4_act.log`；每个组合 aggregate 落 `smoke_s4/act-<task>-<regime>-<cfg>/results/act/`）。
+- **DP 半区**：待 DP ckpt 训练完成后用同一脚本（`--policy dp`）在 GPU1 补齐。
+- 资源：GPU0 = DP 训练，GPU1 = ACT S4 评测（并行）。若 DP ckpt 中途完成需做 1 集 smoke，临时暂停 S4、跑完再续（脚本可续跑，已跑组合不重复）。
 - `smoke_serve.sh` 已支持 `--task-config demo_clean|demo_randomized` 与 `--skip-expert false`（bundled seeds）——S4 必须用 bundled，否则会出现 `UnStableError`（seed 100000 的 bottle 不稳定，2026-11-28 实测）
 - `smoke_serve.sh` 支持 `--task-config demo_clean|demo_randomized`（2026-11-28），
   每个 ckpt 可跑 Easy/Hard 两列
