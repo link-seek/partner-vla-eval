@@ -72,6 +72,24 @@ ssh root@114.116.228.0 'for d in /root/r01/r01-ckpt/*-s0; do
   每个 ckpt 可跑 Easy/Hard 两列
 - 计划：20 ckpt × 2 难度 × 50 ep = 2000 集；按 ckpt 逐条跑，聚合进 R01 表
 
+### 每个 DP ckpt 完成后的 bundled-seed 1 集 smoke 模板（GPU1）
+
+```bash
+bash /root/r01/smoke_serve.sh --image vla-serve-robotwin-dp:0.8.2-dev --policy dp \
+  --ckpt-host /root/r01/r01-ckpt/serve/<task>-<clean_50|b550>-<50|550>-0/<N>.ckpt \
+  --task <task> --task-config demo_clean|demo_randomized --ckpt-layout serve \
+  --skip-expert false --episodes 1 --gpu 1 --port 8030 --workdir /root/r01/smoke
+```
+断言：`num_errors=0` 且种子不重复（脚本已内建）。
+
+## 自动巡检（2026-12-02）
+
+- automation `R01 DP 进度巡检`（每 2 小时）：ssh 0002 跑 `/root/r01/r01_monitor.sh`，
+  仅在「链条推进 / 新 ckpt 落盘 / 链条非存活且未 ALL DONE」时发邮件到默认邮箱；
+  无变化则静默，不刷屏。脚本状态键不含 GPU 百分比（避免抖动刷屏）。
+- 说明：巡检只**报警/报进度**，不自动跑 smoke（避免无人值守时装错难度/端口）。
+  收到「新 ckpt 完成」邮件后，按上面的模板逐个人工 smoke 并记入进度表。
+
 ## DP 进度（2026-12-02 01:47Z 校正）
 
 口径与 ACT 对齐为 **clean_50 / b550**（b550 = 50 clean + 500 randomized = 550 集），
