@@ -287,7 +287,7 @@
     <div class="chapter-no">02</div>
     <div class="eyebrow">Chapter 02 · 选型标准</div>
     <h1>从论文到我们的选型标准</h1>
-    <p class="lead">不是谁排第一，而是伙伴能不能用：固定考场、固定参照、一条准入线、一套排序规则。</p>
+    <p class="lead">不是谁排第一，而是伙伴能不能用：固定考场、固定参照、一条准入线、一条采用规则。</p>
     <div class="chip-row"><span class="chip">实际问题</span><span class="chip">标准卡</span><span class="chip">怎么执行</span></div>
     <div class="foot"><span>12 第二章</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
@@ -305,15 +305,15 @@
       <tr><td><strong>现在</strong></td><td>官方 ckpt 同栈复现</td><td>—</td><td>达没达到合作基线</td></tr>
       <tr><td><strong>伙伴多了</strong></td><td>官方锚点（固定保留）</td><td>历史伙伴中位数（同协议、同 n、按日期冻结、N≥5）</td><td>在伙伴群体里什么水平</td></tr>
     </table>
-    <div class="formula">选型 = 准入（达不达标）+ 择优（达标的里面选谁）。</div>
+    <div class="formula">选型 = 准入（达不达标）+ 采用（用伙伴还是官方）。</div>
     <p class="sub" style="margin-top:10px"><strong>准入 ≠ 上线：</strong>过线只代表能进入合作候选；能不能部署，还要过绝对分和真机/Sim2Real 验收。</p>
-    <div class="gloss"><b>名词解释</b>准入 = 技术门槛；择优 = 排序；历史伙伴中位数 = 同协议、同 n 的一批伙伴里的中间水平。</div>
+    <div class="gloss"><b>名词解释</b>准入 = 技术门槛；采用 = 用伙伴还是官方；历史伙伴中位数 = 同协议、同 n 的一批伙伴里的中间水平。</div>
     <div class="foot"><span>13 实际问题</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
 <section class="slide" data-screen-label="14 标准卡">
     <div class="eyebrow">选型标准 · 标准卡 v1 <span class="tag next" style="margin-left:10px">02 选型标准</span></div>
-    <h2>标准卡 v1：六行，每行都有论文依据</h2>
+    <h2>标准卡 v1：五行，每行都有论文依据</h2>
     <table style="font-size:16.5px">
       <tr><th style="width:10%">行</th><th style="width:56%">v1 规则</th><th>论文依据</th></tr>
       <tr><td><strong>考场</strong></td><td>5 task；Easy；50 ep/task；同镜像/分片/种子（准入 250 集）</td><td>论文都固定 task 和协议；只变模型</td></tr>
@@ -321,9 +321,9 @@
       <tr><td><strong>指标</strong></td><td>5-task 平均成功率 + 按 task 分层 95% CI</td><td>成功率 + n / 区间 / 重复</td></tr>
       <tr><td><strong>准入</strong></td><td>达标：Δ 的 95% CI 下限 ≥ 0；持平：CI 跨 0（算通过）；不达标：CI 上限 &lt; 0</td><td>显著性与区间；不拿噪声判生死</td></tr>
       <tr><td><strong>采用</strong></td><td>高于 → 伙伴；持平 → 官方也行，按成本/部署/定制；低于 → 官方</td><td>结论写边界；达标 ≠ 上线</td></tr>
-      <tr><td><strong>排序</strong></td><td>高出官方幅度降序；同分看 CI 下限 → 延迟 → 成本 → 失败 task</td><td>多条件 / 多考场比较</td></tr>
     </table>
     <p class="small" style="margin-top:10px">准入统一 5 task × 50 ep = 250 集；100 ep 只用于对齐全量；partial 不进判定。</p>
+    <p class="small" style="margin-top:4px">一次只验一个伙伴，不需要排序；以后要同时比较多个伙伴，再临时加排序规则。</p>
     <div class="gloss"><b>名词解释</b>论文依据 = 为什么这么定；标准卡 = 拿来执行；不是七步流程，也不是行业强制标准。</div>
     <div class="foot"><span>14 标准卡</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
