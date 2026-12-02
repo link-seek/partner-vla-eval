@@ -67,9 +67,10 @@ ssh root@114.116.228.0 'for d in /root/r01/r01-ckpt/*-s0; do
 
 ## S4 准备
 
-- **编排脚本已就绪**：`scripts/r01/s4_eval.sh`（就绪门控 + 可续跑）。`--dry-plan` 实测（2026-12-02T02:1xZ）：
-  当前 2 个真 ckpt → 计划 4 组运行（grab/adjust clean_50 各 × demo_clean/demo_randomized）；
-  `grab_roller/b550` 判 `WAIT epoch 0/126`，其余 7 个判 `SKIP ckpt missing`。DP 齐后直接 `bash scripts/r01/s4_eval.sh --episodes 50 --gpu 1`。
+- **编排脚本已就绪**：`scripts/r01/s4_eval.sh`（就绪门控 + 可续跑，覆盖 **ACT+DP 共 20 ckpt**）。
+  `--dry-plan` 实测（2026-12-02T02:1xZ）：ACT 10 个 ckpt 全就绪 → 20 组（×demo_clean/demo_randomized）；
+  DP 2 个真 ckpt → 4 组；`grab_roller/b550` 判 `WAIT 0/126`，其余 5 个 DP ckpt 判 `SKIP missing`；合计 PLAN=24（DP 齐后应为 40）。
+  DP 齐后 `bash scripts/r01/s4_eval.sh --episodes 50 --gpu 1`；ACT 那 20 组可提前并行跑（`--policy act`）。
 - `smoke_serve.sh` 已支持 `--task-config demo_clean|demo_randomized` 与 `--skip-expert false`（bundled seeds）——S4 必须用 bundled，否则会出现 `UnStableError`（seed 100000 的 bottle 不稳定，2026-11-28 实测）
 - `smoke_serve.sh` 支持 `--task-config demo_clean|demo_randomized`（2026-11-28），
   每个 ckpt 可跑 Easy/Hard 两列
