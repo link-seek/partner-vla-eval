@@ -80,12 +80,22 @@ ssh root@114.116.228.0 'for d in /root/r01/r01-ckpt/*-s0; do
 | ckpt | 状态 | 依据 |
 |---|---|---|
 | grab_roller clean_50 | ✅ | ckpt 内 epoch=1379（完成 1380/1380） |
-| adjust_bottle clean_50 | ✅ | ckpt 内 epoch=1379（完成 1380/1380） |
+| adjust_bottle clean_50 | ✅ | ckpt 内 epoch=1379（完成 1380/1380）；1 集 smoke **1/1, num_errors=0** |
 | grab_roller b550 | 🔄 重训 | 旧产物被 1-epoch 干跑覆盖（epoch=0），已由链条重训 |
 | adjust_bottle b550 | ⏳ | 链条继续 |
 | place_phone_stand clean_50 / b550 | ⏳ | 链条继续 |
 | click_bell clean_50 / b550 | ⏳ | 链条继续 |
 | handover_block clean_50 / b550 | ⏳ | 链条继续 |
+
+### DP 1 集 smoke（bundled seeds，GPU1）
+
+每完成一个 DP ckpt 跑 1 集 bundled-seed smoke（`--skip-expert false`，Easy=`demo_clean`/Hard=`demo_randomized`），
+断言 `num_errors=0` 且种子不重复。
+
+| ckpt | 难度/配置 | 结果 | 证据 |
+|---|---|---|---|
+| adjust_bottle clean_50 | Easy / demo_clean | **1/1 success, num_errors=0**（1 个不同种子） | aggregate `/root/r01/smoke/results/dp/adjust_bottle_aggregate.json`；`smoke_adjust_clean50.log` end `PASS` |
+| grab_roller clean_50 | Easy / demo_clean | 0/1 success, num_errors=0（链路正常，1-epoch 口径待复跑确认） | 早前记录，待本轮 ckpt 就绪后复跑 |
 
 ### 2026-12-02 事故与修复（干跑覆盖真实产物）
 
