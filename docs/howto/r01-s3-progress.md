@@ -79,6 +79,8 @@ ssh root@114.116.228.0 'for d in /root/r01/r01-ckpt/*-s0; do
 - **已并行启动 ACT 半区 S4**：`s4_eval.sh --policy act --episodes 50 --gpu 1`（GPU1；20 组顺序、可续跑；
   日志 `/root/r01/r01-ckpt/logs/s4_act.log`；每个组合 aggregate 落 `smoke_s4/act-<task>-<regime>-<cfg>/results/act/`）。
 - **DP 半区**：待 DP ckpt 训练完成后用同一脚本（`--policy dp`）在 GPU1 补齐。
+- **汇总脚本**：`scripts/r01/s4_rollup.py` 把全部 aggregate 汇成一张 markdown 表（policy/task/regime/难度/成功率/种子数/num_errors）；
+  已用 ACT pilot 的 aggregate 验证解析正确（act grab_roller clean_50 Easy 1/1 100% 1 0）。S4 跑完 `--root /root/r01/smoke_s4` 即出总表归档。
 - 资源：GPU0 = DP 训练，GPU1 = ACT S4 评测（并行）。若 DP ckpt 中途完成需做 1 集 smoke，临时暂停 S4、跑完再续（脚本可续跑，已跑组合不重复）。
 - `smoke_serve.sh` 已支持 `--task-config demo_clean|demo_randomized` 与 `--skip-expert false`（bundled seeds）——S4 必须用 bundled，否则会出现 `UnStableError`（seed 100000 的 bottle 不稳定，2026-11-28 实测）
 - `smoke_serve.sh` 支持 `--task-config demo_clean|demo_randomized`（2026-11-28），
