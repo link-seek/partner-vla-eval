@@ -329,22 +329,22 @@
     <div class="foot"><span>14 标准卡</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-<section class="slide" data-screen-label="15 七步映射">
-    <div class="eyebrow">选型标准 · 论文七步怎么支撑标准卡 <span class="tag next" style="margin-left:10px">02 选型标准</span></div>
-    <h2>论文七步，给标准卡提供依据</h2>
+<section class="slide" data-screen-label="15 标准卡依据">
+    <div class="eyebrow">选型标准 · 标准卡的论文依据 <span class="tag next" style="margin-left:10px">02 选型标准</span></div>
+    <h2>标准卡不是拍脑袋：每一行都有论文依据</h2>
+    <p class="sub" style="margin:0 0 8px">五篇论文问题不同，但共同动作是：固定条件、设基线、看统计、写边界。标准卡把这四件事落成六行。</p>
     <table style="font-size:17px">
-      <tr><th style="width:16%">论文七步</th><th style="width:34%">论文里问什么</th><th>和标准卡的关系</th></tr>
-      <tr><td>1 定义问题</td><td>要证明什么</td><td>准入：达标线 = 不低于官方</td></tr>
-      <tr><td>2 设计变量</td><td>改什么、看什么、其余固定</td><td>考场：只变模型，其他全固定</td></tr>
-      <tr><td>3 选基线</td><td>和谁比</td><td>参照：官方 ckpt 同栈复现</td></tr>
-      <tr><td>4 多考场</td><td>同分布 / OOD / 跨考场</td><td>考场：固定 5 task；OOD 另开</td></tr>
-      <tr><td>5 指标与统计</td><td>看什么数、稳不稳</td><td>指标：成功率 + CI + 持平带</td></tr>
-      <tr><td>6 失败分析</td><td>错在哪、为什么</td><td>不单独占卡行：解释分数，不改判定</td></tr>
-      <tr><td>7 结论边界</td><td>能外推到哪</td><td>不单独占卡行：结论只写三种结果</td></tr>
+      <tr><th style="width:14%">标准卡的行</th><th style="width:50%">论文里的依据</th><th>为什么这么定</th></tr>
+      <tr><td><strong>考场</strong></td><td>所有论文都固定 task 集和评测协议；换考场是另一个实验</td><td>只变模型，其他全固定</td></tr>
+      <tr><td><strong>参照</strong></td><td>每篇都有基线：官方 ckpt、同模型不同条件、随机策略</td><td>没有参照，差异只是看起来不同</td></tr>
+      <tr><td><strong>指标</strong></td><td>论文都报成功率，并配 n、区间或重复轮</td><td>单点分数不可信</td></tr>
+      <tr><td><strong>准入</strong></td><td>论文用显著性/区间判断差异，不靠“更高”</td><td>不拿 1–2pp 噪声判生死</td></tr>
+      <tr><td><strong>采用</strong></td><td>论文结论写适用边界：能外推到哪、不能到哪</td><td>达标 ≠ 上线，上线另过绝对分/真机</td></tr>
+      <tr><td><strong>排序</strong></td><td>论文比较多条件、多考场，而不是只看一个总分</td><td>过线后按高出幅度排序</td></tr>
     </table>
-    <p class="sub" style="margin-top:10px">七步和六行不是一一对应：六行是执行卡，七步是设计依据。论文给方法，实际问题定标准。</p>
-    <div class="gloss"><b>名词解释</b>七步来自论文；标准卡是我们的执行版。两者不是两套东西，是同一套逻辑的两种写法。</div>
-    <div class="foot"><span>15 七步映射</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <p class="small" style="margin-top:10px">这不是“七步流程”，也不是行业强制标准；它是从第一章五篇论文借来的设计依据，最后压成一张能执行的卡。</p>
+    <div class="gloss"><b>名词解释</b>论文依据 = 这些设计动作为什么站得住；标准卡 = 拿来执行；两者不是两套流程，是“依据”和“执行”的关系。</div>
+    <div class="foot"><span>15 标准卡依据</span><span class="dot"></span></div>
   </section>
 
 <section class="slide" data-screen-label="16 达标线">
