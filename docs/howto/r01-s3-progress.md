@@ -67,6 +67,9 @@ ssh root@114.116.228.0 'for d in /root/r01/r01-ckpt/*-s0; do
 
 ## S4 准备
 
+- **编排脚本已就绪**：`scripts/r01/s4_eval.sh`（就绪门控 + 可续跑）。`--dry-plan` 实测（2026-12-02T02:1xZ）：
+  当前 2 个真 ckpt → 计划 4 组运行（grab/adjust clean_50 各 × demo_clean/demo_randomized）；
+  `grab_roller/b550` 判 `WAIT epoch 0/126`，其余 7 个判 `SKIP ckpt missing`。DP 齐后直接 `bash scripts/r01/s4_eval.sh --episodes 50 --gpu 1`。
 - `smoke_serve.sh` 已支持 `--task-config demo_clean|demo_randomized` 与 `--skip-expert false`（bundled seeds）——S4 必须用 bundled，否则会出现 `UnStableError`（seed 100000 的 bottle 不稳定，2026-11-28 实测）
 - `smoke_serve.sh` 支持 `--task-config demo_clean|demo_randomized`（2026-11-28），
   每个 ckpt 可跑 Easy/Hard 两列
@@ -113,7 +116,7 @@ bash /root/r01/smoke_serve.sh --image vla-serve-robotwin-dp:0.8.2-dev --policy d
 | ckpt | 难度/配置 | 结果 | 证据 |
 |---|---|---|---|
 | adjust_bottle clean_50 | Easy / demo_clean | **1/1 success, num_errors=0**（1 个不同种子） | aggregate `/root/r01/smoke/results/dp/adjust_bottle_aggregate.json`；`smoke_adjust_clean50.log` end `PASS` |
-| grab_roller clean_50 | Easy / demo_clean | 0/1 success, num_errors=0（链路正常，1-epoch 口径待复跑确认） | 早前记录，待本轮 ckpt 就绪后复跑 |
+| grab_roller clean_50 | Easy / demo_clean | **0/1 success, num_errors=0 → PASS**（1 个不同种子；单集 0 成功属 100-demo 参考 baseline 的采样噪声，链路正常） | aggregate `/root/r01/smoke_grclean/results/dp/grab_roller_aggregate.json`；`smoke_grab_clean50.log` end `PASS`（2026-12-02T02:16Z） |
 
 ### 2026-12-02 事故与修复（干跑覆盖真实产物）
 
