@@ -37,7 +37,7 @@ while [ $# -gt 0 ]; do
 done
 
 [ -n "$TASK" ] || { echo "--task 必填" >&2; exit 2; }
-case "$REGIME" in clean_50|randomized_500) ;; *) echo "--regime 只允许 clean_50|randomized_500" >&2; exit 2 ;; esac
+case "$REGIME" in clean_50|randomized_500|b550) ;; *) echo "--regime 只允许 clean_50|randomized_500|b550" >&2; exit 2 ;; esac
 
 SRC="$DATA_ROOT/data/$TASK/$REGIME/aloha-agilex_$REGIME"
 [ -d "$SRC/data" ] || { echo "数据不存在：$SRC/data" >&2; exit 3; }
@@ -66,7 +66,9 @@ docker run --rm --ipc=host --gpus "\"device=$GPU\"" \
   --entrypoint bash "$IMAGE" -lc "
 set -e
 mkdir -p /app/RoboTwin/data/$TASK
-ln -sfn /data/data/$TASK/$REGIME/aloha-agilex_$REGIME /app/RoboTwin/data/$TASK/$REGIME
+# 旧 run 的 $REGIME 目录可能还留着 → ln -sfn 会把 symlink 建到里面去（2026-12-01 实测：adjust_bottle 路径失效）
+rm -rf /app/RoboTwin/data/$TASK/$REGIME
+ln -s /data/data/$TASK/$REGIME/aloha-agilex_$REGIME /app/RoboTwin/data/$TASK/$REGIME
 cd /app/RoboTwin/policy/DP
 echo '[S3-DP] process_data'
 conda run -n robotwin python process_data.py $TASK $REGIME $N >/tmp/process.log 2>&1
