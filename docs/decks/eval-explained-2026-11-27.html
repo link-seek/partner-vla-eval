@@ -78,31 +78,48 @@
   </section>
 
 <section class="slide" data-screen-label="02 目录">
-    <div class="eyebrow">目录 · 四章</div>
-    <h2>这份材料分四章，回答四个不同的问题</h2>
-    <table style="font-size:18px;margin-top:16px">
-      <tr><th style="width:8%">章</th><th style="width:24%">主题</th><th style="width:14%">页码</th><th>要回答的问题</th></tr>
-      <tr><td><strong>01</strong></td><td>概念与论文</td><td class="num">03–10</td><td>跑分和模型评价有什么区别？五篇论文各自怎么设计评价？</td></tr>
-      <tr><td><strong>02</strong></td><td>通用评价方法</td><td class="num">11–21</td><td>抛开具体 benchmark，评价一个模型要经过哪些步骤？</td></tr>
-      <tr><td><strong>03</strong></td><td>工程地基</td><td class="num">22–29</td><td>怎么把实验跑可信：模型、环境、协议、指标、证据、治理。</td></tr>
-      <tr><td><strong>04</strong></td><td>落地检查</td><td class="num">30–34</td><td>完整流程是什么？常见坑有哪些？看到一个结论先问什么？</td></tr>
+    <div class="eyebrow">目录 · 三段</div>
+    <h2>这份材料分三章，回答三个问题</h2>
+    <table style="font-size:20px;margin-top:16px">
+      <tr><th style="width:8%">章</th><th style="width:22%">主题</th><th style="width:14%">页码</th><th>要回答的问题</th></tr>
+      <tr><td><strong>01</strong></td><td>看论文</td><td class="num">04–11</td><td>别人怎么评价一个模型？五篇论文各自在评什么？</td></tr>
+      <tr><td><strong>02</strong></td><td>选型标准</td><td class="num">12–22</td><td>基于伙伴选型的实际问题，我们怎么把论文方法变成一套标准？</td></tr>
+      <tr><td><strong>03</strong></td><td>怎么落地</td><td class="num">23–34</td><td>怎么把分数跑可信、怎么执行这套标准？</td></tr>
     </table>
-    <div class="formula">先理解“怎么评价模型”，再理解“怎么把分数跑可信”。</div>
-    <p class="quote">每一章开头有分隔页；内容页右上角会标当前章节，底部进度点对应当前页。</p>
+    <div class="formula">先看别人怎么评，再定我们怎么选，最后保证跑得可信。</div>
+    <p class="quote">第一章看方法，第二章出标准，第三章保执行。</p>
     <div class="foot"><span>02 目录</span><span class="dot"><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <!-- 02 -->
-<section class="slide cover divider" data-screen-label="03 第一章">
-    <div class="chapter-no">01</div>
-    <div class="eyebrow">Chapter 01 · 概念与论文</div>
-    <h1>先分清：跑分 ≠ 模型评价</h1>
-    <p class="lead">再看五篇论文如何用不同的研究问题、对照和指标评价模型。</p>
-    <div class="chip-row"><span class="chip">跑分 / 对照 / 评价</span><span class="chip">RoboTwin 2.0</span><span class="chip">LIBERO</span><span class="chip">CALVIN</span><span class="chip">SimplerEnv</span><span class="chip">vla-eval</span></div>
-    <div class="foot"><span>03 第一章</span><span class="dot"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <section class="slide" data-screen-label="03 一页看懂">
+    <div class="eyebrow">一页看懂 · 请审定 <span class="tag next" style="margin-left:10px">导读</span></div>
+    <h2>伙伴选型标准 v1：一页看懂</h2>
+    <div class="cols3">
+      <div class="card"><div class="t">标准是什么</div><div class="v">5 task × 50 ep；参照 = 官方 ckpt 同栈复现 93.2%；看 5-task 均值 + 按 task 分层的 95% CI。</div></div>
+      <div class="card good"><div class="t">怎么判达标</div><div class="v">Δ = 伙伴 − 93.2%；Δ 的 95% CI 下限 ≥ 0 → 达标；跨 0 → 持平也算过；上限 &lt; 0 → 不达标。</div></div>
+      <div class="card warn"><div class="t">用谁 / 上线</div><div class="v">高于 → 伙伴；持平 → 官方也行；低于 → 官方。准入 ≠ 上线：上线另过绝对分 + 真机/Sim2Real。</div></div>
+    </div>
+    <table style="margin-top:14px">
+      <tr><th style="width:18%">要素</th><th>v1</th></tr>
+      <tr><td><strong>考场</strong></td><td>RobotWin 5 task；Easy；50 ep/task（准入 250 集）</td></tr>
+      <tr><td><strong>参照</strong></td><td>官方 ckpt 同栈复现；以后加历史伙伴中位数（辅助）</td></tr>
+      <tr><td><strong>成本口径</strong></td><td>每伙伴 250 ep + 一次全量校准 50×100 ep；单集耗时按实测填</td></tr>
+    </table>
+    <div class="formula">请审定：以 v1 作为伙伴准入的试点标准。</div>
+    <div class="gloss"><b>名词解释</b>这是导读页；标准细节见第 14–22 页，落地见第 23–34 页。v1 为试点，跑完前 5 个伙伴后复核阈值与持平带。</div>
+    <div class="foot"><span>03 一页看懂</span><span class="dot"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <section class="slide" data-screen-label="04 先看结论">
+<section class="slide cover divider" data-screen-label="04 第一章">
+    <div class="chapter-no">01</div>
+    <div class="eyebrow">Chapter 01 · 看论文</div>
+    <h1>先看论文：别人怎么评价一个模型</h1>
+    <p class="lead">五篇论文各自评什么、怎么设计、用什么指标——先看清别人的做法，再谈我们的标准。</p>
+    <div class="chip-row"><span class="chip">跑分 / 对照 / 评价</span><span class="chip">RoboTwin 2.0</span><span class="chip">LIBERO</span><span class="chip">CALVIN</span><span class="chip">SimplerEnv</span><span class="chip">vla-eval</span></div>
+    <div class="foot"><span>04 第一章</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  </section>
+
+<section class="slide" data-screen-label="05 先看结论">
     <div class="eyebrow">先看结论 · 三层答案 <span class="tag next" style="margin-left:10px">01 概念与论文</span></div>
     <h2>一个分数只是观测；模型评价是一组受控实验</h2>
     <div class="cols3">
@@ -113,11 +130,10 @@
     <div class="formula">论文里的“模型评测” = 研究问题 + 对照设计 + 指标 + 统计 + 失败分析 + 适用边界</div>
     <p class="quote">如果只说“模型考了 92%”，那是一次跑分；如果比较不同数据、训练方法、难度和考场，才是在评价模型。</p>
     <div class="gloss"><b>名词解释</b>checkpoint = 固定权重；受控对照 = 只改一个关键变量；能力画像 = 模型在不同任务/条件下强弱的整体描述。</div>
-    <div class="foot"><span>04 先看结论</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>05 先看结论</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <!-- 03 -->
-  <section class="slide" data-screen-label="05 论文比较">
+<section class="slide" data-screen-label="06 论文比较">
     <div class="eyebrow">论文比较 · 它们到底在评什么 <span class="tag next" style="margin-left:10px">01 概念与论文</span></div>
     <h2>四个 benchmark，四种不同的研究问题</h2>
     <table style="font-size:15.5px">
@@ -130,11 +146,10 @@
     <div class="formula">共同点：都不是“拿一个模型跑一次”，而是<strong>固定条件、改变因素、设计指标、重复实验、分析边界</strong>。</div>
     <p class="sub" style="margin-top:12px">下一篇 vla-eval 把这些考场统一起来，并进一步回答：跨 benchmark 的可复现评价应该怎么做。</p>
     <div class="gloss"><b>名词解释</b>suite = 一组有共同目的的 task；rollout = 一次完整尝试；split = 训练/测试环境划分；指标 = 你用什么数来判断好坏。</div>
-    <div class="foot"><span>05 论文比较</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>06 论文比较</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <!-- 04 -->
-  <section class="slide" data-screen-label="06 RoboTwin">
+<section class="slide" data-screen-label="07 RoboTwin">
     <div class="eyebrow">论文案例 1 · RoboTwin 2.0 <span class="tag next" style="margin-left:10px">01 概念与论文</span></div>
     <h2>它评的不是“模型聪不聪明”，而是“数据能不能带来鲁棒性”</h2>
     <div class="cols">
@@ -167,11 +182,10 @@
     <p class="quote">论文的做法是：<strong>让数据口径成为自变量，让 Easy/Hard 和真机场景成为检验泛化的因变量。</strong></p>
     <p class="small" style="margin-top:10px">来源：RoboTwin 2.0，arXiv:2506.18088，§4.3–4.5。</p>
     <div class="gloss"><b>名词解释</b>领域随机化 = 训练时主动改变光照/背景/位姿等；未见 task = 训练时没出现过的新题；因变量 = 你观察的结果指标。</div>
-    <div class="foot"><span>06 RoboTwin</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>07 RoboTwin</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <!-- 05 -->
-  <section class="slide" data-screen-label="07 LIBERO">
+<section class="slide" data-screen-label="08 LIBERO">
     <div class="eyebrow">论文案例 2 · LIBERO <span class="tag next" style="margin-left:10px">01 概念与论文</span></div>
     <h2>它评的是“知识迁移与遗忘”，所以不能只报成功率</h2>
     <div class="cols">
@@ -198,11 +212,10 @@
     <p class="quote">论文甚至发现：简单监督预训练可能<strong>伤害</strong>后续终身学习。若只看最终成功率，这个结论根本看不出来。</p>
     <p class="small" style="margin-top:10px">来源：LIBERO，arXiv:2306.03310，§4.2、§5.1–5.2。</p>
     <div class="gloss"><b>名词解释</b>FWT = forward transfer，前向迁移；NBT = negative backward transfer，负向后向迁移；AUC = 曲线下面积；遗忘 = 学新任务后旧任务变差。</div>
-    <div class="foot"><span>07 LIBERO</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>08 LIBERO</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <!-- 06 -->
-  <section class="slide" data-screen-label="08 CALVIN">
+<section class="slide" data-screen-label="09 CALVIN">
     <div class="eyebrow">论文案例 3 · CALVIN <span class="tag next" style="margin-left:10px">01 概念与论文</span></div>
     <h2>单任务 53.9%，五步连续任务只有 0.08%</h2>
     <div class="cols3">
@@ -218,11 +231,10 @@
     <p class="quote">如果只报 53.9%，会以为模型“会操作”；加入连续任务，才看到它<strong>不会把技能组合成长程行为</strong>。</p>
     <p class="small" style="margin-top:10px">来源：CALVIN，arXiv:2112.03227，§III-C。</p>
     <div class="gloss"><b>名词解释</b>MTLC = 多任务语言控制；LH-MTLC = 长程多任务语言控制；grounding = 把“蓝色方块”这类语言对应到真实物体；split = 训练/测试环境组合。</div>
-    <div class="foot"><span>08 CALVIN</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>09 CALVIN</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <!-- 07 -->
-  <section class="slide" data-screen-label="09 SimplerEnv">
+<section class="slide" data-screen-label="10 SimplerEnv">
     <div class="eyebrow">论文案例 4 · SimplerEnv <span class="tag next" style="margin-left:10px">01 概念与论文</span></div>
     <h2>它先问：仿真这把尺子，本身准不准？</h2>
     <div class="cols">
@@ -248,11 +260,10 @@
     <p class="quote">这篇论文提醒我们：<strong>模型评价之前，要先证明“考场”没有系统性骗人。</strong></p>
     <p class="small" style="margin-top:10px">来源：SimplerEnv，arXiv:2405.05941；项目页 simpler-env.github.io。</p>
     <div class="gloss"><b>名词解释</b>Pearson r = 线性相关系数；MMRV = 平均最大排名违反度，越低说明仿真排名越接近真机；系统辨识 = 用真实数据校准模拟器参数。</div>
-    <div class="foot"><span>09 SimplerEnv</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>10 SimplerEnv</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <!-- 08 -->
-  <section class="slide" data-screen-label="10 vla-eval">
+<section class="slide" data-screen-label="11 vla-eval">
     <div class="eyebrow">论文案例 5 · vla-eval <span class="tag next" style="margin-left:10px">01 概念与论文</span></div>
     <h2>统一 harness 之后，真正困难的是协议与可复现性</h2>
     <div class="cols3">
@@ -269,112 +280,98 @@
     <p class="quote">论文的结论很直接：<strong>跨 benchmark 评价既需要统一接口，也需要 canonical protocol 与完整配置留存。</strong></p>
     <p class="small" style="margin-top:10px">来源：vla-eval，arXiv:2603.13966，§II–IV。</p>
     <div class="gloss"><b>名词解释</b>canonical protocol = 官方认可的固定协议；normalization = 输入归一化；terminated = 环境告诉策略“本集结束”的标志。</div>
-    <div class="foot"><span>10 vla-eval</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>11 vla-eval</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <!-- 09 -->
-<section class="slide cover divider" data-screen-label="11 第二章">
+<section class="slide cover divider" data-screen-label="12 第二章">
     <div class="chapter-no">02</div>
-    <div class="eyebrow">Chapter 02 · 通用评价方法</div>
-    <h1>从论文提炼七步评价法</h1>
-    <p class="lead">定义问题 → 设计变量 → 选基线 → 多考场 → 指标与统计 → 失败分析 → 结论边界。</p>
-    <div class="chip-row"><span class="chip">研究问题</span><span class="chip">实验矩阵</span><span class="chip">基线/消融</span><span class="chip">泛化</span><span class="chip">指标与统计</span><span class="chip">失败分析</span><span class="chip">结论模板</span></div>
-    <div class="foot"><span>11 第二章</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="eyebrow">Chapter 02 · 选型标准</div>
+    <h1>从论文到我们的选型标准</h1>
+    <p class="lead">不是谁排第一，而是伙伴能不能用：固定考场、固定参照、一条准入线、一套排序规则。</p>
+    <div class="chip-row"><span class="chip">实际问题</span><span class="chip">标准卡</span><span class="chip">怎么执行</span></div>
+    <div class="foot"><span>12 第二章</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <section class="slide" data-screen-label="12 七步总览">
-    <div class="eyebrow">从论文提炼 · 七步总览 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
-    <h2>评价一个模型，按这七步走</h2>
-    <div class="flow" style="flex-wrap:wrap">
-      <div class="node"><b>1 定义问题</b><span>要证明什么？<br/><span style="color:var(--primary)">13 页</span></span></div><div class="arr">→</div>
-      <div class="node"><b>2 设计变量</b><span>改什么、看什么<br/><span style="color:var(--primary)">14–15 页</span></span></div><div class="arr">→</div>
-      <div class="node"><b>3 选基线</b><span>和谁比？<br/><span style="color:var(--primary)">16–17 页</span></span></div><div class="arr">→</div>
-      <div class="node"><b>4 多考场</b><span>同分布/OOD/跨考场<br/><span style="color:var(--primary)">18 页</span></span></div><div class="arr">→</div>
-      <div class="node"><b>5 指标与统计</b><span>看什么数、稳不稳<br/><span style="color:var(--primary)">19 页</span></span></div><div class="arr">→</div>
-      <div class="node"><b>6 失败分析</b><span>错在哪、为什么<br/><span style="color:var(--primary)">20 页</span></span></div><div class="arr">→</div>
-      <div class="node"><b>7 结论边界</b><span>证据、能外推到哪<br/><span style="color:var(--primary)">21 页</span></span></div>
-    </div>
+<section class="slide" data-screen-label="13 实际问题">
+    <div class="eyebrow">选型标准 · 先看问题 <span class="tag next" style="margin-left:10px">02 选型标准</span></div>
+    <h2>我们要回答的不是“谁排第一”，而是“伙伴能不能用”</h2>
     <div class="cols3">
-      <div class="card"><div class="t">输入</div><div class="v">研究问题 + 模型/数据/方法/预算 + 基线</div></div>
-      <div class="card"><div class="t">过程</div><div class="v">受控实验 + 多条件评测 + 原始证据留存</div></div>
-      <div class="card good"><div class="t">输出</div><div class="v">能力画像 + 效应量 + 不确定性 + 失败模式 + 适用边界</div></div>
+      <div class="card"><div class="t">不是打榜</div><div class="v">榜单给排名，不给验收结论；排第一也可能不达标。</div></div>
+      <div class="card good"><div class="t">先回答</div><div class="v">伙伴是否不低于官方同栈复现？持平算不算？低了用谁？</div></div>
+      <div class="card"><div class="t">以后回答</div><div class="v">伙伴多了，再看它在历史伙伴里的位置：中位数、百分位。</div></div>
     </div>
-    <p class="sub" style="margin-top:4px">七步各占一页，第 2、3 步各占两页（14–15、16–17）：第 2 步定变量，第 3 步找参照。</p>
-    <p class="quote">论文不会问“怎么把 shell 跑完”，它们先问“什么实验能回答研究问题”。工程只是让实验可执行、可复现。</p>
-    <div class="gloss"><b>名词解释</b>OOD = 分布外；效应量 = 差异有多大；显著性 = 差异是否超过随机噪声；边界 = 结论不能外推到哪里。</div>
-    <div class="foot"><span>12 七步总览</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
-  </section>
-
-  <!-- 10 -->
-  <section class="slide" data-screen-label="13 定义问题">
-    <div class="eyebrow">第 1 步 · 定义问题 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
-    <h2>先把“模型好不好”拆成可验证的问题</h2>
-    <div class="cols3">
-      <div class="card"><div class="t">能力</div><div class="v">零样本能不能操作？长程组合行不行？失败恢复呢？</div></div>
-      <div class="card"><div class="t">数据</div><div class="v">50 vs 550 条、clean vs randomized，数据多样性值多少分？</div></div>
-      <div class="card"><div class="t">方法</div><div class="v">同模型族内比较全参 vs LoRA；跨模型只比较同预算训练增益，不直接排名。</div></div>
-      <div class="card"><div class="t">鲁棒性</div><div class="v">换光照、材质、位姿、物体后，性能掉多少？</div></div>
-      <div class="card"><div class="t">泛化</div><div class="v">跨考场、跨本体、跨场景、仿真到真机，结论还成立吗？</div></div>
-      <div class="card"><div class="t">效率</div><div class="v">成功率、延迟、训练成本、样本效率怎么权衡？</div></div>
-    </div>
-    <div class="formula">训练类问题模板：固定 [模型族/训练前基线] + [预算] + [协议]，<br/>比较 [训练前] → [训练后] 的提升；<br/>跨模型只比较增益，不直接比较最终成功率。</div>
-    <p class="sub" style="margin-top:10px"><strong>R01 主比较</strong>：ACT-A→ACT-B、DP-A→DP-B；ACT-B vs DP-B 是另一张跨模型表，不能用来证明数据效果。</p>
-    <div class="gloss"><b>名词解释</b>训练增益 = 训练后−训练前；同预算 = 同步数或同 GPU 小时；跨模型增益 = 各自相对自己基线的提升量。</div>
-    <div class="foot"><span>13 定义问题</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
-  </section>
-
-  <!-- 11 -->
-  <section class="slide" data-screen-label="14 设计变量">
-    <div class="eyebrow">第 2 步 · 设计变量 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
-    <h2>问题定了，还要说清：改什么、看什么、其余固定什么</h2>
-    <table>
-      <tr><th style="width:13%">问题类型</th><th style="width:33%">自变量：你主动改变什么</th><th style="width:32%">因变量：你看什么数</th><th>其余固定</th></tr>
-      <tr><td><strong>能力</strong></td><td>任务难度、子技能、干扰项</td><td>绝对成功率、子步骤完成率</td><td>模型、预算、task 集、种子</td></tr>
-      <tr><td><strong>数据</strong></td><td>数据量、多样性、来源</td><td>成功率 → A→B 增益</td><td>模型、方法、预算、协议</td></tr>
-      <tr><td><strong>方法</strong></td><td>全参 vs LoRA、optimizer</td><td>同预算训练增益</td><td>模型、数据、预算、协议</td></tr>
-      <tr><td><strong>鲁棒性</strong></td><td>光照、纹理、位姿、物体</td><td>Hard 分、Easy→Hard 掉分</td><td>模型、数据、预算、task 集</td></tr>
-      <tr><td><strong>泛化</strong></td><td>考场、本体、仿真→真机</td><td>跨域分数、跨域掉分</td><td>模型、数据、预算</td></tr>
-      <tr><td><strong>效率</strong></td><td>预算、batch、推理频率</td><td>成功率—成本曲线、延迟</td><td>数据、task 集、协议</td></tr>
+    <table style="margin-top:16px">
+      <tr><th style="width:14%">阶段</th><th style="width:30%">主参照</th><th style="width:30%">辅助参照</th><th>回答</th></tr>
+      <tr><td><strong>现在</strong></td><td>官方 ckpt 同栈复现</td><td>—</td><td>达没达到合作基线</td></tr>
+      <tr><td><strong>伙伴多了</strong></td><td>官方锚点（固定保留）</td><td>历史伙伴中位数（同协议、同 n、按日期冻结、N≥5）</td><td>在伙伴群体里什么水平</td></tr>
     </table>
-    <div class="formula">训练类（数据、方法）比“训练前 → 训练后”的增益；<br/>能力比绝对成功率，鲁棒性和泛化比掉分，效率比曲线。</div>
-    <p class="sub" style="margin-top:10px">每一行的“其余固定”不一样，但规则相同：只留一个自变量。下一页用 R01 走一遍：固定数据扫预算，同一张图能读数据效果和效率。</p>
-    <div class="gloss"><b>名词解释</b>自变量 = 你主动改变的那一个因素；因变量 = 用来判断效果的那个数；其余固定 = 防止把别的因素算成效果。</div>
-    <div class="foot"><span>14 设计变量</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="formula">选型 = 准入（达不达标）+ 择优（达标的里面选谁）。</div>
+    <p class="sub" style="margin-top:10px"><strong>准入 ≠ 上线：</strong>过线只代表能进入合作候选；能不能部署，还要过绝对分和真机/Sim2Real 验收。</p>
+    <div class="gloss"><b>名词解释</b>准入 = 技术门槛；择优 = 排序；历史伙伴中位数 = 同协议、同 n 的一批伙伴里的中间水平。</div>
+    <div class="foot"><span>13 实际问题</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <section class="slide" data-screen-label="15 例子：R01 预算曲线">
-    <div class="eyebrow">第 2 步 · 例子：R01 预算曲线 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
-    <h2>曲线还没跑出来，读法可以先定</h2>
-    <p class="sub" style="margin:0 0 6px">下面只是结构示意，横纵轴都没有刻度，不含任何数据。R01 的预算轴跑完后，按这套读法出结论。</p>
-    <div style="display:flex;gap:26px;align-items:center;font-size:16px;color:var(--muted);margin:0 0 4px">
-      <span style="display:inline-flex;align-items:center;gap:8px"><i style="width:36px;border-top:4px solid #60a5fa;display:inline-block"></i>ACT · 数据 B</span>
-      <span style="display:inline-flex;align-items:center;gap:8px"><i style="width:36px;border-top:4px dashed #60a5fa;display:inline-block"></i>ACT · 数据 A</span>
-      <span style="display:inline-flex;align-items:center;gap:8px"><i style="width:36px;border-top:4px solid #a78bfa;display:inline-block"></i>DP · 数据 B</span>
-      <span style="display:inline-flex;align-items:center;gap:8px"><i style="width:36px;border-top:4px dashed #a78bfa;display:inline-block"></i>DP · 数据 A</span>
-    </div>
-    <svg viewBox="0 0 1720 400" style="width:100%;height:380px;display:block" xmlns="http://www.w3.org/2000/svg">
-      <line x1="110" y1="30" x2="110" y2="330" stroke="#26304a"/>
-      <line x1="110" y1="330" x2="1600" y2="330" stroke="#26304a"/>
-      <path d="M110,250 C260,232 380,222 520,212 C700,200 820,186 960,178 C1120,170 1260,164 1400,162 L1600,160" fill="none" stroke="#60a5fa" stroke-width="4.5" stroke-linecap="round"/>
-      <path d="M110,275 C260,260 380,252 520,244 C700,234 820,226 960,220 C1120,214 1260,212 1400,211 L1600,210" fill="none" stroke="#60a5fa" stroke-width="3.5" stroke-dasharray="10 8" stroke-linecap="round" opacity=".55"/>
-      <path d="M110,292 C260,278 380,270 520,260 C700,248 820,240 960,232 C1120,225 1260,221 1400,219 L1600,218" fill="none" stroke="#a78bfa" stroke-width="4.5" stroke-linecap="round"/>
-      <path d="M110,306 C260,294 380,288 520,280 C700,270 820,264 960,258 C1120,252 1260,249 1400,248 L1600,247" fill="none" stroke="#a78bfa" stroke-width="3.5" stroke-dasharray="10 8" stroke-linecap="round" opacity=".55"/>
-      <text x="855" y="372" fill="#93a1bb" font-size="18" font-family="monospace" text-anchor="middle">训练预算（步数 / GPU 小时）→</text>
-      <text x="62" y="180" fill="#93a1bb" font-size="18" font-family="monospace" text-anchor="middle" transform="rotate(-90 62 180)">成功率 →</text>
-    </svg>
-    <div class="cols3" style="margin-top:6px">
-      <div class="card"><div class="t">竖着比</div><div class="v">同一预算下，A 与 B 的垂直距离 = 数据效果。</div></div>
-      <div class="card good"><div class="t">沿横轴比</div><div class="v">同一数据的斜率 = 效率；两条线相交 = 交叉点。</div></div>
-      <div class="card"><div class="t">看尾部</div><div class="v">曲线趋平 = 饱和，再加预算不划算。</div></div>
-    </div>
-    <div class="gloss"><b>名词解释</b>曲线 = 预算—效果；单点只能回答“这个预算下谁增益大”，回答不了“谁更高效”。</div>
-    <div class="foot"><span>15 例子：R01 预算曲线</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+<section class="slide" data-screen-label="14 标准卡">
+    <div class="eyebrow">选型标准 · 标准卡 v1 <span class="tag next" style="margin-left:10px">02 选型标准</span></div>
+    <h2>标准卡 v1：六行，直接能执行</h2>
+    <table style="font-size:17.5px">
+      <tr><th style="width:12%">行</th><th>v1 规则</th></tr>
+      <tr><td><strong>考场</strong></td><td>RobotWin 5 task；Easy；50 ep/task；同镜像、同分片、同种子（准入统一 250 集）</td></tr>
+      <tr><td><strong>参照</strong></td><td>主：官方 ckpt 同栈复现（同 sft/cotrain）；辅：历史伙伴中位数（同协议、同 n、按日期冻结，N≥5）</td></tr>
+      <tr><td><strong>指标</strong></td><td>5-task 平均成功率 + 按 task 分层的 95% CI</td></tr>
+      <tr><td><strong>准入</strong></td><td>非劣性：达标 = Δ 的 95% CI 下限 ≥ 0；持平 = CI 跨 0（算通过）；不达标 = CI 上限 &lt; 0</td></tr>
+      <tr><td><strong>采用</strong></td><td>高于官方 → 伙伴；持平 → 官方也行，按成本/部署/定制选；低于 → 官方</td></tr>
+      <tr><td><strong>排序</strong></td><td>按高出官方幅度降序；同分看 CI 下限 → 延迟 → 成本 → 失败 task 数</td></tr>
+    </table>
+    <p class="small" style="margin-top:10px">准入统一 5 task × 50 ep = 250 集；100 ep 只用于对齐全量；partial 不进判定。</p>
+    <p class="quote" style="margin-top:8px">这张卡是第二章的产出；后面按考场、参照、指标、准入、采用、排序逐项解释。</p>
+    <div class="gloss"><b>名词解释</b>准入 = 技术门槛；采用 = 商业选择；持平 = Δ 的 95% CI 跨 0；排序 = 过线之后怎么选。</div>
+    <div class="foot"><span>14 标准卡</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <!-- 12 -->
-  <section class="slide" data-screen-label="16 官方参照">
-    <div class="eyebrow">第 3 步 · 选基线（1/2）· 官方参照 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
-    <h2>官方参照：一套协议、一份快照、一个入口</h2>
+<section class="slide" data-screen-label="15 七步映射">
+    <div class="eyebrow">选型标准 · 论文七步怎么支撑标准卡 <span class="tag next" style="margin-left:10px">02 选型标准</span></div>
+    <h2>论文七步，给标准卡提供依据</h2>
+    <table style="font-size:17px">
+      <tr><th style="width:16%">论文七步</th><th style="width:34%">论文里问什么</th><th>和标准卡的关系</th></tr>
+      <tr><td>1 定义问题</td><td>要证明什么</td><td>准入：达标线 = 不低于官方</td></tr>
+      <tr><td>2 设计变量</td><td>改什么、看什么、其余固定</td><td>考场：只变模型，其他全固定</td></tr>
+      <tr><td>3 选基线</td><td>和谁比</td><td>参照：官方 ckpt 同栈复现</td></tr>
+      <tr><td>4 多考场</td><td>同分布 / OOD / 跨考场</td><td>考场：固定 5 task；OOD 另开</td></tr>
+      <tr><td>5 指标与统计</td><td>看什么数、稳不稳</td><td>指标：成功率 + CI + 持平带</td></tr>
+      <tr><td>6 失败分析</td><td>错在哪、为什么</td><td>不单独占卡行：解释分数，不改判定</td></tr>
+      <tr><td>7 结论边界</td><td>能外推到哪</td><td>不单独占卡行：结论只写三种结果</td></tr>
+    </table>
+    <p class="sub" style="margin-top:10px">七步和六行不是一一对应：六行是执行卡，七步是设计依据。论文给方法，实际问题定标准。</p>
+    <div class="gloss"><b>名词解释</b>七步来自论文；标准卡是我们的执行版。两者不是两套东西，是同一套逻辑的两种写法。</div>
+    <div class="foot"><span>15 七步映射</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  </section>
+
+<section class="slide" data-screen-label="16 达标线">
+    <div class="eyebrow">选型标准 · 准入线 <span class="tag next" style="margin-left:10px">02 选型标准</span></div>
+    <h2>达标线只有一条：不低于官方</h2>
+    <div class="cols3">
+      <div class="card good"><div class="t">高于官方</div><div class="v">Δ 的 95% CI 下限 ≥ 0：达标，优先用伙伴。</div></div>
+      <div class="card warn"><div class="t">持平</div><div class="v">Δ 的 95% CI 跨 0：算通过；官方也行，按采用理由选。</div></div>
+      <div class="card bad"><div class="t">低于官方</div><div class="v">Δ 的 95% CI 上限 &lt; 0：不达标；用官方。</div></div>
+    </div>
+    <div class="formula" style="font-size:26px">Δ = 伙伴 5-task 均值 − 官方同栈复现 93.2%<br/>Δ 的 95% CI 跨 0 = 持平；不用点估计一刀切</div>
+    <p class="sub" style="margin-top:8px"><strong>本考场参照 = 93.2%</strong>（5 task × 50 ep）；官方榜单 92.0% 只用于说明校准偏移，不参与判定。</p>
+    <table style="margin-top:12px">
+      <tr><th style="width:30%">持平时仍用伙伴的理由</th><th>例子</th></tr>
+      <tr><td>官方不能商用 / 不能改</td><td>license 限制、只读、不能微调</td></tr>
+      <tr><td>官方不覆盖你们的场景</td><td>task、本体、物料、工位和榜单不同</td></tr>
+      <tr><td>伙伴能持续迭代 / 运维</td><td>用你们的数据继续训、能闭环</td></tr>
+      <tr><td>成本 / 延迟 / 部署</td><td>官方太大、太慢、卡不匹配</td></tr>
+    </table>
+    <p class="sub" style="margin-top:8px"><strong>准入 ≠ 上线：</strong>过线只代表合作候选；上线另过绝对分 + 真机/Sim2Real 验收。以后伙伴多了，加历史伙伴中位数做辅助线（同协议、同 n、按日期冻结、N≥5），只看位置，不替代准入线。</p>
+    <div class="gloss"><b>名词解释</b>准入 = 技术门槛；持平 = Δ 的 95% CI 跨 0；辅助线 = 历史伙伴中位数，不用于判达标。</div>
+    <div class="foot"><span>16 达标线</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  </section>
+
+<section class="slide" data-screen-label="17 官方参照">
+    <div class="eyebrow">选型标准 · 参照（1/2）· 官方口径 <span class="tag next" style="margin-left:10px">02 选型标准</span></div>
+    <h2>官方参照：一套口径、一份快照、一组来源</h2>
     <div class="cols" style="grid-template-columns:1.12fr .88fr;gap:28px">
       <div class="col">
         <h3>官方怎么跑</h3>
@@ -383,7 +380,7 @@
           <tr><td><strong>训练数据</strong></td><td>50 demo_clean × 50 task = 2,500 demos</td></tr>
           <tr><td><strong>评测协议</strong></td><td>100 trials/task；Easy=clean，Hard=randomized</td></tr>
           <tr><td><strong>接口</strong></td><td>XPolicyLab 标准接口</td></tr>
-          <tr><td><strong>硬件/精度</strong></td><td>榜单未逐条披露；论文/代码仓为 bf16</td></tr>
+          <tr><td><strong>硬件/精度</strong></td><td>榜单未逐条披露；论文口径为 bf16</td></tr>
           <tr><td><strong>排名</strong></td><td>50 task 平均，Easy / Hard 分开</td></tr>
         </table>
       </div>
@@ -391,29 +388,30 @@
         <h3>官方锚点（快照 2026-11-20）</h3>
         <table>
           <tr><th>模型</th><th>click_bell</th><th>Easy</th><th>Hard</th></tr>
-          <tr><td><strong>ACT</strong></td><td>58%</td><td>29.74%</td><td>1.74%</td></tr>
-          <tr><td><strong>DP</strong></td><td>54%</td><td>28.04%</td><td>0.64%</td></tr>
-          <tr><td><strong>X-VLA</strong></td><td>100%</td><td>67.96%</td><td>20.95%</td></tr>
+          <tr><td><strong>ACT（sft）</strong></td><td>58%</td><td>29.74%</td><td>1.74%</td></tr>
+          <tr><td><strong>DP（sft）</strong></td><td>54%</td><td>28.04%</td><td>0.64%</td></tr>
+          <tr><td><strong>X-VLA（cotrain）</strong></td><td>100%</td><td>67.96%</td><td>20.95%</td></tr>
         </table>
-        <p class="small" style="margin-top:8px">click_bell = 我们校准的锚点 task；Easy / Hard = 50 task 均值。</p>
+        <p class="small" style="margin-top:8px">click_bell = 我们校准的锚点 task；Easy / Hard = 50 task 均值。<br/>sft = 每 task 一个 ckpt 再平均；cotrain = 一个策略训 50 task；两种均值不能直接横比。</p>
       </div>
     </div>
     <div style="margin-top:14px;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font-size:16px;line-height:1.7;color:#cbd7ea">
       <strong style="color:var(--primary);font-family:var(--mono);font-size:13px;letter-spacing:.06em">来源</strong>　
       榜单页 <code>robotwin-platform.github.io/leaderboard</code>　｜　
       官方 JSON <code>…/data/robotwin_leaderboard.json</code>　｜　
-      本仓快照 <code>docs/data/official/robotwin_leaderboard_2026-11-20.json</code>
+      固定版快照 <code>2026-11-20</code>
     </div>
     <p class="sub" style="margin-top:10px">快照是 <strong>37 个模型条目 × 50 个 task</strong> 的只读副本；榜单会变，引用必须带版本。</p>
-    <p style="margin-top:6px;font-size:17px;line-height:1.6;color:var(--muted)">官方值不手抄：由 <code>calibration_row.py</code> 从快照读取，生成对照行。整理成清单：<a href="../tutorial/official-baselines.html" style="color:var(--primary)">tutorial/official-baselines</a>。</p>
+    <p style="margin-top:6px;font-size:17px;line-height:1.6;color:var(--muted)">官方值不手抄：统一从固定版快照读取，再生成对照行。完整清单见<a href="../tutorial/official-baselines.html" style="color:var(--primary)">《官方基线清单》</a>。</p>
     <p class="quote" style="margin-top:12px">官方值是作者机器上的结果，不是我们机器上的真值；所以要拿官方 ckpt 在我们机器上再跑一遍。</p>
     <div class="gloss"><b>名词解释</b>快照 = 官方 JSON 在某天的只读副本；锚点 = 用来核对尺子的固定 task；50 task 均值 = 官方排名口径，不是单个 task 的分数。</div>
-    <div class="foot"><span>16 官方参照</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>17 官方参照</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <section class="slide" data-screen-label="17 对照链">
-    <div class="eyebrow">第 3 步 · 选基线（2/2）· 对照链 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
+<section class="slide" data-screen-label="18 对照链">
+    <div class="eyebrow">选型标准 · 参照（2/2）· 对照链 <span class="tag next" style="margin-left:10px">02 选型标准</span></div>
     <h2>参照是一条链：官方 → 我们复现 → 伙伴</h2>
+    <p class="sub" style="margin:0 0 6px"><strong>为什么不是直接和榜单 67.96% 比：</strong>机器、精度、集数不同；先在同一把尺子上复现，得到 66.56%，再用它当参照。</p>
     <div class="flow">
       <div class="node"><b>官方榜单</b><span>X-VLA Easy 67.96%<br/>50 task × 100 trials</span></div>
       <div class="arr">→</div>
@@ -423,78 +421,130 @@
     </div>
     <div class="cols3" style="margin-top:14px">
       <div class="card"><div class="t">全量校准</div><div class="v">50 task × 100 ep：官方 bf16，我们 V100 fp32；67.96% vs 66.56%，差 <strong>−1.40pp</strong>。</div></div>
-      <div class="card good"><div class="t">日常考场</div><div class="v">5 task × 50 ep（官方 100 trials）：官方 92.0%，我们 93.2%，差 <strong>+1.2pp</strong>（n=50 噪声带内）。</div></div>
+      <div class="card good"><div class="t">日常考场</div><div class="v">5 task × 50 ep（官方 100 trials）：官方 92.0%，我们 93.2%，差 <strong>+1.2pp</strong>（在噪声内，偏移≈0）。</div></div>
       <div class="card warn"><div class="t">ACT/DP 不能这样算</div><div class="v">公开 ckpt 是 100-demo，官方 50-demo；92%/80% vs 58%/54% 是口径差，不是尺子松。</div></div>
     </div>
     <div class="formula" style="font-size:26px;margin:16px 0 8px">Δ(伙伴, 官方) ≈ [伙伴 − 我们复现] + [我们复现 − 官方]</div>
     <p class="sub" style="margin-top:0">第一项同栈直接测；第二项是校准偏移；两项相加只能给区间，不能给精确值。不能拿伙伴分数直接减榜单值。</p>
-    <p class="sub" style="margin-top:6px"><strong>三种参照</strong>：自身基线（同模型 A 组）算增益；外部基线（官方 ckpt）定位差距；<br/>下限基线（随机动作）排除白送。</p>
-    <div class="gloss"><b>名词解释</b>同栈 = 同机器、同镜像、同协议；ep = trial = 一次完整尝试；校准 = 用官方 ckpt 验我们的尺子；偏移 = 系统性差；间接比较 = 通过共同参照传递。完整清单：<a href="../tutorial/official-baselines.html" style="color:var(--primary)">tutorial/official-baselines</a>。</div>
-    <div class="foot"><span>17 对照链</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="gloss"><b>名词解释</b>同栈 = 同机器、同镜像、同协议；ep = trial = 一次完整尝试；校准 = 用官方 ckpt 验我们的尺子；偏移在噪声内按 0 处理。完整清单见<a href="../tutorial/official-baselines.html" style="color:var(--primary)">《官方基线清单》</a>。</div>
+    <div class="foot"><span>18 对照链</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <!-- 13 -->
-  <section class="slide" data-screen-label="18 多考场与泛化">
-    <div class="eyebrow">第 4 步 · 多考场与泛化 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
-    <h2>一个考场的高分，不等于模型有泛化能力</h2>
-    <table><tr><th>评测域</th><th>怎么设计</th><th>能说明</th><th>不能说明</th></tr><tr><td>同分布</td><td>同任务/场景/数据口径</td><td>是否学会目标能力</td><td>换环境行不行</td></tr><tr><td>分布外 OOD</td><td>换物体/材质/光照/位姿</td><td>鲁棒性</td><td>跨本体一定行</td></tr><tr><td>跨考场</td><td>RoboTwin + LIBERO + …</td><td>能力迁移</td><td>合成一个总分</td></tr><tr><td>跨本体</td><td>不同关节/相机/动作</td><td>embodiment 泛化</td><td>adapter 无偏差</td></tr><tr><td>Sim2Real</td><td>仿真训练、真机测试</td><td>真实外部效度</td><td>仿真可替代真机</td></tr></table>
-    <div class="formula">覆盖度 = 考了多少题；泛化 = 没见过的条件还能不能用。两者分开报告。</div>
-    <div class="gloss"><b>名词解释</b>In-distribution = 接近训练分布；OOD = 分布外；embodiment = 机器人本体；Sim2Real = 仿真到真实。</div>
-    <div class="foot"><span>18 多考场与泛化</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+<section class="slide" data-screen-label="19 考场与样本量">
+    <div class="eyebrow">选型标准 · 考场与样本量 <span class="tag next" style="margin-left:10px">02 选型标准</span></div>
+    <h2>考场先固定：5 task、50 ep、同种子</h2>
+    <div class="cols" style="grid-template-columns:1.1fr .9fr;gap:28px">
+      <div class="col">
+        <h3>我们的考场</h3>
+        <table>
+          <tr><th style="width:22%">项</th><th>取值</th></tr>
+          <tr><td><strong>task</strong></td><td>grab_roller / adjust_bottle / place_phone_stand / click_bell / handover_block</td></tr>
+          <tr><td><strong>难度</strong></td><td>Easy；Hard 作为鲁棒性加测</td></tr>
+          <tr><td><strong>每 task</strong></td><td>50 ep（官方参照 100 trials）</td></tr>
+          <tr><td><strong>总量</strong></td><td>5 × 50 = 250 ep</td></tr>
+          <tr><td><strong>固定</strong></td><td>同镜像、同分片、同种子</td></tr>
+        </table>
+      </div>
+      <div class="col">
+        <h3>样本量与噪声</h3>
+        <table>
+          <tr><th>样本量</th><th>二项近似 95% CI 半宽（p≈0.9）</th></tr>
+          <tr><td>n=50（单 task）</td><td>±8.3pp</td></tr>
+          <tr><td>n=100（单 task）</td><td>±5.9pp</td></tr>
+          <tr><td>n=250（5 task 合计）</td><td>≈±3.7pp</td></tr>
+          <tr><td>n=5000（50 task × 100）</td><td>±0.8pp</td></tr>
+        </table>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:10px"><strong>5 task 不等于 50 task。</strong>5 task 的 250 集不能拿去对 50-task 均值；跨考场、跨本体、Sim2Real 要另开实验，不能混进这张卡。准入统一 5 task × 50 ep；100 ep 只用于对齐全量；partial 不进判定。</p>
+    <div class="gloss"><b>名词解释</b>CI = 置信区间；本表是单臂二项近似，实际按 task 分层 bootstrap；持平看 Δ 的 CI 是否跨 0；覆盖度 = 考了多少 task，不等于泛化能力。</div>
+    <div class="foot"><span>19 考场与样本量</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <!-- 14 -->
-  <section class="slide" data-screen-label="19 指标与统计">
-    <div class="eyebrow">第 5 步 · 指标与统计 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
-    <h2>论文用 seeds、区间和显著性，不靠一句“更高”</h2>
-    <p class="sub" style="margin:0 0 8px">指标 = 你看的数；统计 = 这个数稳不稳。论文的做法是：</p>
+<section class="slide" data-screen-label="20 指标与统计">
+    <div class="eyebrow">选型标准 · 指标与统计 <span class="tag next" style="margin-left:10px">02 选型标准</span></div>
+    <h2>看三个数：成功率、n、区间</h2>
+    <p class="sub" style="margin:0 0 8px">指标回答“多少”，统计回答“稳不稳”；两者一起才能判达标。</p>
     <div class="cols3">
-      <div class="card"><div class="t">样本量 n</div><div class="v">RoboTwin 100 rollouts/task；LIBERO 3 seeds；SimplerEnv 288 episodes。</div></div>
-      <div class="card"><div class="t">不确定性</div><div class="v">LIBERO 报均值±标准误；CALVIN 用长程成功率分布；我们每格报 95% CI。</div></div>
-      <div class="card"><div class="t">显著性</div><div class="v">LIBERO 用两尾 t-test，p=0.05；多重比较要防止偶然显著。</div></div>
-      <div class="card"><div class="t">聚合</div><div class="v">总体平均会被简单题带偏；要同时看 per-task 与 macro-average。</div></div>
-      <div class="card"><div class="t">重复轮</div><div class="v">同配置 r2/r3，区分模型差异与运行方差。</div></div>
+      <div class="card"><div class="t">主指标</div><div class="v">5-task 平均成功率；每 task 先算，再平均（macro）。</div></div>
+      <div class="card"><div class="t">样本量</div><div class="v">准入 50 ep/task；100 ep 只用于对齐全量；报实际 n。</div></div>
+      <div class="card good"><div class="t">不确定性</div><div class="v">报按 task 分层的 95% CI；看 Δ 的 CI 是否跨 0。</div></div>
+      <div class="card"><div class="t">聚合</div><div class="v">不要用总 trial 平均；会被简单题带偏，掩盖偏科。</div></div>
+      <div class="card"><div class="t">重复轮</div><div class="v">同配置再跑一轮，区分模型差异与运行方差。</div></div>
       <div class="card warn"><div class="t">表述</div><div class="v">“未观察到显著差异”不等于“证明没有差异”。</div></div>
     </div>
-    <div class="gloss"><b>名词解释</b>指标 = 你看的数（成功率、完成度、耗时）；统计 = 这个数稳不稳；标准误 = 均值的不确定性；p-value = 在“没有差异”假设下看到当前结果的概率；macro-average = 每 task 先算再平均。</div>
-    <div class="foot"><span>19 指标与统计</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="formula">Δ 的 95% CI 下限 ≥ 0 → 达标；上限 &lt; 0 → 不达标；跨 0 → 持平。</div>
+    <div class="gloss"><b>名词解释</b>CI = 置信区间；macro-average = 每 task 先算再平均；持平 = Δ 的 95% CI 跨 0。</div>
+    <div class="foot"><span>20 指标与统计</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <!-- 15 -->
-  <section class="slide" data-screen-label="20 失败分析">
-    <div class="eyebrow">第 6 步 · 失败分析 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
-    <h2>论文靠失败模式解释分数，不只看平均值</h2>
-    <div class="cols">
-      <div class="col"><h3>量化</h3><ul><li>per-task 热力图与长尾</li><li>fail/error/timeout 分开</li><li>步数、耗时、重试分布</li><li>最难 task / 最坏种子</li></ul></div>
-      <div class="col"><h3>定性</h3><ul><li>视频：滑落、碰撞、振荡、停住</li><li>观测/动作：输入与维度是否错</li><li>训练日志：过拟合、数据污染</li><li>归因：感知/规划/控制/环境</li></ul></div>
+<section class="slide" data-screen-label="21 失败分析与结论">
+    <div class="eyebrow">选型标准 · 失败分析与结论 <span class="tag next" style="margin-left:10px">02 选型标准</span></div>
+    <h2>失败分析解释分数，结论只写三种结果</h2>
+    <div class="cols" style="grid-template-columns:1.05fr .95fr;gap:30px">
+      <div class="col">
+        <h3>失败分析看什么</h3>
+        <ul>
+          <li>per-task 热力图：哪几个 task 掉</li>
+          <li>fail / error / timeout 分开</li>
+          <li>视频、动作、日志：归因到感知/规划/控制/环境</li>
+          <li>同分 80%：一个偏科、一个均衡，改进方向不同</li>
+        </ul>
+        <table style="margin-top:10px">
+          <tr><th>同分 80%</th><th>模型 A</th><th>模型 B</th></tr>
+          <tr><td>简单题</td><td>100%</td><td>85%</td></tr>
+          <tr><td>难题</td><td>40%</td><td>75%</td></tr>
+        </table>
+      </div>
+      <div class="col">
+        <h3>结论模板</h3>
+        <div class="formula" style="font-size:19px;margin:0 0 10px">在 [5 task / Easy / 50 ep] 下，伙伴 [X%] vs 官方同栈 [Y%]，Δ [..]，判定 [达标/持平/不达标]，采用 [伙伴/官方]。</div>
+        <div class="card good"><div class="t">达标</div><div class="v">Δ 的 95% CI 下限 ≥ 0 → 用伙伴。</div></div>
+        <div class="card warn" style="margin-top:8px"><div class="t">持平</div><div class="v">Δ 的 95% CI 跨 0 → 官方也行，按成本/部署/定制选。</div></div>
+        <div class="card bad" style="margin-top:8px"><div class="t">不达标</div><div class="v">Δ 的 95% CI 上限 &lt; 0 → 用官方。</div></div>
+      </div>
     </div>
-    <table style="margin-top:16px"><tr><th>同分 80%</th><th>模型 A</th><th>模型 B</th><th>结论</th></tr><tr><td>能力画像</td><td>简单题 100%，难题 40%</td><td>简单题 85%，难题 75%</td><td>B 更均衡</td></tr><tr><td>失败方式</td><td>多为 timeout</td><td>多为 grasp miss</td><td>改进方向不同</td></tr></table>
-    <div class="gloss"><b>名词解释</b>热力图 = 用颜色看每 task 表现；长尾 = 少数难题拉低整体；grasp miss = 没抓到；timeout = 超时。</div>
-    <div class="foot"><span>20 失败分析</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <p class="sub" style="margin-top:8px"><strong>判定通知：</strong>未通过附 per-task 失败摘要；持平附采用理由；同一协议版本内可复跑一次。</p>
+    <div class="gloss"><b>名词解释</b>归因 = 把失败归到哪一层；持平 = Δ 的 95% CI 跨 0；采用 = 技术达标后用谁。</div>
+    <div class="foot"><span>21 失败分析与结论</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <!-- 16 -->
-  <section class="slide" data-screen-label="21 结论模板">
-    <div class="eyebrow">第 7 步 · 结论边界 <span class="tag next" style="margin-left:10px">02 通用方法</span></div>
-    <h2>结论必须同时写清证据、条件和边界</h2>
-    <div class="formula">在 [模型/权重] + [训练条件] + [考场/协议] + [资源] 下，<br/>相对 [基线]，[指标] 变化 [效应量 + 区间]；<br/>适用于 [范围]，不适用于 [未测条件]。</div>
-    <div class="cols"><div class="card bad"><div class="t">不合格</div><div class="v">“ACT 比 DP 好。”<br/>“数据越多越好。”<br/>“这个模型泛化强。”</div></div><div class="card good"><div class="t">可检验</div><div class="v">“V100 fp32、同 40k 步、RoboTwin 5 task 下，数据 B 对 ACT Hard 成功率提升 X pp（95% CI …），对 DP 未观察到同样收益；不跨本体、不跨真机。”</div></div></div>
-    <div class="gloss"><b>名词解释</b>边界 = 结论适用条件；可检验 = 别人能用同样数据/协议复核；未观察到 ≠ 证明没有。</div>
-    <div class="foot"><span>21 结论模板</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+<section class="slide" data-screen-label="22 例子：标准卡走一遍">
+    <div class="eyebrow">选型标准 · 例子 <span class="tag next" style="margin-left:10px">02 选型标准</span></div>
+    <h2>用真实数据走一遍：先看参照行，再填候选行</h2>
+    <div class="cols" style="grid-template-columns:1.15fr .85fr;gap:26px">
+      <div class="col">
+        <table style="font-size:17px">
+          <tr><th style="width:26%">对象</th><th>5-task 均值</th><th>Δ vs 参照</th><th>判定 / 采用</th></tr>
+          <tr><td><strong>参照：官方 X-VLA 同栈复现</strong></td><td>93.2%（233/250）</td><td>—</td><td>参照（不是伙伴）</td></tr>
+          <tr><td><strong>候选：伙伴 A</strong></td><td>待跑</td><td>待填</td><td>待判定</td></tr>
+          <tr><td><strong>自检：参照 vs 自身</strong></td><td>93.2%</td><td>0</td><td>恒等，校验表格</td></tr>
+        </table>
+      </div>
+      <div class="col">
+        <div class="card warn"><div class="t">ACT/DP 为什么不能填</div><div class="v">公开 ckpt 是 100-demo，官方榜单是 50-demo；只有 click_bell 92%/80%，不能当 5-task 候选，只能标“不可比”。</div></div>
+        <p class="small" style="margin-top:8px">参照行是真数据；候选行等伙伴跑完再填。</p>
+      </div>
+    </div>
+    <div class="formula" style="font-size:24px;margin-top:14px">填表三步：同 5 task / 50 ep 跑 → 减参照 93.2% → Δ 的 95% CI 对 0 → 判定</div>
+    <p class="quote" style="margin-top:12px">没有同口径的数，宁可不填，也不要拿不可比的数凑。</p>
+    <div class="gloss"><b>名词解释</b>参照行 = 同栈跑的官方 ckpt；校准偏移 = 参照 − 官方（在噪声内按 0）；不可比 = 口径不同。</div>
+    <div class="foot"><span>22 例子：标准卡走一遍</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <!-- 17 -->
-<section class="slide cover divider" data-screen-label="22 第三章">
+
+
+<section class="slide cover divider" data-screen-label="23 第三章">
     <div class="chapter-no">03</div>
-    <div class="eyebrow">Chapter 03 · 工程地基</div>
-    <h1>实验设计好了，怎么跑可信</h1>
-    <p class="lead">模型、考场、环境、协议、运行、指标、证据、治理——八要素保证分数不是坏的。</p>
+    <div class="eyebrow">Chapter 03 · 怎么落地</div>
+    <h1>把标准跑成可信的分数</h1>
+    <p class="lead">模型、考场、环境、协议、运行、指标、证据、治理——八要素保证分数不是坏的，再按标准卡执行验收。</p>
     <div class="chip-row"><span class="chip">ModelAdapter</span><span class="chip">Benchmark</span><span class="chip">SAPIEN / MuJoCo</span><span class="chip">Protocol</span><span class="chip">Metrics</span><span class="chip">Evidence</span><span class="chip">Gates</span></div>
-    <div class="foot"><span>22 第三章</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>23 第三章</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <section class="slide" data-screen-label="23 工程地基">
-    <div class="eyebrow">工程地基 · 让实验真的跑得起来 <span class="tag next" style="margin-left:10px">03 工程地基</span></div>
+<section class="slide" data-screen-label="24 工程地基">
+    <div class="eyebrow">工程地基 · 让实验真的跑得起来 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
     <h2>论文设计完实验后，还需要八要素保证分数可信</h2>
     <div class="cols3">
       <div class="card"><div class="t">模型</div><div class="v">权重、adapter、serve 契约</div></div>
@@ -508,51 +558,62 @@
       <div class="card warn"><div class="t">顺序</div><div class="v">先设计评价，再做工程；不要用工程复杂度替代研究问题。</div></div>
     </div>
     <div class="gloss"><b>名词解释</b>adapter = 模型与考场转换层；manifest = 运行清单；校准 = 检查尺子偏多少；门禁 = 阻止坏结果进表。</div>
-    <div class="foot"><span>23 工程地基</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>24 工程地基</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <!-- 18 -->
-  <section class="slide" data-screen-label="24 模型与适配器">
-    <div class="eyebrow">工程 1 · 模型与适配器 <span class="tag next" style="margin-left:10px">03 工程地基</span></div>
-    <h2>“用了哪个模型”至少有四层</h2>
-    <div class="cols3"><div class="card"><div class="t">身份</div><div class="v">模型族、权重 repo、revision、训练数据。</div></div><div class="card"><div class="t">Adapter</div><div class="v">观测预处理、动作后处理、chunk/queue、reset。</div></div><div class="card"><div class="t">Serve</div><div class="v">镜像 digest、相机、resize、归一化、healthcheck。</div></div><div class="card"><div class="t">能力</div><div class="v">动作维度、状态维度、支持 task。</div></div></div>
-    <table style="margin-top:18px"><tr><th>模型</th><th>契约</th><th>适配重点</th></tr><tr><td>X-VLA</td><td>EE 16D quat</td><td>20D rot6d→16D；三相机；planner</td></tr><tr><td>ACT / DP</td><td>qpos 14D</td><td>ACT 要 resize；DP 不要；动作块队列</td></tr><tr><td>DB-CogACT</td><td>qpos 14D，按 task 分头</td><td>权重子目录、fp16</td></tr></table>
-    <div class="gloss"><b>名词解释</b>qpos = 关节角；EE = 末端位姿；quat/rot6d = 旋转表示；chunk = 一段动作；queue = 动作缓冲；digest = 镜像指纹。</div>
-    <div class="foot"><span>24 模型与适配器</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+<section class="slide" data-screen-label="25 伙伴交付契约">
+    <div class="eyebrow">工程 1 · 伙伴交付契约 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
+    <h2>伙伴要交什么：五样东西，缺一样不能开跑</h2>
+    <table style="font-size:17.5px">
+      <tr><th style="width:16%">交付物</th><th style="width:54%">具体要求</th><th>谁来验</th></tr>
+      <tr><td><strong>权重</strong></td><td>repo + revision，或可下载直链；标明训练数据与 task 覆盖</td><td>预检</td></tr>
+      <tr><td><strong>License</strong></td><td>可商用 / 可评测授权；不能只给“研究用途”</td><td>商务</td></tr>
+      <tr><td><strong>推理入口</strong></td><td><code>predict(obs) -&gt; action</code> 脚本，或可起的 serve 镜像</td><td>smoke</td></tr>
+      <tr><td><strong>接口 spec</strong></td><td>动作维度（EE 16D / qpos 14D）、相机、resize、归一化</td><td>adapter 契约测试</td></tr>
+      <tr><td><strong>运行声明</strong></td><td>支持的 task 列表、控制频率、依赖与显存需求</td><td>预检</td></tr>
+    </table>
+    <div class="formula">运行由我们统一在评测平台跑，伙伴不提供卡；提交入口与联系人见配套清单。</div>
+    <div class="gloss"><b>名词解释</b>repo = 权重仓库；revision = 版本号；predict = 给定观测返回动作；serve 镜像 = 可直接起的推理服务；spec = 接口契约。</div>
+    <div class="foot"><span>25 伙伴交付契约</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <!-- 19 -->
-  <section class="slide" data-screen-label="25 考场与环境">
-    <div class="eyebrow">工程 2 · 考场与环境 <span class="tag next" style="margin-left:10px">03 工程地基</span></div>
+<section class="slide" data-screen-label="26 考场与环境">
+    <div class="eyebrow">工程 2 · 考场与环境 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
     <h2>考卷由 task、本体、仿真器和资产共同组成</h2>
     <table><tr><th>层</th><th>管什么</th><th>差异例子</th><th>不一致后果</th></tr><tr><td>Task suite</td><td>题目与覆盖</td><td>RoboTwin 50 / LIBERO 130</td><td>覆盖面不同，不能混排</td></tr><tr><td>本体</td><td>关节、动作、相机</td><td>14D qpos / 7D EE</td><td>维度或语义错</td></tr><tr><td>仿真后端</td><td>物理、碰撞、渲染</td><td>SAPIEN / MuJoCo / PyBullet</td><td>分数不可直接横比</td></tr><tr><td>资产</td><td>物体、材质、URDF</td><td>revision、挂载、实体数量</td><td>场景漂移</td></tr></table>
     <div class="formula">同模型 + 同协议 + 不同环境 = 不同考试；先固定考场，才能归因给模型。</div>
     <div class="gloss"><b>名词解释</b>suite = 一组 task；URDF = 机器人结构文件；SAPIEN/MuJoCo/PyBullet = 三种仿真后端；资产 revision = 场景文件版本。</div>
-    <div class="foot"><span>25 考场与环境</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>26 考场与环境</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <!-- 20 -->
-  <section class="slide" data-screen-label="26 协议与运行">
-    <div class="eyebrow">工程 3 · 协议与运行 <span class="tag next" style="margin-left:10px">03 工程地基</span></div>
+<section class="slide" data-screen-label="27 协议与运行">
+    <div class="eyebrow">工程 3 · 协议与运行 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
     <h2>协议决定“怎么考”，运行决定“有没有考坏”</h2>
-    <div class="cols"><div class="col"><h3>协议</h3><ul><li>种子与逐集种子表</li><li>目标 n / 实际 n</li><li>Easy/Hard 与随机化</li><li>max_steps / timeout</li><li>精度、镜像、重复轮</li></ul></div><div class="col"><h3>运行</h3><ul><li>serve 与环境分卡</li><li>端口/容器名参数化</li><li>分片与资源隔离</li><li>失败隔离与恢复</li><li>日志、GPU、episode 进度</li></ul></div></div>
+    <div class="cols"><div class="col"><h3>协议</h3><ul><li>种子与逐集种子表</li><li>目标 n / 实际 n</li><li>Easy/Hard 与随机化</li><li>max_steps / timeout</li><li>精度、镜像、重复轮</li><li>版本冻结：protocol_version + 快照日期</li></ul></div><div class="col"><h3>运行</h3><ul><li>serve 与环境分卡</li><li>端口/容器名参数化</li><li>分片与资源隔离</li><li>失败隔离与恢复</li><li>日志、GPU、episode 进度</li></ul></div></div>
     <div class="formula">protocol_version = 考场 + n + 种子策略 + task_config + max_steps + harness + 镜像 digest</div>
+    <p class="small" style="margin-top:8px">本次评估锁定的 protocol_version 与快照日期，评估中途不变；变更提前通知，旧结果按旧版判定。</p>
     <div class="gloss"><b>名词解释</b>seed = 随机种子；max_steps = 单集最多步数；shard = 分片进程；resume = 从已完成点继续；fail fast = 不烧卡就拒绝错配置。</div>
-    <div class="foot"><span>26 协议与运行</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>27 协议与运行</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <!-- 21 -->
-  <section class="slide" data-screen-label="27 指标与统计">
-    <div class="eyebrow">工程 4 · 指标与统计 <span class="tag next" style="margin-left:10px">03 工程地基</span></div>
-    <h2>成功率只是分子/分母，论文还会看迁移、长程与排名</h2>
-    <table><tr><th>指标</th><th>回答什么</th><th>论文例子</th></tr><tr><td>成功率</td><td>成功多少</td><td>RoboTwin / CALVIN</td></tr><tr><td>FWT / NBT / AUC</td><td>迁移、遗忘、学习曲线</td><td>LIBERO</td></tr><tr><td>LH-MTLC 1–5</td><td>长程组合能力</td><td>CALVIN</td></tr><tr><td>MMRV / Pearson r</td><td>仿真排名是否接近真机</td><td>SimplerEnv</td></tr><tr><td>n / CI / repeats</td><td>结论有多稳</td><td>所有论文都需要</td></tr></table>
-    <div class="gloss"><b>名词解释</b>CI = 置信区间；FWT/NBT = 前向/后向迁移；AUC = 曲线下面积；MMRV = 仿真排名误差；repeat = 同配置重复实验。</div>
-    <div class="foot"><span>27 指标与统计</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+<section class="slide" data-screen-label="28 指标实现">
+    <div class="eyebrow">工程 4 · 指标实现与聚合 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
+    <h2>同一个成功率，算法不同结果就不同</h2>
+    <table style="font-size:17.5px">
+      <tr><th style="width:16%">口径</th><th style="width:42%">怎么算</th><th>常见错</th></tr>
+      <tr><td><strong>成功率</strong></td><td>成功集 / 总集；error、timeout 都要算失败</td><td>把 error 剔出分母，分数变好看</td></tr>
+      <tr><td><strong>macro-average</strong></td><td>先算每 task，再对 task 平均</td><td>用总 trial 平均，被简单题带偏</td></tr>
+      <tr><td><strong>CI</strong></td><td>按 n 和 p 算 Wilson / 正态区间</td><td>只报点估计，不给区间</td></tr>
+      <tr><td><strong>重复轮</strong></td><td>同配置 r2/r3，报轮间波动</td><td>把运行方差当模型差异</td></tr>
+      <tr><td><strong>覆盖率</strong></td><td>covered_tasks / 目标 task</td><td>只跑 3/5 却报 5-task 均值</td></tr>
+    </table>
+    <div class="formula">第二章第 20 页定“看什么”；这一页定“怎么算、怎么聚合、怎么存”。</div>
+    <div class="gloss"><b>名词解释</b>macro = 先 per-task 再平均；micro = 用总 trial 平均；Wilson = 小样本成功率区间算法；partial = 没跑满目标 n。</div>
+    <div class="foot"><span>28 指标实现</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <!-- 22 -->
-  <section class="slide" data-screen-label="28 证据与归档">
-    <div class="eyebrow">工程 5 · 证据与增量归档 <span class="tag next" style="margin-left:10px">03 工程地基</span></div>
+<section class="slide" data-screen-label="29 证据与归档">
+    <div class="eyebrow">工程 5 · 证据与增量归档 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
     <h2>论文结论也必须能追回原始 episode</h2>
     <div class="flow"><div class="node"><b>Run ID</b><span>哪次运行</span></div><div class="arr">→</div><div class="node"><b>Manifest</b><span>配置/完成状态</span></div><div class="arr">→</div><div class="node"><b>Aggregate</b><span>汇总指标</span></div><div class="arr">→</div><div class="node"><b>SQLite</b><span>逐集结果</span></div><div class="arr">→</div><div class="node"><b>JSONL/Video</b><span>原始证据</span></div></div>
     <div class="cols"><div class="tree">&lt;run_id&gt;/
@@ -564,32 +625,21 @@
     aggregate.json
     COMPLETED</div><div class="col"><ul><li>每集原子提交后立即 checkpoint</li><li>checksum 回读才算 committed</li><li>resume 从持久 manifest 恢复</li><li>partial 只进附录</li></ul></div></div>
     <div class="gloss"><b>名词解释</b>manifest = 运行清单；aggregate = 汇总；checkpoint = 持久化断点；checksum = 文件指纹；partial = 没跑满目标 n。</div>
-    <div class="foot"><span>28 证据与归档</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>29 证据与归档</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <!-- 23 -->
-  <section class="slide" data-screen-label="29 治理与校准">
-    <div class="eyebrow">工程 6 · 治理与校准 <span class="tag next" style="margin-left:10px">03 工程地基</span></div>
+<section class="slide" data-screen-label="30 治理与校准">
+    <div class="eyebrow">工程 6 · 治理与校准 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
     <h2>门禁防止坏分数进表，校准检查尺子偏多少</h2>
     <div class="cols"><div class="col"><h3>注册与门禁</h3><ul><li>权重 revision / 镜像 digest</li><li>covered_tasks / protocol_version</li><li>shared / finetuned 分组</li><li>18 道机器门禁</li></ul></div><div class="col"><h3>校准案例</h3><ul><li>X-VLA 50 task：66.56%</li><li>官方快照：67.96%</li><li>差 <strong>−1.40pp</strong></li><li>第 15 道门自动守</li></ul></div></div>
-    <p class="small" style="margin-top:8px">这条链的完整走法：官方参照见第 16 页，对照链见第 17 页。</p>
+    <p class="small" style="margin-top:8px">这条链的完整走法：官方参照见第 17 页，对照链见第 18 页。</p>
     <div class="formula">校准 = 我们的尺子偏多少；门禁 = 这次结果有没有资格被看到；模型评价 = 在这些可信分数上做受控比较。</div>
     <div class="gloss"><b>名词解释</b>registry = 真源表；gate = 机器门禁；shared = 作者权重；finetuned = 在考场数据上训过；校准 = 与官方参照比。</div>
-    <div class="foot"><span>29 治理与校准</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>30 治理与校准</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <!-- 24 -->
-<section class="slide cover divider" data-screen-label="30 第四章">
-    <div class="chapter-no">04</div>
-    <div class="eyebrow">Chapter 04 · 落地检查</div>
-    <h1>把方法变成可执行的检查清单</h1>
-    <p class="lead">完整生命周期、常见失真、十二问、最后一页总结。</p>
-    <div class="chip-row"><span class="chip">全流程</span><span class="chip">八类失真</span><span class="chip">12 个问题</span><span class="chip">总结</span></div>
-    <div class="foot"><span>30 第四章</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
-  </section>
-
-  <section class="slide" data-screen-label="31 全流程">
-    <div class="eyebrow">串起来 · 从研究问题到可引用结论 <span class="tag next" style="margin-left:10px">04 落地检查</span></div>
+<section class="slide" data-screen-label="31 全流程">
+    <div class="eyebrow">串起来 · 从研究问题到可引用结论 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
     <h2>一次完整的模型评价，比“跑分”多这些步骤</h2>
     <div class="flow" style="flex-wrap:wrap"><div class="node"><b>1 问题</b><span>要证明什么</span></div><div class="arr">→</div><div class="node"><b>2 设计</b><span>变量/基线/考场</span></div><div class="arr">→</div><div class="node"><b>3 预检</b><span>权重/镜像/覆盖</span></div><div class="arr">→</div><div class="node"><b>4 Smoke</b><span>验契约</span></div><div class="arr">→</div><div class="node"><b>5 实验</b><span>多条件运行</span></div><div class="arr">→</div><div class="node"><b>6 归档</b><span>逐集证据</span></div><div class="arr">→</div><div class="node"><b>7 分析</b><span>统计/失败/边界</span></div><div class="arr">→</div><div class="node"><b>8 结论</b><span>可引用报告</span></div></div>
     <p class="quote">跑分只是第 5 步；模型评价是 1–8 的完整闭环。</p>
@@ -597,18 +647,16 @@
     <div class="foot"><span>31 全流程</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <!-- 25 -->
-  <section class="slide" data-screen-label="32 常见失真">
-    <div class="eyebrow">避坑 · 八类常见失真 <span class="tag next" style="margin-left:10px">04 落地检查</span></div>
+<section class="slide" data-screen-label="32 常见失真">
+    <div class="eyebrow">避坑 · 八类常见失真 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
     <h2>很多“模型不行”，其实是评测坏了</h2>
     <table style="font-size:16px"><tr><th>现象</th><th>根因</th><th>怎么防</th></tr><tr><td>全 0 分、无异常</td><td>resize/归一化/相机错</td><td>adapter 契约测试</td></tr><tr><td>动作不动</td><td>随机权重/chunk 空/维度错</td><td>strict load + spec 校验</td></tr><tr><td>结果突然变好</td><td>旧 results 残留</td><td>新 run 清盘</td></tr><tr><td>整轮 error</td><td>端口/旧 serve/GPU 抢占</td><td>资源参数化</td></tr><tr><td>长任务恒 0</td><td>超时太短</td><td>协议匹配任务时长</td></tr><tr><td>partial 当正式</td><td>n 不齐</td><td>n==目标才进榜</td></tr><tr><td>中途失败丢数据</td><td>只最后上传</td><td>逐集 checkpoint</td></tr><tr><td>同名分数不可比</td><td>协议/镜像/种子没记</td><td>manifest + digest</td></tr></table>
     <div class="gloss"><b>名词解释</b>随机权重 = 没加载训练参数；partial = 没跑满；残留 = 上一轮文件污染；spec = 模型与考场的接口契约。</div>
     <div class="foot"><span>32 常见失真</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <!-- 26 -->
-  <section class="slide" data-screen-label="33 十二问">
-    <div class="eyebrow">拿来就用 · 12 个问题 <span class="tag next" style="margin-left:10px">04 落地检查</span></div>
+<section class="slide" data-screen-label="33 十二问">
+    <div class="eyebrow">拿来就用 · 12 个问题 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
     <h2>看到一个模型结论，先问这 12 个问题</h2>
     <div class="cols"><div class="col"><ol style="font-size:19px;line-height:1.85;padding-left:26px"><li>研究问题是什么？</li><li>权重 revision 是哪个？</li><li>改了哪些变量，固定了哪些？</li><li>基线是谁？</li><li>task 覆盖多少？</li><li>同分布还是 OOD？</li></ol></div><div class="col"><ol start="7" style="font-size:19px;line-height:1.85;padding-left:26px"><li>n / seeds / 重复轮是多少？</li><li>指标匹配研究问题吗？</li><li>区间/显著性看了吗？</li><li>失败模式是什么？</li><li>原始证据能追到吗？</li><li>结论边界写清了吗？</li></ol></div></div>
     <div class="formula">答不全 → 只能说“这次跑出了这个数”<br/>答得全 → 才能说“这是对模型能力的评价”</div>
@@ -616,12 +664,11 @@
     <div class="foot"><span>33 十二问</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></span></div>
   </section>
 
-  <!-- 27 -->
-  <section class="slide" data-screen-label="34 总结">
-    <div class="eyebrow">总结 · 一句话记住 <span class="tag next" style="margin-left:10px">04 落地检查</span></div>
-    <h2 style="font-size:48px">模型评测不是“跑个分”，<br/>是用受控实验回答一个研究问题。</h2>
-    <div class="kpi-row" style="grid-template-columns:repeat(4,1fr);margin-top:28px"><div class="kpi pri"><div class="n">有问题</div><div class="l">先定义要证明什么</div></div><div class="kpi ok"><div class="n">有对照</div><div class="l">变量、基线、条件</div></div><div class="kpi ok"><div class="n">有统计</div><div class="l">n、区间、重复</div></div><div class="kpi warn"><div class="n">有边界</div><div class="l">失败与适用范围</div></div></div>
-    <p class="quote" style="margin-top:30px;font-size:24px">工程八要素保证分数可信；受控实验保证结论有意义。两者缺一不可。</p>
+<section class="slide" data-screen-label="34 总结">
+    <div class="eyebrow">总结 · 一句话记住 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
+    <h2 style="font-size:48px">模型评测不是“跑个分”，<br/>是用一套标准挑出能用的模型。</h2>
+    <div class="kpi-row" style="grid-template-columns:repeat(4,1fr);margin-top:28px"><div class="kpi pri"><div class="n">看论文</div><div class="l">别人怎么评价</div></div><div class="kpi ok"><div class="n">定标准</div><div class="l">考场/参照/门槛</div></div><div class="kpi ok"><div class="n">跑可信</div><div class="l">八要素 + 门禁</div></div><div class="kpi warn"><div class="n">能判定</div><div class="l">达标/持平/不达标</div></div></div>
+    <p class="quote" style="margin-top:30px;font-size:24px">论文给方法，实际问题定标准，工程保可信。</p>
     <p class="sub" style="margin-top:16px">论文来源：RoboTwin 2.0（arXiv:2506.18088）· LIBERO（2306.03310）· CALVIN（2112.03227）· SimplerEnv（2405.05941）· vla-eval（2603.13966）。</p>
     <div class="foot"><span>34 总结</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span></div>
   </section>
