@@ -532,6 +532,11 @@
     <p class="sub" style="margin:0 0 6px">Following vla-eval 的解耦设计（其本身 follow lm-evaluation-harness），我们的落地只做三件事：slim 镜像、离线运行链、校准与门禁。</p>
     <div class="flow"><div class="node"><b>模型 serve · GPU</b><span>1 模型 1 个 yaml<br/>权重变服务</span></div><div class="arr">↔</div><div class="node"><b>考场 client · 编排</b><span>发观测收动作记分<br/>跑完即焚（--rm）</span></div><div class="arr">→</div><div class="node"><b>考场 env · SAPIEN</b><span>布景执行判分<br/>与 client 同一镜像</span></div></div>
     <p class="small" style="margin-top:8px"><strong>读法：</strong>WebSocket / msgpack 是 serve↔client 之间的线，不是容器；env 由 client 经 docker.sock 拉起（上游机制）。1 模型 1 个 serve yaml，1 考场 1 组 benchmark yaml。</p>
+    <div class="cols3" style="margin-top:12px">
+      <div class="card"><div class="t">为什么 serve 单独</div><div class="v" style="font-size:17.5px">独占卡 0；模型依赖独立，挂了不连累判分。</div></div>
+      <div class="card"><div class="t">为什么 client 单独</div><div class="v" style="font-size:17.5px">只做 CPU 编排、跑完即焚；裁判不能被仿真器拖死。</div></div>
+      <div class="card"><div class="t">为什么 env 单独</div><div class="v" style="font-size:17.5px">独占卡 1；SAPIEN 会 hang，crash 不连累编排。</div></div>
+    </div>
     <div class="cols3">
       <div class="card"><div class="t">N × M 只接 N+M 次</div><div class="v">新模型写 1 个 serve yaml，新考场给 1 组 benchmark yaml，不用两两对接。</div></div>
       <div class="card"><div class="t">逻辑二分，部署三分</div><div class="v">逻辑上模型 / 考场两块；落地时考场拆成 client（编排）+ env（SAPIEN），crash 不连累编排。</div></div>
