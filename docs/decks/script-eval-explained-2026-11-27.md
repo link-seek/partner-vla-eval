@@ -260,7 +260,7 @@ status: living
 
 ## 24 一次跑分（1.5 分钟）
 
-> 一次跑分 = 2 个 yaml + 3 个容器 + 3 样产物：serve yaml（谁来跑）+ run yaml（怎么跑）；serve（GPU0）↔ client（编排）→ env（SAPIEN，卡 1）；log / aggregate / mp4 落 OBS。
+> 一次跑分 = 2 个 yaml + 3 个容器 + 3 样产物：serve yaml（谁来跑：权重 uri + 参数）+ run yaml（怎么跑）；serve（GPU0）↔ client（编排）→ env（SAPIEN，卡 1）；log / aggregate / mp4 落 OBS。
 >
 > smoke 与全量是同一份 run yaml，只动两处：test_num（1→50）+ skip_expert_check；episodes_per_task 恒为 1（动它会与 test_num 相乘翻倍，见排障 #11）。
 >
@@ -310,7 +310,9 @@ status: living
 
 > 采用行输出一份选型报告：结论只有三种——选伙伴（Δ 的 CI 下限 ≥ 0 且无致命短板）、持平官方也行（CI 跨 0，按成本/部署/定制选）、不选（CI 上限 < 0 或致命短板）。
 >
-> 报告里有分数（model/task/mean_success/n/errors）、可复现（versions/machine/seeds/date/artifacts）、披露清单（GPU/dtype/镜像 tag/ckpt 精确版本 + 训练口径）、风险（分 task、失败模式、mp4；准入 ≠ 上线，真机另过）。
+> 报告里有分数（model/task/mean_success/n/errors）、可复现（versions/machine/seeds/date/artifacts）、披露清单（GPU/dtype/镜像 tag/ckpt 精确版本 + 训练口径 + 权重来源境内 OBS/公开 HF）、权重（weight_uri 前缀 + weight_digest sha256）、风险（分 task、失败模式、mp4；准入 ≠ 上线，真机另过）。
+>
+> 伙伴权重只收我们的 OBS（临时凭证，限前缀/限期）；manifest + sha256 对不上拒跑；HF 仅公开基线（境内镜像）。
 
 ---
 
