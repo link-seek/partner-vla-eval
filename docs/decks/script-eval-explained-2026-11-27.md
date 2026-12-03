@@ -246,7 +246,7 @@ status: living
 
 ## 23 核心架构（1.5 分钟）
 
-> 模型 serve（GPU）与考场 benchmark（Docker）互相不知对方，只认中间的 WebSocket/msgpack 协议。
+> 模型 serve（GPU）与考场 client（编排）互相不知对方，只认中间的 WebSocket/msgpack 协议——注意协议是线，不是容器。考场落地是两个容器：client 发观测收动作记分（跑完即焚），env 跑 SAPIEN 布景判分（由 client 经 docker.sock 拉起）；client 与 env 共用同一 benchmark 镜像。
 >
 > Following vla-eval 的解耦设计（其本身 follow lm-evaluation-harness），我们的落地只做三件事：slim 镜像、离线运行链、校准与门禁。
 >

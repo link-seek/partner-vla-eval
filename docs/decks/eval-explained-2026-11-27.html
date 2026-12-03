@@ -530,14 +530,15 @@
     <div class="eyebrow">架构地基 · 模型 ↔ 协议 ↔ 考场 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
     <h2>模型和考场互相不知对方，只认中间的协议</h2>
     <p class="sub" style="margin:0 0 6px">Following vla-eval 的解耦设计（其本身 follow lm-evaluation-harness），我们的落地只做三件事：slim 镜像、离线运行链、校准与门禁。</p>
-    <div class="flow"><div class="node"><b>模型 serve · GPU</b><span>1 模型 1 个 yaml<br/>权重变服务</span></div><div class="arr">↔</div><div class="node"><b>标准协议</b><span>WebSocket / msgpack<br/>发观测收动作</span></div><div class="arr">↔</div><div class="node"><b>考场 benchmark · Docker</b><span>1 考场 1 组 yaml<br/>布景执行判分</span></div></div>
+    <div class="flow"><div class="node"><b>模型 serve · GPU</b><span>1 模型 1 个 yaml<br/>权重变服务</span></div><div class="arr">↔</div><div class="node"><b>考场 client · 编排</b><span>发观测收动作记分<br/>跑完即焚（--rm）</span></div><div class="arr">→</div><div class="node"><b>考场 env · SAPIEN</b><span>布景执行判分<br/>与 client 同一镜像</span></div></div>
+    <p class="small" style="margin-top:8px"><strong>读法：</strong>WebSocket / msgpack 是 serve↔client 之间的线，不是容器；env 由 client 经 docker.sock 拉起（上游机制）。1 模型 1 个 serve yaml，1 考场 1 组 benchmark yaml。</p>
     <div class="cols3">
       <div class="card"><div class="t">N × M 只接 N+M 次</div><div class="v">新模型写 1 个 serve yaml，新考场给 1 组 benchmark yaml，不用两两对接。</div></div>
       <div class="card"><div class="t">逻辑二分，部署三分</div><div class="v">逻辑上模型 / 考场两块；落地时考场拆成 client（编排）+ env（SAPIEN），crash 不连累编排。</div></div>
-      <div class="card"><div class="t">考场各进各的镜像</div><div class="v">依赖装不到一起；client 与 env 共用同一 benchmark 镜像，只是分工不同。</div></div>
+      <div class="card"><div class="t">同镜像、双容器</div><div class="v">client 与 env 共用同一 benchmark 镜像（防版本漂移）；不同考场各进各的镜像（依赖装不到一起）；crash 隔离靠容器边界。</div></div>
     </div>
     <p class="small" style="margin-top:8px">教程对应：<a href="../tutorial/index.html" style="color:var(--primary)">index（核心架构）</a> · <a href="../tutorial/anatomy.html" style="color:var(--primary)">anatomy（三容器图）</a></p>
-    <div class="gloss"><b>名词解释</b>serve = 把权重跑成服务的容器；client = 发观测、收动作、记分的编排；env = SAPIEN 仿真器，判分在此；SAPIEN = 仿真后端。</div>
+    <div class="gloss"><b>名词解释</b>serve = 把权重跑成服务的容器；client = 发观测、收动作、记分的编排；env = SAPIEN 仿真器，判分在此（由 client 经 docker.sock 拉起）；SAPIEN = 仿真后端。</div>
     <div class="foot"><span>23 核心架构</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
