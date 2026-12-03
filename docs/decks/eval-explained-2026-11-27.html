@@ -554,7 +554,7 @@
       <div class="col">
         <h3>2 yaml 进，3 容器跑</h3>
         <ul>
-          <li><strong>serve yaml</strong>：谁来跑（权重 + 参数）</li>
+          <li><strong>serve yaml</strong>：谁来跑（权重 uri + 参数）</li>
           <li><strong>run yaml</strong>：怎么跑（task / seed / 集数）</li>
           <li><strong>serve</strong>（GPU0）↔ <strong>client</strong>（编排）→ <strong>env</strong>（SAPIEN，卡 1）</li>
           <li><strong>smoke 与全量是同一份 run yaml</strong>，只动两处：<code>test_num</code>（1→50）+ <code>skip_expert_check</code>；<code>episodes_per_task</code> 恒为 1（动它会与 test_num 相乘翻倍，见排障 #11）</li>
@@ -566,10 +566,11 @@
           <li>dispatch → 自动开机（约 12 分钟）→ 离线跑 → OBS → 自动关机</li>
           <li><strong>下载只发生在有外网处</strong>；运行机不 clone、不装包（<code>UV_OFFLINE=1</code>）</li>
           <li>3 样产物落 OBS：<strong>log / aggregate / mp4</strong></li>
+          <li><strong>权重交 OBS，不走 HF</strong>：上传到我们的 OBS 前缀（临时凭证，限前缀/限期）+ manifest + sha256；HF 仅公开基线</li>
         </ul>
       </div>
     </div>
-    <p class="small" style="margin-top:8px">教程对应：<a href="../tutorial/reference/error-codes.html" style="color:var(--primary)">reference（排障 #11 集数）</a> · <a href="../tutorial/quickstart.html" style="color:var(--primary)">quickstart（三容器链路）</a> · <a href="../tutorial/anatomy.html" style="color:var(--primary)">anatomy（2+3+3）</a> · <a href="../tutorial/operator/02-duty-dispatch.html" style="color:var(--primary)">operator/02（派完就走）</a></p>
+    <p class="small" style="margin-top:8px">权重交付详见<a href="../partner-weight-obs.html" style="color:var(--primary)">《伙伴权重 OBS 交付》</a>。教程对应：<a href="../tutorial/reference/error-codes.html" style="color:var(--primary)">reference（排障 #11 集数）</a> · <a href="../tutorial/quickstart.html" style="color:var(--primary)">quickstart（三容器链路）</a> · <a href="../tutorial/anatomy.html" style="color:var(--primary)">anatomy（2+3+3）</a> · <a href="../tutorial/operator/02-duty-dispatch.html" style="color:var(--primary)">operator/02（派完就走）</a></p>
     <div class="gloss"><b>名词解释</b>yaml = 两份配置文件；dispatch = 点一下开跑；SWR = 镜像仓库；OBS = 存产物的对象存储；smoke = 1 task × 1ep，只验链路。SWR / 分卡 / 离线均为我们侧实现，伙伴只收 OBS 产物链接。</div>
     <div class="foot"><span>24 一次跑分</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
@@ -679,7 +680,8 @@
           <tr><th style="width:30%">字段</th><th>内容</th></tr>
           <tr><td><strong>分数</strong></td><td>model / task / mean_success / n / errors（先 errors 后 mean）</td></tr>
           <tr><td><strong>可复现</strong></td><td>versions / machine / seeds / date / artifacts（OBS 链接；harness 当前 0.0.0 已知，以 benchmark tag 为准）</td></tr>
-          <tr><td><strong>披露</strong></td><td>GPU / dtype / 镜像 tag / ckpt 精确版本 + 训练口径</td></tr>
+          <tr><td><strong>权重</strong></td><td><code>weight_uri</code>（obs 前缀）+ <code>weight_digest</code>（sha256）</td></tr>
+          <tr><td><strong>披露</strong></td><td>GPU / dtype / 镜像 tag / ckpt 精确版本 + 训练口径 / 权重来源（境内 OBS / 公开 HF）</td></tr>
           <tr><td><strong>风险</strong></td><td>分 task、失败模式、mp4；准入 ≠ 上线（真机另过）</td></tr>
         </table>
       </div>
@@ -701,7 +703,7 @@
       <tr><td><strong>采用</strong></td><td>本轮：维持官方；sft 阻塞期只出分层报告、不判定</td><td>选型报告（试点）</td></tr>
     </table>
     <div class="formula" style="font-size:23px">第二章定要什么数，第三章证明这套架构能把这套数跑出来、且可追可信。已知缺口：sft 参照阻塞 / per-run digest 待补 / 分层 CI 待接入 / harness 0.0.0——以试点 + 缺口清单放行。</div>
-    <p class="small" style="margin-top:8px">分工：伙伴交 yaml + 权重版本（ID + 精确 commit；回执走对接渠道）；我们跑（smoke 1 天回执，全量约 3–7h/task，与 leaderboard 矩阵排期口径待收敛；分片由我们排）并出报告。教程：<a href="../tutorial/partner/02-full-and-report.html" style="color:var(--primary)">partner/02</a> · <a href="../tutorial/leaderboard.html" style="color:var(--primary)">leaderboard</a> · <a href="../tutorial/official-baselines.html" style="color:var(--primary)">官方基线清单</a></p>
+    <p class="small" style="margin-top:8px">分工：伙伴交 yaml + 权重（OBS 前缀 + manifest + sha256，回执走对接渠道）；我们跑（smoke 1 天回执，全量约 3–7h/task，与 leaderboard 矩阵排期口径待收敛；分片由我们排）并出报告。教程：<a href="../tutorial/partner/02-full-and-report.html" style="color:var(--primary)">partner/02</a> · <a href="../tutorial/leaderboard.html" style="color:var(--primary)">leaderboard</a> · <a href="../tutorial/official-baselines.html" style="color:var(--primary)">官方基线清单</a></p>
     <div class="foot"><span>30 收口</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span></div>
   </section>
 
