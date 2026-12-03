@@ -529,7 +529,7 @@
 <section class="slide" data-screen-label="23 核心架构">
     <div class="eyebrow">架构地基 · 模型 ↔ 协议 ↔ 考场 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
     <h2>模型和考场互相不知对方，只认中间的协议</h2>
-    <p class="sub" style="margin:0 0 6px">Following vla-eval 的解耦设计（其本身 follow lm-evaluation-harness），我们的落地只做三件事：slim 镜像、三机离线链、校准与门禁。</p>
+    <p class="sub" style="margin:0 0 6px">Following vla-eval 的解耦设计（其本身 follow lm-evaluation-harness），我们的落地只做三件事：slim 镜像、离线运行链、校准与门禁。</p>
     <div class="flow"><div class="node"><b>模型 serve · GPU</b><span>1 模型 1 个 yaml<br/>权重变服务</span></div><div class="arr">↔</div><div class="node"><b>标准协议</b><span>WebSocket / msgpack<br/>发观测收动作</span></div><div class="arr">↔</div><div class="node"><b>考场 benchmark · Docker</b><span>1 考场 1 组 yaml<br/>布景执行判分</span></div></div>
     <div class="cols3">
       <div class="card"><div class="t">N × M 只接 N+M 次</div><div class="v">新模型写 1 个 serve yaml，新考场给 1 组 benchmark yaml，不用两两对接。</div></div>
@@ -557,14 +557,13 @@
       <div class="col">
         <h3>dispatch 后全自动</h3>
         <ul>
-          <li>外网构建机 → SWR；hw21 只做跳板；<strong>V100（cn-north-4）离线跑</strong></li>
-          <li>dispatch → 自动开机（约 12 分钟）→ 跑 → OBS → 自动关机</li>
-          <li><strong>下载只发生在有外网处</strong>；V100 不 clone、不装包（<code>UV_OFFLINE=1</code>）</li>
+          <li>dispatch → 自动开机（约 12 分钟）→ 离线跑 → OBS → 自动关机</li>
+          <li><strong>下载只发生在有外网处</strong>；运行机不 clone、不装包（<code>UV_OFFLINE=1</code>）</li>
           <li>3 样产物落 OBS：<strong>log / aggregate / mp4</strong></li>
         </ul>
       </div>
     </div>
-    <p class="small" style="margin-top:8px">教程对应：<a href="../tutorial/reference/error-codes.html" style="color:var(--primary)">reference（排障 #11 集数）</a> · <a href="../tutorial/quickstart.html" style="color:var(--primary)">quickstart（三容器链路）</a> · <a href="../tutorial/anatomy.html" style="color:var(--primary)">anatomy（2+3+3）</a> · <a href="../tutorial/operator/01-system-and-run.html" style="color:var(--primary)">operator/01（三机分工）</a> · <a href="../tutorial/operator/02-duty-dispatch.html" style="color:var(--primary)">operator/02（派完就走）</a></p>
+    <p class="small" style="margin-top:8px">教程对应：<a href="../tutorial/reference/error-codes.html" style="color:var(--primary)">reference（排障 #11 集数）</a> · <a href="../tutorial/quickstart.html" style="color:var(--primary)">quickstart（三容器链路）</a> · <a href="../tutorial/anatomy.html" style="color:var(--primary)">anatomy（2+3+3）</a> · <a href="../tutorial/operator/02-duty-dispatch.html" style="color:var(--primary)">operator/02（派完就走）</a></p>
     <div class="gloss"><b>名词解释</b>yaml = 两份配置文件；dispatch = 点一下开跑；SWR = 镜像仓库；OBS = 存产物的对象存储；smoke = 1 task × 1ep，只验链路。SWR / 分卡 / 离线均为我们侧实现，伙伴只收 OBS 产物链接。</div>
     <div class="foot"><span>24 一次跑分</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
@@ -640,7 +639,7 @@
         <h3>可比性由架构保证</h3>
         <ul>
           <li><strong>protocol_version</strong> 锁死（机器验）+ 镜像 tag 锁死（digest 登记于 registry，per-run 携带待补）：考场 / n / 种子 / task_config / 镜像</li>
-          <li>版本真源 <code>docker/versions.yaml</code>；V100 不打镜像、不装包</li>
+          <li>版本真源 <code>docker/versions.yaml</code>；运行机不打镜像、不装包</li>
           <li><strong>18 道门禁中 7 道保可比</strong>（protocol / registry / images / coverage / leaderboard / reports / calibration），其余保工程卫生；如种子 / 镜像对不上直接拒收；partial 只进附录</li>
         </ul>
       </div>
