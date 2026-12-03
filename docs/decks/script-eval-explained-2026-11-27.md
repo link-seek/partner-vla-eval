@@ -248,6 +248,8 @@ status: living
 
 > 模型 serve（GPU）与考场 benchmark（Docker）互相不知对方，只认中间的 WebSocket/msgpack 协议。
 >
+> Following vla-eval 的解耦设计（其本身 follow lm-evaluation-harness），我们的落地只做三件事：slim 镜像、三机离线链、校准与门禁。
+>
 > N 个模型 × M 个考场只接 N+M 次：新模型写 1 个 serve yaml，新考场给 1 组 benchmark yaml。
 >
 > 逻辑二分、部署三分：逻辑上模型/考场两块；落地时考场拆成 client（编排）+ env（SAPIEN 判分），crash 不连累编排；各考场进自己的镜像。
