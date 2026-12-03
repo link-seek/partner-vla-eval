@@ -248,7 +248,7 @@ status: living
 
 > 模型 serve（GPU）与考场 benchmark（Docker）互相不知对方，只认中间的 WebSocket/msgpack 协议。
 >
-> Following vla-eval 的解耦设计（其本身 follow lm-evaluation-harness），我们的落地只做三件事：slim 镜像、三机离线链、校准与门禁。
+> Following vla-eval 的解耦设计（其本身 follow lm-evaluation-harness），我们的落地只做三件事：slim 镜像、离线运行链、校准与门禁。
 >
 > N 个模型 × M 个考场只接 N+M 次：新模型写 1 个 serve yaml，新考场给 1 组 benchmark yaml。
 >
@@ -262,7 +262,7 @@ status: living
 >
 > smoke 与全量是同一份 run yaml，只动两处：test_num（1→50）+ skip_expert_check；episodes_per_task 恒为 1（动它会与 test_num 相乘翻倍，见排障 #11）。
 >
-> dispatch 后全自动：自动开机（约 12 分钟）→ V100 离线跑 → OBS → 自动关机。三机分工：外网机打镜像到 SWR，hw21 只做跳板，V100 不 clone、不装包（UV_OFFLINE=1），下载只发生在有外网处。
+> dispatch 后全自动：自动开机（约 12 分钟）→ 离线跑 → OBS → 自动关机。运行机不 clone、不装包（UV_OFFLINE=1），下载只发生在有外网处。
 
 ---
 
