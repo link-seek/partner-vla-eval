@@ -81,6 +81,11 @@ ssh root@114.116.228.0 'for d in /root/r01/r01-ckpt/*-s0; do
 - **DP 半区**：待 DP ckpt 训练完成后用同一脚本（`--policy dp`）在 GPU1 补齐。
 - **汇总脚本**：`scripts/r01/s4_rollup.py` 把全部 aggregate 汇成一张 markdown 表（policy/task/regime/难度/成功率/种子数/num_errors）；
   已用 ACT pilot 的 aggregate 验证解析正确（act grab_roller clean_50 Easy 1/1 100% 1 0）。S4 跑完 `--root /root/r01/smoke_s4` 即出总表归档。
+- **2026-12-03 复核（ACT grab_roller/b550 异常）**：Easy 组 `num_errors=30`、Hard `0/50`。
+  traceback 显示 `envs/_base_task.py setup_scene -> sapien.SapienRenderer() -> RuntimeError: Failed to find a supported physical device "cuda:0"`
+  —— 是**评测环境启动失败（GPU 设备/显存瞬态占用）**，非 ckpt 问题（同 task clean_50 84%/34% 正常）。
+  处置：删除这两个坏 aggregate；`s4_eval.sh` 现把「旧 aggregate 有 num_errors」判为未完成、删后重跑，并在组间 `sleep 8` 回收显存。
+  下次 `--policy act` 会自动补测这两组，产物齐后用 `s4_rollup.py` 重出总表。
 - 资源：GPU0 = DP 训练，GPU1 = ACT S4 评测（并行）。若 DP ckpt 中途完成需做 1 集 smoke，临时暂停 S4、跑完再续（脚本可续跑，已跑组合不重复）。
 - `smoke_serve.sh` 已支持 `--task-config demo_clean|demo_randomized` 与 `--skip-expert false`（bundled seeds）——S4 必须用 bundled，否则会出现 `UnStableError`（seed 100000 的 bottle 不稳定，2026-11-28 实测）
 - `smoke_serve.sh` 支持 `--task-config demo_clean|demo_randomized`（2026-11-28），

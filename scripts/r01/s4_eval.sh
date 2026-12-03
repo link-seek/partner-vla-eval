@@ -51,12 +51,20 @@ PLAN=0
 run_one(){ # $1=policy $2=image $3=ckpt-host $4=task $5=cfg $6=workdir
   local pol="$1" img="$2" ck="$3" t="$4" cfg="$5" wd="$6"
   local agg="$wd/results/$pol/${t}_aggregate.json"
-  if [ -f "$agg" ]; then echo "DONE  $pol $t/$cfg (aggregate 已存在)"; return 0; fi
+  if [ -f "$agg" ]; then
+    local err
+    err=$(python3 -c "import json;d=json.load(open('$agg'));t=d.get('tasks',[d])[0];print(int(t.get('num_errors') or 0))" 2>/dev/null || echo 999)
+    if [ "$err" = "0" ]; then echo "DONE  $pol $t/$cfg"; return 0; fi
+    # 旧结果带 num_errors（如 sapien 找不到 cuda 设备的瞬态失败）→ 不认，删后重跑
+    echo "REDO  $pol $t/$cfg (旧结果 num_errors=$err，删除重跑)"
+    [ "$DRY" = "1" ] || rm -rf "$wd/results"
+  fi
   if [ "$DRY" = "1" ]; then echo "PLAN  $pol $t -> $wd ($EPISODES ep, GPU$GPU)"; PLAN=$((PLAN+1)); return 0; fi
   echo "RUN   $pol $t/$cfg ($EPISODES ep)"
   bash "$SMOKE" --image "$img" --policy "$pol" --ckpt-host "$ck" --task "$t" \
     --task-config "$cfg" --skip-expert false --episodes "$EPISODES" --gpu "$GPU" \
     --port "$PORT" --workdir "$wd" || echo "FAIL  $pol $t/$cfg (see $wd/run.log)"
+  sleep 8  # 组间等一下，避免上一组显存没回收导致下一组 sapien 找不到 cuda 设备
 }
 
 run_act(){
