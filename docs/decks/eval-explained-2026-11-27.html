@@ -461,35 +461,32 @@
     <div class="foot"><span>19 指标与统计</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-<section class="slide" data-screen-label="20 失败分析与结论">
-    <div class="eyebrow">选型标准 · 失败分析与结论 <span class="tag next" style="margin-left:10px">02 选型标准</span></div>
-    <h2>失败分析解释分数，结论只写三种结果</h2>
-    <div class="cols" style="grid-template-columns:1.05fr .95fr;gap:30px">
+<section class="slide" data-screen-label="20 选型结论">
+    <div class="eyebrow">选型标准 · 选型结论 <span class="tag next" style="margin-left:10px">02 选型标准</span></div>
+    <h2>选型结论：选不选，用一页指标支撑</h2>
+    <div class="cols" style="grid-template-columns:.9fr 1.1fr;gap:28px">
       <div class="col">
-        <h3>失败分析看什么</h3>
-        <ul>
-          <li>per-task 热力图：哪几个 task 掉</li>
-          <li>fail / error / timeout 分开</li>
-          <li>视频、动作、日志：归因到感知/规划/控制/环境</li>
-          <li>同分 80%：一个偏科、一个均衡，改进方向不同</li>
-        </ul>
-        <table style="margin-top:10px">
-          <tr><th>同分 80%</th><th>模型 A</th><th>模型 B</th></tr>
-          <tr><td>简单题</td><td>100%</td><td>85%</td></tr>
-          <tr><td>难题</td><td>40%</td><td>75%</td></tr>
+        <h3>结论只有三种</h3>
+        <div class="card good"><div class="t">选伙伴</div><div class="v">Δ 的 95% CI 下限 ≥ 0，且无致命短板。</div></div>
+        <div class="card warn" style="margin-top:8px"><div class="t">持平：官方也行</div><div class="v">Δ 的 95% CI 跨 0；按成本/部署/定制决定用谁。</div></div>
+        <div class="card bad" style="margin-top:8px"><div class="t">不选 / 用官方</div><div class="v">Δ 的 95% CI 上限 &lt; 0，或出现致命短板。</div></div>
+      </div>
+      <div class="col">
+        <h3>支撑指标（填这张表）</h3>
+        <table>
+          <tr><th style="width:28%">支撑项</th><th>看什么</th></tr>
+          <tr><td><strong>主指标</strong></td><td>5-task 均值、Δ、95% CI</td></tr>
+          <tr><td><strong>分 task</strong></td><td>最低 task、比官方掉 &gt;10pp 的 task 数</td></tr>
+          <tr><td><strong>稳定性</strong></td><td>重复轮差值、error / timeout 数</td></tr>
+          <tr><td><strong>失败结构</strong></td><td>最差 task 的失败模式：抓不到 / 超时 / 碰撞</td></tr>
+          <tr><td><strong>采用理由</strong></td><td>持平时：成本 / 部署 / 定制 / 迭代能力</td></tr>
+          <tr><td><strong>上线边界</strong></td><td>准入 ≠ 上线；真机 / Sim2Real 另过</td></tr>
         </table>
       </div>
-      <div class="col">
-        <h3>结论模板</h3>
-        <div class="formula" style="font-size:19px;margin:0 0 10px">在 [5 task / Easy / 50 ep] 下，伙伴 [X%] vs 官方同栈 [Y%]，Δ [..]，判定 [达标/持平/不达标]，采用 [伙伴/官方]。</div>
-        <div class="card good"><div class="t">达标</div><div class="v">Δ 的 95% CI 下限 ≥ 0 → 用伙伴。</div></div>
-        <div class="card warn" style="margin-top:8px"><div class="t">持平</div><div class="v">Δ 的 95% CI 跨 0 → 官方也行，按成本/部署/定制选。</div></div>
-        <div class="card bad" style="margin-top:8px"><div class="t">不达标</div><div class="v">Δ 的 95% CI 上限 &lt; 0 → 用官方。</div></div>
-      </div>
     </div>
-    <p class="sub" style="margin-top:8px"><strong>判定通知：</strong>未通过附 per-task 失败摘要；持平附采用理由；同一协议版本内可复跑一次。</p>
-    <div class="gloss"><b>名词解释</b>归因 = 把失败归到哪一层；持平 = Δ 的 95% CI 跨 0；采用 = 技术达标后用谁。</div>
-    <div class="foot"><span>20 失败分析与结论</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="formula">结论 = 选伙伴 / 用官方 / 持平可用官方 + 支撑指标 + 风险提示</div>
+    <div class="gloss"><b>名词解释</b>失败分析不是结论，是风险检查：它决定“平均达标但某个 task 崩了”要不要一票否决；结论本身只写选 / 不选 / 持平。</div>
+    <div class="foot"><span>20 选型结论</span><span class="dot"></span></div>
   </section>
 
 <section class="slide" data-screen-label="21 例子：标准卡走一遍">
