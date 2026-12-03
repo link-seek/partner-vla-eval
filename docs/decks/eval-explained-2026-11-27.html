@@ -529,6 +529,7 @@
 <section class="slide" data-screen-label="23 核心架构">
     <div class="eyebrow">架构地基 · 模型 ↔ 协议 ↔ 考场 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
     <h2>模型和考场互相不知对方，只认中间的协议</h2>
+    <p class="sub" style="margin:0 0 6px">Following vla-eval 的解耦设计（其本身 follow lm-evaluation-harness），我们的落地只做三件事：slim 镜像、三机离线链、校准与门禁。</p>
     <div class="flow"><div class="node"><b>模型 serve · GPU</b><span>1 模型 1 个 yaml<br/>权重变服务</span></div><div class="arr">↔</div><div class="node"><b>标准协议</b><span>WebSocket / msgpack<br/>发观测收动作</span></div><div class="arr">↔</div><div class="node"><b>考场 benchmark · Docker</b><span>1 考场 1 组 yaml<br/>布景执行判分</span></div></div>
     <div class="cols3">
       <div class="card"><div class="t">N × M 只接 N+M 次</div><div class="v">新模型写 1 个 serve yaml，新考场给 1 组 benchmark yaml，不用两两对接。</div></div>
