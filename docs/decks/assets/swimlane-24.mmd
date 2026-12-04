@@ -1,0 +1,27 @@
+%% swimlane-24 真源（mermaid 12.2.0 / theme dark / bg transparent）
+%% 渲染位：docs/decks/eval-explained-2026-11-27.html §24 <pre id="swim24">（浏览器现算，仓里只留此源码）
+%% 本地预览：docs/decks/assets/swim24.html；线上：link-seek.github.io/partner-vla-eval/decks/eval-explained-2026-11-27.html#24
+swimlane-beta LR
+accTitle: 一次跑分泳道：伙伴与我们的交接
+accDescr: 上道是我们分支补server适配，中道是伙伴交收，下道是我们主路预检到报告。三根跨道：yaml权重下去，No分支上去再下来，链接判定上来。
+  subgraph adapt [我们]
+    fix[补 server 适配]
+  end
+  subgraph partner [伙伴]
+    give[交 yaml+OBS权重]
+    recv[收OBS链接+判定]
+  end
+  subgraph eval [我们]
+    pre[预检spec]
+    decide{有模板？}
+    smoke[开Smoke]
+    full[开Full/Matrix]
+    report[aggregate+报告]
+  end
+  give -->|yaml+权重| pre
+  pre --> decide
+  decide -->|No| fix
+  decide -->|Yes| smoke
+  fix --> smoke
+  smoke --> full --> report
+  report -->|链接+判定| recv

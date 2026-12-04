@@ -59,6 +59,17 @@
   .lane{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;background:rgba(26,33,48,.6)}
   .lane .lname{font-family:var(--mono);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
   .lane.partner{border-left:4px solid var(--primary)} .lane.ours{border-left:4px solid var(--success)}
+  .mermaid-wrap{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:12px;background:rgba(26,33,48,.6)}
+  .mermaid-wrap pre.mermaid{margin:0;background:transparent;text-align:center;font-size:15px}
+  .mermaid-wrap svg{width:100%!important;height:auto!important;max-height:560px}
+  .mermaid-wrap svg g.cluster rect{fill:transparent !important;stroke:rgba(147,161,187,.35) !important}
+  .mermaid-wrap svg text{font-family:Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+  .mermaid-wrap svg .nodeLabel{font-size:20px !important}
+  .mermaid-wrap svg .edgeLabel{font-size:18px !important}
+  .mermaid-wrap svg .cluster-label text{font-size:19px !important;fill:#93a1bb !important}
+  .mermaid-fallback ol{margin:8px 0 0 18px;font-size:16px;color:#dbe3f0;line-height:1.6;list-style:decimal}
+  .mermaid-fallback li{padding-left:4px;margin-bottom:8px}
+  .mermaid-fallback li::before{display:none}
   .diamond{width:140px;height:140px;transform:rotate(45deg);border:2px solid var(--warning);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:8px auto;background:var(--surface-2);flex:0 0 auto}
   .diamond span{transform:rotate(-45deg);font-size:18px;color:#e6ecf7;text-align:center;line-height:1.4}
   .gloss b{color:var(--primary);font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;margin-right:8px}
@@ -555,14 +566,42 @@
 <section class="slide" data-screen-label="24 一次跑分">
     <div class="eyebrow">架构地基 · 一次跑分怎么发生 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
     <h2>一次跑分：一条泳道走完</h2>
-    <div class="lane partner"><div class="lname">伙伴</div>
-      <div class="flow" style="margin:0"><div class="node"><b>交 yaml+OBS权重</b><span>yaml + 前缀 + manifest</span></div><div class="arr">↓<br/><span style="font-size:13px">yaml+权重</span></div><div class="node"><b>等回执</b><span>smoke 1 天</span></div><div class="arr">→</div><div class="node"><b>收链接+判定</b><span>OBS + 报告</span></div></div>
-    </div>
-    <div class="lane ours"><div class="lname">我们</div>
-      <div class="flow" style="margin:0;align-items:flex-start"><div class="node"><b>预检 spec</b><span>对齐才跑</span></div><div class="arr" style="padding-top:34px">→</div><div style="display:flex;flex-direction:column;align-items:center;flex:0 0 auto"><div class="diamond" style="width:104px;height:104px;margin:0"><span style="font-size:15px">有模板？<br/>Yes/No</span></div><div class="node" style="border-color:rgba(251,191,36,.5);margin-top:8px"><b>补 server 适配</b><span>No 分支：1–4 步实现，merge 回 smoke</span></div></div><div class="arr" style="padding-top:34px">→<br/><span style="font-size:12px">Yes</span></div><div class="node"><b>开 Smoke</b><span>1 task × 1ep</span></div><div class="arr" style="padding-top:34px">→</div><div class="node"><b>开 Full/Matrix</b><span>250 集离线跑</span></div><div class="arr" style="padding-top:34px">→</div><div class="node"><b>出报告</b><span>aggregate + 披露</span></div></div>
+    <div class="mermaid-wrap">
+      <pre class="mermaid" id="swim24">swimlane-beta LR
+accTitle: 一次跑分泳道：伙伴与我们的交接
+accDescr: 上道是我们分支补server适配，中道是伙伴交收，下道是我们主路预检到报告。三根跨道：yaml权重下去，No分支上去再下来，链接判定上来。
+  subgraph adapt [我们]
+    fix[补 server 适配]
+  end
+  subgraph partner [伙伴]
+    give[交 yaml+OBS权重]
+    recv[收OBS链接+判定]
+  end
+  subgraph eval [我们]
+    pre[预检spec]
+    decide{有模板？}
+    smoke[开Smoke]
+    full[开Full/Matrix]
+    report[aggregate+报告]
+  end
+  give -->|yaml+权重| pre
+  pre --> decide
+  decide -->|No| fix
+  decide -->|Yes| smoke
+  fix --> smoke
+  smoke --> full --> report
+  report -->|链接+判定| recv</pre>
+      <div class="mermaid-fallback" id="swim24-fallback" hidden>
+        <ol>
+          <li>伙伴交 yaml+OBS 权重 → 我们预检 spec（跨道：yaml+权重）</li>
+          <li>预检后菱形判断“有模板？”：Yes 直接开 Smoke，No 先补 server 适配再 merge 回 Smoke</li>
+          <li>开 Smoke → 开 Full/Matrix → aggregate+报告 → 回伙伴收 OBS 链接+判定（跨道：链接+判定）</li>
+        </ol>
+      </div>
+      <noscript><p class="small">此图需 JavaScript 渲染 mermaid；文字版：伙伴交权重→预检→有模板则开 Smoke 否则补适配→全量→报告回伙伴。</p></noscript>
     </div>
     <p class="small" style="margin-top:8px">入口：GitHub Actions（Smoke / Full / Matrix）或一条 gh 命令；未来迁 CodeArts 只换触发层，执行面不变。权重交付详见<a href="../partner-weight-obs.html" style="color:var(--primary)">《伙伴权重 OBS 交付》</a>。教程对应：<a href="../tutorial/operator/02-duty-dispatch.html" style="color:var(--primary)">operator/02（派完就走）</a> · <a href="../tutorial/partner/01-serve-yaml.html" style="color:var(--primary)">partner/01（交付）</a></p>
-    <div class="gloss"><b>名词解释</b>泳道读法：从左到右是时间（提交→smoke→全量→出分），上道是伙伴、下道是我们；跨道箭头是交接。yaml = 两份配置文件；OBS = 存权重与产物的对象存储；smoke = 1 task × 1ep，只验链路。</div>
+    <div class="gloss"><b>名词解释</b>泳道读法：左右是时间（提交→smoke→全量→出分），上下是归属（上/下道是我们，中道是伙伴）；跨道箭头是交接：yaml+权重下去、链接+判定上来，中间 No 分支上去补适配再下来。yaml = 两份配置文件；OBS = 存权重与产物的对象存储；smoke = 1 task × 1ep，只验链路。</div>
     <div class="foot"><span>24 一次跑分</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
@@ -719,6 +758,53 @@
   function fit(){var s=Math.min(window.innerWidth/1920,window.innerHeight/1080);document.documentElement.style.setProperty('--fit',String(s));}
   window.addEventListener('resize',fit);fit();render();
 })();
+</script>
+<script type="module">
+/* 24 页泳道：mermaid 12.2.0 pin 死，dark 主题对齐 deck，仅渲染本页 */
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12.2.0/dist/mermaid.esm.min.mjs';
+mermaid.initialize({
+  startOnLoad: false,
+  theme: 'dark',
+  themeVariables: {
+    fontFamily: 'Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif',
+    primaryColor: '#1a2130',
+    primaryTextColor: '#f8fafc',
+    primaryBorderColor: '#60a5fa',
+    lineColor: '#93a1bb',
+    background: '#121722',
+    mainBkg: '#1a2130'
+  },
+  flowchart: { useMaxWidth: true },
+  swimlane: { useMaxWidth: true },
+  securityLevel: 'strict'
+});
+var swim24Done = false;
+async function renderSwim24() {
+  if (swim24Done) return;
+  var node = document.getElementById('swim24');
+  if (!node) return;
+  try {
+    await mermaid.run({ nodes: [node] });
+    var svg = node.querySelector('svg') || (node.nextElementSibling && node.nextElementSibling.querySelector && node.nextElementSibling.querySelector('svg'));
+    swim24Done = true;
+  } catch (e) {
+    var fb = document.getElementById('swim24-fallback');
+    if (fb) fb.hidden = false;
+    console.error('[swim24] mermaid render failed:', e);
+  }
+}
+function swim24Visible() {
+  var sec = document.querySelector('section.slide[data-screen-label="24 一次跑分"]');
+  return !!(sec && sec.classList.contains('active'));
+}
+if (swim24Visible()) { renderSwim24(); }
+new MutationObserver(function () { if (swim24Visible()) renderSwim24(); }).observe(document.getElementById('deck'), { attributes: true, subtree: true, attributeFilter: ['class'] });
+window.addEventListener('error', function (e) {
+  if (String((e && e.message) || '') + String((e && e.filename) || '').indexOf('mermaid') !== -1) {
+    var fb = document.getElementById('swim24-fallback');
+    if (fb) fb.hidden = false;
+  }
+}, true);
 </script>
 </body>
 </html>
