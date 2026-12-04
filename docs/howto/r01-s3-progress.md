@@ -90,6 +90,26 @@ ssh root@114.116.228.0 'for d in /root/r01/r01-ckpt/*-s0; do
   - 处置：删除这两个坏 aggregate；`s4_eval.sh` 现把「旧 aggregate 有 num_errors」判为未完成、删后重跑，组间 `sleep 8`。
     **ACT grab_roller/b550 需先重训**（约 3.4h）再重测，否则补齐也仍是 0%。
 - 资源：GPU0 = DP 训练，GPU1 = ACT S4 评测（并行）。若 DP ckpt 中途完成需做 1 集 smoke，临时暂停 S4、跑完再续（脚本可续跑，已跑组合不重复）。
+
+### S4 ACT 半区中间结果（2026-12-04T01:1xZ，8/20 组）
+
+`python3 /root/r01/s4_rollup.py --root /root/r01/smoke_s4` 实测输出：
+
+| task | regime | 难度 | 成功 | num_errors | 备注 |
+|---|---|---|---|---|---|
+| adjust_bottle | clean_50 | Easy | 50/50 (100%) | 0 | ✅ |
+| adjust_bottle | clean_50 | Hard | 18/50 (36%) | 0 | ✅ |
+| grab_roller | clean_50 | Easy | 42/50 (84%) | 0 | ✅ |
+| grab_roller | clean_50 | Hard | 17/50 (34%) | 0 | ✅ |
+| adjust_bottle | b550 | Easy | 20/50 (40%) | **30 ⚠️** | 瞬态 `sapien EnvStartError: cuda:0`，待守护第二遍 REDO |
+| adjust_bottle | b550 | Hard | 49/50 (98%) | 0 | ✅ |
+| place_phone_stand | clean_50 | Easy | 3/50 (6%) | 0 | ✅（低成功率是任务本身难，链路正常） |
+| place_phone_stand | clean_50 | Hard | 0/50 (0%) | **22 ⚠️** | 瞬态 `sapien EnvStartError: cuda:0`，待守护第二遍 REDO |
+
+当前跑 `act-place_phone_stand-b550-demo_clean`（[38/50] 进行中）。抓到的规律：
+`num_errors≠0` 的组错误类型全是同一瞬态 `sapien EnvStartError: Failed to find a supported physical device "cuda:0"`
+（与 grab_roller/b550 同因，非 ckpt 问题）。`s4_eval.sh`（已部署）会在守护的第二遍自动把这些组 REDO，
+`sleep 8` 组间回收显存。
 - `smoke_serve.sh` 已支持 `--task-config demo_clean|demo_randomized` 与 `--skip-expert false`（bundled seeds）——S4 必须用 bundled，否则会出现 `UnStableError`（seed 100000 的 bottle 不稳定，2026-11-28 实测）
 - `smoke_serve.sh` 支持 `--task-config demo_clean|demo_randomized`（2026-11-28），
   每个 ckpt 可跑 Easy/Hard 两列
