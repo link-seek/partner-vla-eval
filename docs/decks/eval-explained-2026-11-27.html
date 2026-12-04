@@ -56,6 +56,11 @@
   .bar{height:18px;border-radius:9px;background:#26304a;position:relative;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--primary)}.bar.ok i{background:var(--success)}.bar.warn i{background:var(--warning)}
 
   .gloss{margin-top:12px;padding:10px 14px;border-left:2px solid var(--primary);background:rgba(96,165,250,.06);font-size:15px;line-height:1.5;color:#b9c7dc}
+  .lane{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;background:rgba(26,33,48,.6)}
+  .lane .lname{font-family:var(--mono);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .lane.partner{border-left:4px solid var(--primary)} .lane.ours{border-left:4px solid var(--success)}
+  .diamond{width:140px;height:140px;transform:rotate(45deg);border:2px solid var(--warning);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:8px auto;background:var(--surface-2);flex:0 0 auto}
+  .diamond span{transform:rotate(-45deg);font-size:18px;color:#e6ecf7;text-align:center;line-height:1.4}
   .gloss b{color:var(--primary);font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;margin-right:8px}
 
   .divider{justify-content:center}
@@ -549,29 +554,15 @@
 
 <section class="slide" data-screen-label="24 一次跑分">
     <div class="eyebrow">架构地基 · 一次跑分怎么发生 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
-    <h2>一次跑分 = 2 yaml + 3 容器 + 3 样产物</h2>
-    <div class="cols" style="grid-template-columns:1fr 1fr;gap:28px">
-      <div class="col">
-        <h3>2 yaml 进，3 容器跑</h3>
-        <ul>
-          <li><strong>serve yaml</strong>：谁来跑（权重 uri + 参数）</li>
-          <li><strong>run yaml</strong>：怎么跑（task / seed / 集数）</li>
-          <li><strong>serve</strong>（GPU0）↔ <strong>client</strong>（编排）→ <strong>env</strong>（SAPIEN，卡 1）</li>
-          <li><strong>smoke 与全量是同一份 run yaml</strong>，只动两处：<code>test_num</code>（1→50）+ <code>skip_expert_check</code>；<code>episodes_per_task</code> 恒为 1（动它会与 test_num 相乘翻倍，见排障 #11）</li>
-        </ul>
-      </div>
-      <div class="col">
-        <h3>dispatch 后全自动</h3>
-        <ul>
-          <li>dispatch → 自动开机（约 12 分钟）→ 离线跑 → OBS → 自动关机</li>
-          <li><strong>下载只发生在有外网处</strong>；运行机不 clone、不装包（<code>UV_OFFLINE=1</code>）</li>
-          <li>3 样产物落 OBS：<strong>log / aggregate / mp4</strong></li>
-          <li><strong>权重交 OBS，不走 HF</strong>：上传到我们的 OBS 前缀（临时凭证，限前缀/限期）+ manifest + sha256；HF 仅公开基线</li>
-        </ul>
-      </div>
+    <h2>一次跑分：一条泳道走完</h2>
+    <div class="lane partner"><div class="lname">伙伴</div>
+      <div class="flow" style="margin:0"><div class="node"><b>交 yaml+OBS权重</b><span>yaml + 前缀 + manifest</span></div><div class="arr">↓<br/><span style="font-size:13px">yaml+权重</span></div><div class="node"><b>等回执</b><span>smoke 1 天</span></div><div class="arr">→</div><div class="node"><b>收链接+判定</b><span>OBS + 报告</span></div></div>
     </div>
-    <p class="small" style="margin-top:8px">权重交付详见<a href="../partner-weight-obs.html" style="color:var(--primary)">《伙伴权重 OBS 交付》</a>。教程对应：<a href="../tutorial/reference/error-codes.html" style="color:var(--primary)">reference（排障 #11 集数）</a> · <a href="../tutorial/quickstart.html" style="color:var(--primary)">quickstart（三容器链路）</a> · <a href="../tutorial/anatomy.html" style="color:var(--primary)">anatomy（2+3+3）</a> · <a href="../tutorial/operator/02-duty-dispatch.html" style="color:var(--primary)">operator/02（派完就走）</a></p>
-    <div class="gloss"><b>名词解释</b>yaml = 两份配置文件；dispatch = 点一下开跑；SWR = 镜像仓库；OBS = 存产物的对象存储；smoke = 1 task × 1ep，只验链路。SWR / 分卡 / 离线均为我们侧实现，伙伴只收 OBS 产物链接。</div>
+    <div class="lane ours"><div class="lname">我们</div>
+      <div class="flow" style="margin:0;align-items:flex-start"><div class="node"><b>预检 spec</b><span>对齐才跑</span></div><div class="arr" style="padding-top:34px">→</div><div style="display:flex;flex-direction:column;align-items:center;flex:0 0 auto"><div class="diamond" style="width:104px;height:104px;margin:0"><span style="font-size:15px">有模板？<br/>Yes/No</span></div><div class="node" style="border-color:rgba(251,191,36,.5);margin-top:8px"><b>补 server 适配</b><span>No 分支：1–4 步实现，merge 回 smoke</span></div></div><div class="arr" style="padding-top:34px">→<br/><span style="font-size:12px">Yes</span></div><div class="node"><b>开 Smoke</b><span>1 task × 1ep</span></div><div class="arr" style="padding-top:34px">→</div><div class="node"><b>开 Full/Matrix</b><span>250 集离线跑</span></div><div class="arr" style="padding-top:34px">→</div><div class="node"><b>出报告</b><span>aggregate + 披露</span></div></div>
+    </div>
+    <p class="small" style="margin-top:8px">入口：GitHub Actions（Smoke / Full / Matrix）或一条 gh 命令；未来迁 CodeArts 只换触发层，执行面不变。权重交付详见<a href="../partner-weight-obs.html" style="color:var(--primary)">《伙伴权重 OBS 交付》</a>。教程对应：<a href="../tutorial/operator/02-duty-dispatch.html" style="color:var(--primary)">operator/02（派完就走）</a> · <a href="../tutorial/partner/01-serve-yaml.html" style="color:var(--primary)">partner/01（交付）</a></p>
+    <div class="gloss"><b>名词解释</b>泳道读法：从左到右是时间（提交→smoke→全量→出分），上道是伙伴、下道是我们；跨道箭头是交接。yaml = 两份配置文件；OBS = 存权重与产物的对象存储；smoke = 1 task × 1ep，只验链路。</div>
     <div class="foot"><span>24 一次跑分</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 

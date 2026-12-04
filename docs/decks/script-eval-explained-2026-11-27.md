@@ -258,16 +258,15 @@ status: living
 
 ---
 
-## 24 一次跑分（1.5 分钟）
+## 24 一次跑分：一条泳道走完（1.5 分钟）
 
-> 一次跑分 = 2 个 yaml + 3 个容器 + 3 样产物：serve yaml（谁来跑：权重 uri + 参数）+ run yaml（怎么跑）；serve（GPU0）↔ client（编排）→ env（SAPIEN，卡 1）；log / aggregate / mp4 落 OBS。
+> 上道是伙伴：交 yaml + OBS 权重（yaml + 前缀 + manifest），等 smoke 回执，收 OBS 链接 + 判定。
 >
-> smoke 与全量是同一份 run yaml，只动两处：test_num（1→50）+ skip_expert_check；episodes_per_task 恒为 1（动它会与 test_num 相乘翻倍，见排障 #11）。
+> 下道是我们：预检 spec 对齐后，菱形判断“有模板？”——Yes 直接开 Smoke（1 task × 1ep），No 先补 server 适配再 merge 回来；然后开 Full/Matrix（250 集离线跑），出 aggregate + 报告。
 >
-> dispatch 后全自动：自动开机（约 12 分钟）→ 离线跑 → OBS → 自动关机。运行机不 clone、不装包（UV_OFFLINE=1），下载只发生在有外网处。
+> 跨道只有两根箭头：yaml + 权重下去，链接 + 判定上来。入口是 GitHub Actions 或一条 gh 命令；未来迁 CodeArts 只换触发层。
 
 ---
-
 ## 25 考场行（1.5 分钟）
 
 > 标准卡考场行由架构锁死：5 task（grab_roller / adjust_bottle / place_phone_stand / click_bell / handover_block）、Easy、每 task 50 ep、同批 bundled 种子、准入 250 集。
