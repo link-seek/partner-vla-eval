@@ -89,6 +89,8 @@ ssh root@114.116.228.0 'for d in /root/r01/r01-ckpt/*-s0; do
     仅此一个 ACT b550 ckpt 受影响（其余 mtime 均在 12-01 及更早，未被动）。
   - 处置：删除这两个坏 aggregate；`s4_eval.sh` 现把「旧 aggregate 有 num_errors」判为未完成、删后重跑，组间 `sleep 8`。
     **ACT grab_roller/b550 需先重训**（约 3.4h）再重测，否则补齐也仍是 0%。
+  - 2026-12-04 补：守护脚本再加一步——重训完成后**先删第一遍在坏 ckpt 上跑出的 grab_roller/b550 垃圾 aggregate 再补测**
+    （否则 `num_errors=0` 的 0/50 会被误判 DONE 跳过，垃圾进总表）。守护已用修复版重启。
 - 资源：GPU0 = DP 训练，GPU1 = ACT S4 评测（并行）。若 DP ckpt 中途完成需做 1 集 smoke，临时暂停 S4、跑完再续（脚本可续跑，已跑组合不重复）。
 
 ### S4 ACT 半区中间结果（2026-12-04T01:1xZ，8/20 组）
