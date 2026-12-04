@@ -64,9 +64,11 @@
   .mermaid-wrap svg{width:100%!important;height:auto!important;max-height:560px}
   .mermaid-wrap svg g.cluster rect{fill:transparent !important;stroke:rgba(147,161,187,.35) !important}
   .mermaid-wrap svg text{font-family:Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
-  .mermaid-wrap svg .nodeLabel{font-size:20px !important}
-  .mermaid-wrap svg .edgeLabel{font-size:18px !important}
-  .mermaid-wrap svg .cluster-label text{font-size:19px !important;fill:#93a1bb !important}
+  .mermaid-wrap svg .nodeLabel{font-size:34px !important}
+  .mermaid-wrap svg .edgeLabel{font-size:28px !important}
+  .mermaid-wrap svg .cluster-label{font-size:28px !important;color:#93a1bb !important}
+  .mermaid-wrap svg .flowchart-link{stroke-width:3px !important}
+  .mermaid-wrap svg g.node rect,.mermaid-wrap svg g.node polygon{stroke-width:2.5px !important}
   .mermaid-fallback ol{margin:8px 0 0 18px;font-size:16px;color:#dbe3f0;line-height:1.6;list-style:decimal}
   .mermaid-fallback li{padding-left:4px;margin-bottom:8px}
   .mermaid-fallback li::before{display:none}
@@ -774,7 +776,7 @@ mermaid.initialize({
     background: '#121722',
     mainBkg: '#1a2130'
   },
-  flowchart: { useMaxWidth: true },
+  flowchart: { useMaxWidth: true, nodeSpacing: 18, rankSpacing: 32, padding: 4, diagramPadding: 60 },
   swimlane: { useMaxWidth: true },
   securityLevel: 'strict'
 });
