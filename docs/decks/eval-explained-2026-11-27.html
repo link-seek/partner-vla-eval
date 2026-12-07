@@ -73,7 +73,7 @@
   .swim3lane .diamond span{font-size:19px}
   #swim3-lines{position:absolute;inset:0;pointer-events:none;overflow:visible}
   #swim3-lines path{fill:none;stroke:var(--primary);stroke-width:3px}
-  .swim3tag{position:absolute;transform:translate(-50%,-50%);font-family:var(--mono);font-size:14px;color:#bfd8ff;background:#1a2130;border:1px solid var(--line);border-radius:6px;padding:1px 8px;white-space:nowrap;pointer-events:none}
+  .swim3tag{position:absolute;transform:translate(-50%,-50%);font-size:13px;color:#bfd8ff;background:var(--surface-2);border-radius:4px;padding:0 6px;white-space:nowrap;pointer-events:none;line-height:1.6}
   .mermaid-fallback ol{margin:8px 0 0 18px;font-size:16px;color:#dbe3f0;line-height:1.6;list-style:decimal}
   .mermaid-fallback li{padding-left:4px;margin-bottom:8px}
   .mermaid-fallback li::before{display:none}
@@ -765,9 +765,11 @@
 (function () {
   var NS = 'http://www.w3.org/2000/svg';
   function R(box, el) {
-    var b = box.getBoundingClientRect(), r = el.getBoundingClientRect();
-    return { l: r.left - b.left, t: r.top - b.top, r: r.right - b.left, b: r.bottom - b.top,
-             cx: (r.left + r.right) / 2 - b.left, cy: (r.top + r.bottom) / 2 - b.top };
+    /* 用 offset 链拿布局坐标：getBoundingClientRect 会被 deck 的 scale 缩放污染，非 1920 窗口下线全画歪 */
+    var x = 0, y = 0, e = el;
+    while (e && e !== box) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+    var w = el.offsetWidth, h = el.offsetHeight;
+    return { l: x, t: y, r: x + w, b: y + h, cx: x + w / 2, cy: y + h / 2, w: w, h: h };
   }
   function path(d) {
     var p = document.createElementNS(NS, 'path');
@@ -799,15 +801,16 @@
     function hEdge(a, b, label) {
       var mx = (a.r + b.l) / 2;
       svg.appendChild(path('M' + a.r + ',' + a.cy + ' H' + mx + ' V' + b.cy + ' H' + b.l));
-      if (label) tag(box, mx, Math.min(a.cy, b.cy) - 14, label);
+      if (label) tag(box, mx, a.cy, label);
     }
     function vEdge(a, b, label) {
-      var my = (a.b + b.t) / 2, mx = (a.cx + b.cx) / 2;
+      var my = (a.b + b.t) / 2;
       svg.appendChild(path('M' + a.cx + ',' + a.b + ' V' + my + ' H' + b.cx + ' V' + b.t));
-      if (label) tag(box, mx + 8, my, label);
-      return { x: mx, y: my };
+      if (label) {
+        if (Math.abs(a.cx - b.cx) < 4) tag(box, (a.cx + b.cx) / 2, my, label);
+        else tag(box, a.cx + 12, (a.b + my) / 2, label);
+      }
     }
-    hEdge(give, recv, null);
     hEdge(pre, dec, null);
     hEdge(dec, smk, 'Yes');
     hEdge(smk, ful, null);
@@ -823,7 +826,7 @@
     var sec = document.querySelector('section.slide[data-screen-label="24 一次跑分"]');
     return !!(sec && sec.classList.contains('active'));
   }
-  function tryDraw() { if (visible()) { try { draw(); } catch (e) { var fb = document.getElementById('swim24-fallback'); if (fb) fb.hidden = false; } } }
+  function tryDraw() { if (visible()) { try { draw(); } catch (e) { var fb = document.getElementById('swim24-fallback'); if (fb) fb.hidden = false; } setTimeout(function () { if (visible()) { try { draw(); } catch (e) {} } }, 350); } }
   window.addEventListener('resize', tryDraw);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(tryDraw);
   new MutationObserver(tryDraw).observe(document.getElementById('deck'), { attributes: true, subtree: true, attributeFilter: ['class'] });
