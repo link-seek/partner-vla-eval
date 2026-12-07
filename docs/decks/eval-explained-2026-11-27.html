@@ -59,21 +59,18 @@
   .lane{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;background:rgba(26,33,48,.6)}
   .lane .lname{font-family:var(--mono);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
   .lane.partner{border-left:4px solid var(--primary)} .lane.ours{border-left:4px solid var(--success)}
-  /* 24 页手画三泳道：固定 1920 网格 + JS 连跨道线（mermaid swimlane-beta 量字宽有 bug，框装不下字） */
-  .swim3{position:relative;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;background:rgba(26,33,48,.6)}
-  .swim3lane{position:relative;display:grid;grid-template-columns:64px repeat(5,1fr);gap:14px;align-items:center;padding:10px 0}
-  .swim3lane + .swim3lane{border-top:1px solid var(--line)}
-  .swim3lane .lname{font-family:var(--mono);font-size:15px;letter-spacing:.08em;color:var(--muted);text-align:center}
-  .swim3lane .node{margin:0;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface-2);text-align:center}
-  .swim3lane .node b{font-size:22px}
-  .swim3lane .node span{font-size:15px}
-  .swim3lane .arr{align-self:center;color:var(--primary);font-size:24px;text-align:center;line-height:1.2}
-  .swim3lane .arr small{display:block;font-size:13px;font-family:var(--mono)}
-  .swim3lane .diamond{width:118px;height:118px;margin:0 auto}
-  .swim3lane .diamond span{font-size:19px}
-  #swim3-lines{position:absolute;inset:0;pointer-events:none;overflow:visible}
-  #swim3-lines path{fill:none;stroke:var(--primary);stroke-width:3px}
-  .swim3tag{position:absolute;transform:translate(-50%,-50%);font-size:13px;color:#bfd8ff;background:var(--surface-2);border-radius:4px;padding:0 6px;white-space:nowrap;pointer-events:none;line-height:1.6}
+  /* 24 页泳道：PlantUML 活动图（客户端 WASM 渲染）。选它的原因：mermaid swimlane-beta 节点槽位固定 628px
+     且字号写死、框不随字长，图固有宽 3300+ 被压到 0.15 缩放不可读；dskripchenko/diagrams 的 PlantUML
+     渲染按真实字宽排版，字号调多少框长多少，且能画真泳道 + 跨道弯箭头。 */
+  .swim-puml{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;
+    background:rgba(26,33,48,.6);
+    --dg-font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+    --dg-text:#f8fafc;--dg-text-muted:#93a1bb;--dg-background:transparent;--dg-line:#93a1bb;
+    --dg-node-fill:#1a2130;--dg-node-stroke:#60a5fa;--dg-node-text:#f8fafc;
+    --dg-cluster-fill:transparent;--dg-cluster-stroke:#26304a;--dg-cluster-text:#93a1bb;
+    --dg-edge-label-fill:#121722;--dg-block-stroke:#26304a;--dg-block-label-fill:#1a2130}
+  .swim-puml svg{max-width:100%;height:auto;display:block;margin:0 auto}
+  .swim-puml #swim24-src{display:none}
   .mermaid-fallback ol{margin:8px 0 0 18px;font-size:16px;color:#dbe3f0;line-height:1.6;list-style:decimal}
   .mermaid-fallback li{padding-left:4px;margin-bottom:8px}
   .mermaid-fallback li::before{display:none}
@@ -573,30 +570,41 @@
 <section class="slide" data-screen-label="24 一次跑分">
     <div class="eyebrow">架构地基 · 一次跑分怎么发生 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
     <h2>一次跑分：一条泳道走完</h2>
-    <div class="swim3" id="swim3">
-      <svg id="swim3-lines" aria-hidden="true"><defs><marker id="swim3-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#60a5fa"></path></marker></defs></svg>
-      <div class="swim3lane" data-lane="adapt">
-        <div class="lname">我们</div>
-        <div class="node" id="sw-fix" style="grid-column:3/5;justify-self:center;border-color:rgba(251,191,36,.55)"><b>补 server 适配</b><span>No 分支：对齐模板后 merge 回 Smoke</span></div>
-      </div>
-      <div class="swim3lane" data-lane="partner">
-        <div class="lname">伙伴</div>
-        <div class="node" id="sw-give" style="grid-column:2"><b>交 yaml+OBS权重</b><span>yaml + 前缀 + manifest</span></div>
-        <div class="node" id="sw-recv" style="grid-column:6"><b>收OBS链接+判定</b><span>OBS + 报告</span></div>
-      </div>
-      <div class="swim3lane" data-lane="eval">
-        <div class="lname">我们</div>
-        <div class="node" id="sw-pre" style="grid-column:2"><b>预检 spec</b><span>对齐才跑</span></div>
-        <div class="diamond" id="sw-decide" style="grid-column:3"><span>有模板？</span></div>
-        <div class="node" id="sw-smoke" style="grid-column:4"><b>开 Smoke</b><span>1 task × 1ep</span></div>
-        <div class="node" id="sw-full" style="grid-column:5"><b>开 Full/Matrix</b><span>250 集离线跑</span></div>
-        <div class="node" id="sw-report" style="grid-column:6"><b>aggregate+报告</b><span>汇总 + 披露</span></div>
-      </div>
+    <div class="swim-puml" id="swim24">
+      <pre id="swim24-src">@startuml
+' 横向：泳道并排、流程从左到右，贴合 1920 宽屏
+left to right direction
+|我们|
+start
+:补 server 适配
+No 分支：1–4 步实现, 之后 merge 回 Smoke;
+|伙伴|
+:交 yaml + OBS 权重
+yaml + 前缀 + manifest;
+|我们|
+:预检 spec
+对齐才跑;
+if (有模板？) then (Yes)
+else (No)
+  :补 server 适配 (见上);
+endif
+:开 Smoke
+1 task × 1ep;
+:开 Full/Matrix
+250 集离线跑;
+:aggregate + 报告
+汇总 + 披露;
+|伙伴|
+:收 OBS 链接 + 判定
+OBS + 报告;
+stop
+@enduml</pre>
+      <div id="swim24-out"></div>
       <div class="mermaid-fallback" id="swim24-fallback" hidden>
         <ol>
-          <li>伙伴交 yaml+OBS 权重 → 我们预检 spec（跨道：yaml+权重）</li>
-          <li>预检后菱形判断“有模板？”：Yes 直接开 Smoke，No 先补 server 适配再 merge 回 Smoke</li>
-          <li>开 Smoke → 开 Full/Matrix → aggregate+报告 → 回伙伴收 OBS 链接+判定（跨道：链接+判定）</li>
+          <li>伙伴交 yaml+OBS 权重 → 我们预检 spec（跨道交接）</li>
+          <li>有模板？Yes 直接开 Smoke；No 先补 server 适配再 merge 回 Smoke</li>
+          <li>开 Smoke → 开 Full/Matrix → aggregate+报告 → 回伙伴收 OBS 链接+判定</li>
         </ol>
       </div>
       <noscript><p class="small">文字版：伙伴交权重→预检→有模板则开 Smoke 否则补适配→全量→报告回伙伴。</p></noscript>
@@ -760,78 +768,33 @@
   window.addEventListener('resize',fit);fit();render();
 })();
 </script>
-<script>
-/* 24 页手画三泳道跨道线：按元素实测位置画正交路径（零外部依赖，失败则 lanes 照常显示 + 文字 fallback） */
-(function () {
-  var NS = 'http://www.w3.org/2000/svg';
-  function R(box, el) {
-    /* 用 offset 链拿布局坐标：getBoundingClientRect 会被 deck 的 scale 缩放污染，非 1920 窗口下线全画歪 */
-    var x = 0, y = 0, e = el;
-    while (e && e !== box) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
-    var w = el.offsetWidth, h = el.offsetHeight;
-    return { l: x, t: y, r: x + w, b: y + h, cx: x + w / 2, cy: y + h / 2, w: w, h: h };
+<script type="module">
+/* 24 页泳道：PlantUML 活动图，客户端 WASM 渲染（无服务端、无外网渲染请求）。
+   为什么换掉 mermaid：swimlane-beta 节点槽位固定 628px、字号写死、框不随字长，图固有宽 3300+ 被压到
+   0.15 缩放完全看不清。本库按真实字宽排版，字号 17 时框同步放大，且能画真泳道与跨道弯箭头。 */
+const PLANTUML_SRC = document.getElementById('swim24-src').textContent;
+let swimDone = false;
+async function renderSwim24() {
+  if (swimDone) return;
+  const out = document.getElementById('swim24-out');
+  if (!out) return;
+  try {
+    const mod = await import('https://cdn.jsdelivr.net/npm/@dskripchenko/diagrams@1.4.0/+esm');
+    out.innerHTML = mod.render(PLANTUML_SRC, { fontSize: 17 }).svg;
+    swimDone = true;
+  } catch (e) {
+    const fb = document.getElementById('swim24-fallback');
+    if (fb) fb.hidden = false;
+    console.error('[swim24] plantuml render failed:', e);
   }
-  function path(d) {
-    var p = document.createElementNS(NS, 'path');
-    p.setAttribute('d', d);
-    p.setAttribute('marker-end', 'url(#swim3-arrow)');
-    return p;
-  }
-  function tag(box, x, y, text) {
-    var s = document.createElement('div');
-    s.className = 'swim3tag'; s.textContent = text;
-    s.style.left = x + 'px'; s.style.top = y + 'px';
-    box.appendChild(s);
-  }
-  function draw() {
-    var box = document.getElementById('swim3');
-    if (!box) return;
-    var svg = document.getElementById('swim3-lines');
-    if (!box.getClientRects().length) return;
-    var need = ['sw-give', 'sw-recv', 'sw-pre', 'sw-decide', 'sw-smoke', 'sw-full', 'sw-report', 'sw-fix'];
-    for (var k = 0; k < need.length; k++) { if (!document.getElementById(need[k])) return; }
-    svg.setAttribute('width', box.clientWidth);
-    svg.setAttribute('height', box.clientHeight);
-    while (svg.childNodes.length > 1) svg.removeChild(svg.lastChild);
-    box.querySelectorAll('.swim3tag').forEach(function (e) { e.remove(); });
-    var give = R(box, document.getElementById('sw-give')), recv = R(box, document.getElementById('sw-recv')),
-        pre = R(box, document.getElementById('sw-pre')), dec = R(box, document.getElementById('sw-decide')),
-        smk = R(box, document.getElementById('sw-smoke')), ful = R(box, document.getElementById('sw-full')),
-        rep = R(box, document.getElementById('sw-report')), fix = R(box, document.getElementById('sw-fix'));
-    function hEdge(a, b, label) {
-      var mx = (a.r + b.l) / 2;
-      svg.appendChild(path('M' + a.r + ',' + a.cy + ' H' + mx + ' V' + b.cy + ' H' + b.l));
-      if (label) tag(box, mx, a.cy, label);
-    }
-    function vEdge(a, b, label) {
-      var my = (a.b + b.t) / 2;
-      svg.appendChild(path('M' + a.cx + ',' + a.b + ' V' + my + ' H' + b.cx + ' V' + b.t));
-      if (label) {
-        if (Math.abs(a.cx - b.cx) < 4) tag(box, (a.cx + b.cx) / 2, my, label);
-        else tag(box, a.cx + 12, (a.b + my) / 2, label);
-      }
-    }
-    hEdge(pre, dec, null);
-    hEdge(dec, smk, 'Yes');
-    hEdge(smk, ful, null);
-    hEdge(ful, rep, null);
-    vEdge(give, pre, 'yaml+权重');
-    vEdge(dec, fix, 'No');
-    vEdge(fix, smk, null);
-    vEdge(rep, recv, '链接+判定');
-    var fb = document.getElementById('swim24-fallback');
-    if (fb) fb.hidden = true;
-  }
-  function visible() {
-    var sec = document.querySelector('section.slide[data-screen-label="24 一次跑分"]');
-    return !!(sec && sec.classList.contains('active'));
-  }
-  function tryDraw() { if (visible()) { try { draw(); } catch (e) { var fb = document.getElementById('swim24-fallback'); if (fb) fb.hidden = false; } setTimeout(function () { if (visible()) { try { draw(); } catch (e) {} } }, 350); } }
-  window.addEventListener('resize', tryDraw);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(tryDraw);
-  new MutationObserver(tryDraw).observe(document.getElementById('deck'), { attributes: true, subtree: true, attributeFilter: ['class'] });
-  tryDraw();
-})();
+}
+function swim24Visible() {
+  const sec = document.querySelector('section.slide[data-screen-label="24 一次跑分"]');
+  return !!(sec && sec.classList.contains('active'));
+}
+if (swim24Visible()) renderSwim24();
+new MutationObserver(function () { if (swim24Visible()) renderSwim24(); })
+  .observe(document.getElementById('deck'), { attributes: true, subtree: true, attributeFilter: ['class'] });
 </script>
 </body>
 </html>
