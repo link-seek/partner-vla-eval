@@ -8,9 +8,9 @@ nav_order: 3
 
 > 目标：把你训好的模型改成 harness 能直接跑的 serve yaml（不教训模型，只教交模型）。
 > 时间：30 分钟 ｜ 前置：读完 `quickstart`。
-> 你将得到：改好的 serve yaml + 交接信息（权重版本等 yaml 里没有的）。
+> 你将得到：改好的 serve yaml（没有官方支持时先给草稿）+ 交接信息（权重版本等 yaml 里没有的）。
 
-本教程用 RobotWin 做示例，不是只接 RobotWin。官方支持的模型族不少（各榜配置见族目录），但带 RobotWin 配置的只有两份；照着改★即可，其余字段不动。自己的模型还没有官方支持的，先提需求，不要自己写。
+本教程用 RobotWin 做示例，不是只接 RobotWin。官方支持的模型族不少（各榜配置见族目录），但带 RobotWin 配置的只有两份；照着改★即可，其余字段不动。自己的模型还没有官方支持的，**也先把 yaml 写出来**（那时它是"草稿"：填模型路径、chunk、相机、动作维度这些信息类字段，`extends`/`script` 照官方族目录的样子占位），连同需求一起发；适配脚本由我们补，补完它才变成可跑配置。详见下面「没有官方支持怎么办」。
 
 与上游的关系：上游 [CONTRIBUTING 六步](https://github.com/allenai/vla-evaluation-harness/blob/main/CONTRIBUTING.md#adding-a-model-server)里，伙伴只涉及第 5 步（`configs/model_servers/<name>/`）；第 1–4 步是实现，官方支持已覆盖；第 6 步由 smoke 代验。卡住时可按节号去上游问。
 
@@ -25,7 +25,7 @@ nav_order: 3
 | LeRobot 系（π0/π0.5/GR00T/SmolVLA…） | 有：10 份配置，LIBERO/base 口径 | 没有 RobotWin 配置，要报 RobotWin 提需求 |
 | CogACT（Microsoft 原版，7-DoF） | 有：RT-1/Bridge | 没有 RobotWin 配置，要报 RobotWin 提需求 |
 | 其他（OpenVLA / OFT / Pi0…） | 有对应 server，配置见该族目录 | RobotWin 无配置的提需求 |
-| 以上都不是 | 无 | 提需求给 xieyucheng（模型、权重、目标榜），官方补上后再回来改 yaml |
+| 以上都不是 | 无 | 先交 yaml 草稿 + 需求给 xieyucheng（模型、权重、目标榜）；我们补适配后再回来确认★ |
 
 官方支持 ≠ 有 RobotWin 配置：族目录里有 yaml，只代表那个榜能用。RobotWin 目前只有上面两份。
 
@@ -128,7 +128,26 @@ smoke 不过的三种情况：
 | 跑满但全 0 分、零异常 | 口径错（EE 当关节喂等） | 按模板改 serve yaml，重交 |
 | 全 ERROR 但 exit 0 | error 当数据 | 先看 errors 列；infra / 坏种子单列重跑 |
 
-**评测从哪一步开始**：从你交来可跑的 yaml 开始——smoke 通过 → 全量。模型不在官方支持列表时，先补支持（提需求），补完再交 yaml。
+**评测从哪一步开始**：从"可跑的 yaml"开始——smoke 通过 → 全量。模型不在官方支持列表时，你交的 yaml 先算草稿，我们补完适配（第 1–4 步）把它变成可跑配置，再进 smoke。
+
+## 没有官方支持怎么办（草稿 yaml）
+
+yaml 只是配置壳：真正跑起来靠它 `extends` 的 `_base.yaml` 里那句 `script` 指向的适配脚本。所以：
+
+| 上游状态 | 你的 yaml 是 | 能不能直接开跑 |
+|---|---|---|
+| 有该族 server 脚本、有本考场配置 | 可跑配置（改★） | 能 |
+| 有 server 脚本、缺考场配置 | 可跑配置（补 profile/domain_id/chunk） | 能 |
+| 连 server 脚本都没有 | **草稿**（需求规格） | 不能，等我们补适配 |
+
+草稿 yaml 要写对信息类字段，它们是我们写适配的输入：
+
+- `model_path`：权重 ID（按 task 分头的逐个列，和表单一致）
+- `chunk_size`：一次出几个动作
+- `camera_keys`：照实写相机名（名字对不上会黑图）
+- 动作维度/含义（qpos / EE / rot6d / quat）：表单里填，yaml 里不体现，但必须说清
+
+`extends` / `script` 照官方族目录的样子先写上占位，别自称已经跑通——smoke 会验。适配补完后我们会回填并把 yaml 变成正式配置，再和你确认★字段。
 
 ## 提交前自检
 
