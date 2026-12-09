@@ -62,7 +62,7 @@ run_one(){ # $1=policy $2=image $3=ckpt-host $4=task $5=cfg $6=workdir
   if [ "$DRY" = "1" ]; then echo "PLAN  $pol $t -> $wd ($EPISODES ep, GPU$GPU)"; PLAN=$((PLAN+1)); return 0; fi
   echo "RUN   $pol $t/$cfg ($EPISODES ep)"
   bash "$SMOKE" --image "$img" --policy "$pol" --ckpt-host "$ck" --task "$t" \
-    --task-config "$cfg" --skip-expert false --episodes "$EPISODES" --gpu "$GPU" \
+    --task-config "$cfg" --ckpt-layout serve --skip-expert false --episodes "$EPISODES" --gpu "$GPU" \
     --port "$PORT" --workdir "$wd" || echo "FAIL  $pol $t/$cfg (see $wd/run.log)"
   sleep 8  # 组间等一下，避免上一组显存没回收导致下一组 sapien 找不到 cuda 设备
 }

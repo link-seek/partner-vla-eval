@@ -142,13 +142,21 @@ bash /root/r01/smoke_serve.sh --image vla-serve-robotwin-dp:0.8.2-dev --policy d
 
 | ckpt | 状态 | 依据 |
 |---|---|---|
-| grab_roller clean_50 | ✅ | ckpt 内 epoch=1379（完成 1380/1380） |
-| adjust_bottle clean_50 | ✅ | ckpt 内 epoch=1379（完成 1380/1380）；1 集 smoke **1/1, num_errors=0** |
-| grab_roller b550 | 🔄 重训 | 旧产物被 1-epoch 干跑覆盖（epoch=0），已由链条重训 |
-| adjust_bottle b550 | ⏳ | 链条继续 |
-| place_phone_stand clean_50 / b550 | ⏳ | 链条继续 |
-| click_bell clean_50 / b550 | ⏳ | 链条继续 |
-| handover_block clean_50 / b550 | ⏳ | 链条继续 |
+| 5 × clean_50（grab/adjust/place/click/handover）| ✅ | ckpt 内 epoch=1379（完成 1380/1380）|
+| 5 × b550（grab/adjust/place/click/handover）| ✅ | ckpt 内 epoch=125（完成 126/126）|
+
+**DP 10/10 于 2026-12-07T03:40:47Z `DP ALL DONE`**，全部经 ckpt 自身 epoch 复核为真。
+（handover b550 因任务 episode 长约 2.2 倍，单 ckpt 耗时 ~27h；loss 0.2→0.0002 单调下降，非故障。）
+
+### 2026-12-09 收尾（并行两卡）
+
+- **ACT S4**：第一遍 18/20；坏 ckpt `grab_roller/b550` 正在 GPU1 重训（580 epoch）。
+- **DP S4**：GPU0 起跑（`s4_eval.sh --policy dp --gpu 0 --port 8031`），20 组 × 50 ep。
+- **修复 1（s4_eval.sh）**：DP 调 smoke 时漏传 `--ckpt-layout serve`，导致 DP 走 official 布局、
+  `expert_data_num` 被塞成整串目录名（`Expected int, given str`）→ serve 起不来。已补 `--ckpt-layout serve`，
+  实测 yaml 变成 `ckpt_setting: clean_50, expert_data_num: 50`，serve healthy。
+- **修复 2（s3_train_act.sh）**：第 84 行 grep 用了双引号，嵌在 `docker -lc "..."` 里把外层字符串截断 →
+  `line 84: out: command not found`（DP 脚本用单引号所以没事）。改成单引号后重训正常进入 train。
 
 ### DP 1 集 smoke（bundled seeds，GPU1）
 
