@@ -59,7 +59,7 @@
   .lane{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;background:rgba(26,33,48,.6)}
   .lane .lname{font-family:var(--mono);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
   .lane.partner{border-left:4px solid var(--primary)} .lane.ours{border-left:4px solid var(--success)}
-  /* 24 页泳道：mermaid 原生 swimlane-beta 语法 + pele 渲染（Obsidian 的 mermaid 渲染器，
+  /* 25 页泳道：mermaid 原生 swimlane-beta 语法 + pele 渲染（Obsidian 的 mermaid 渲染器，
      与 opencode 桌面版同款）。它按实测字宽排版、支持真泳道带与跨道弯箭头，
      不像 mermaid 官方 swimlane-beta 那样把节点槽位写死导致文字裁切。 */
   .pele-wrap{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px;
@@ -92,7 +92,7 @@
     <div class="chip-row">
       <span class="chip">RoboTwin 2.0</span><span class="chip">LIBERO</span><span class="chip">CALVIN</span><span class="chip">SimplerEnv</span><span class="chip">vla-eval</span>
     </div>
-    <div class="foot"><span>01 封面</span><span class="dot"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>01 封面</span><span class="dot"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
 <section class="slide" data-screen-label="02 目录">
@@ -102,14 +102,14 @@
       <tr><th style="width:8%">章</th><th style="width:22%">主题</th><th style="width:14%">页码</th><th>要回答的问题</th></tr>
       <tr><td><strong>01</strong></td><td>看论文</td><td class="num">04–11</td><td>别人怎么评价一个模型？五篇论文各自在评什么？</td></tr>
       <tr><td><strong>02</strong></td><td>选型标准</td><td class="num">12–21</td><td>基于伙伴选型的实际问题，我们怎么把论文方法变成一套标准？</td></tr>
-      <tr><td><strong>03</strong></td><td>怎么落地</td><td class="num">22–31</td><td>怎么把分数跑可信、怎么执行这套标准？</td></tr>
+      <tr><td><strong>03</strong></td><td>怎么落地</td><td class="num">22–28</td><td>怎么把分数跑可信、怎么执行这套标准？</td></tr>
     </table>
     <div class="formula">先看别人怎么评，再定我们怎么选，最后保证跑得可信。</div>
     <p class="quote">第一章看方法，第二章出标准，第三章保执行。</p>
-    <div class="foot"><span>02 目录</span><span class="dot"><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>02 目录</span><span class="dot"><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <section class="slide" data-screen-label="03 一页看懂">
+<section class="slide" data-screen-label="03 一页看懂">
     <div class="eyebrow">一页看懂 · 请审定 <span class="tag next" style="margin-left:10px">导读</span></div>
     <h2>伙伴选型标准 v1：一页看懂</h2>
     <div class="cols3">
@@ -124,8 +124,8 @@
       <tr><td><strong>成本口径</strong></td><td>每伙伴 250 ep + 一次全量校准 50×100 ep；单集耗时按实测填</td></tr>
     </table>
     <div class="formula">请审定：以 v1 作为伙伴准入的试点标准。</div>
-    <div class="gloss"><b>名词解释</b>这是导读页；标准细节见第 14–21 页，落地见第 22–31 页。v1 为试点，跑完前 5 个伙伴后复核阈值与持平带。</div>
-    <div class="foot"><span>03 一页看懂</span><span class="dot"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="gloss"><b>名词解释</b>这是导读页；标准细节见第 14–21 页，落地见第 22–28 页。v1 为试点，跑完前 5 个伙伴后复核阈值与持平带。</div>
+    <div class="foot"><span>03 一页看懂</span><span class="dot"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
 <section class="slide cover divider" data-screen-label="04 第一章">
@@ -134,7 +134,7 @@
     <h1>先看论文：别人怎么评价一个模型</h1>
     <p class="lead">五篇论文各自评什么、怎么设计、用什么指标——先看清别人的做法，再谈我们的标准。</p>
     <div class="chip-row"><span class="chip">跑分 / 对照 / 评价</span><span class="chip">RoboTwin 2.0</span><span class="chip">LIBERO</span><span class="chip">CALVIN</span><span class="chip">SimplerEnv</span><span class="chip">vla-eval</span></div>
-    <div class="foot"><span>04 第一章</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>04 第一章</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
 <section class="slide" data-screen-label="05 先看结论">
@@ -148,7 +148,7 @@
     <div class="formula">论文里的“模型评测” = 研究问题 + 对照设计 + 指标 + 统计 + 失败分析 + 适用边界</div>
     <p class="quote">如果只说“模型考了 92%”，那是一次跑分；如果比较不同数据、训练方法、难度和考场，才是在评价模型。</p>
     <div class="gloss"><b>名词解释</b>checkpoint = 固定权重；受控对照 = 只改一个关键变量；能力画像 = 模型在不同任务/条件下强弱的整体描述。</div>
-    <div class="foot"><span>05 先看结论</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>05 先看结论</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
 <section class="slide" data-screen-label="06 论文比较">
@@ -164,7 +164,7 @@
     <div class="formula">共同点：都不是“拿一个模型跑一次”，而是<strong>固定条件、改变因素、设计指标、重复实验、分析边界</strong>。</div>
     <p class="sub" style="margin-top:12px">下一篇 vla-eval 把这些考场统一起来，并进一步回答：跨 benchmark 的可复现评价应该怎么做。</p>
     <div class="gloss"><b>名词解释</b>suite = 一组有共同目的的 task；rollout = 一次完整尝试；split = 训练/测试环境划分；指标 = 你用什么数来判断好坏。</div>
-    <div class="foot"><span>06 论文比较</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>06 论文比较</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
 <section class="slide" data-screen-label="07 RoboTwin">
@@ -200,7 +200,7 @@
     <p class="quote">论文的做法是：<strong>让数据口径成为自变量，让 Easy/Hard 和真机场景成为检验泛化的因变量。</strong></p>
     <p class="small" style="margin-top:10px">来源：RoboTwin 2.0，arXiv:2506.18088，§4.3–4.5。</p>
     <div class="gloss"><b>名词解释</b>领域随机化 = 训练时主动改变光照/背景/位姿等；未见 task = 训练时没出现过的新题；因变量 = 你观察的结果指标。</div>
-    <div class="foot"><span>07 RoboTwin</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>07 RoboTwin</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
 <section class="slide" data-screen-label="08 LIBERO">
@@ -230,7 +230,7 @@
     <p class="quote">论文甚至发现：简单监督预训练可能<strong>伤害</strong>后续终身学习。若只看最终成功率，这个结论根本看不出来。</p>
     <p class="small" style="margin-top:10px">来源：LIBERO，arXiv:2306.03310，§4.2、§5.1–5.2。</p>
     <div class="gloss"><b>名词解释</b>FWT = forward transfer，前向迁移；NBT = negative backward transfer，负向后向迁移；AUC = 曲线下面积；遗忘 = 学新任务后旧任务变差。</div>
-    <div class="foot"><span>08 LIBERO</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>08 LIBERO</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
 <section class="slide" data-screen-label="09 CALVIN">
@@ -249,7 +249,7 @@
     <p class="quote">如果只报 53.9%，会以为模型“会操作”；加入连续任务，才看到它<strong>不会把技能组合成长程行为</strong>。</p>
     <p class="small" style="margin-top:10px">来源：CALVIN，arXiv:2112.03227，§III-C。</p>
     <div class="gloss"><b>名词解释</b>MTLC = 多任务语言控制；LH-MTLC = 长程多任务语言控制；grounding = 把“蓝色方块”这类语言对应到真实物体；split = 训练/测试环境组合。</div>
-    <div class="foot"><span>09 CALVIN</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>09 CALVIN</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
 <section class="slide" data-screen-label="10 SimplerEnv">
@@ -278,7 +278,7 @@
     <p class="quote">这篇论文提醒我们：<strong>模型评价之前，要先证明“考场”没有系统性骗人。</strong></p>
     <p class="small" style="margin-top:10px">来源：SimplerEnv，arXiv:2405.05941；项目页 simpler-env.github.io。</p>
     <div class="gloss"><b>名词解释</b>Pearson r = 线性相关系数；MMRV = 平均最大排名违反度，越低说明仿真排名越接近真机；系统辨识 = 用真实数据校准模拟器参数。</div>
-    <div class="foot"><span>10 SimplerEnv</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>10 SimplerEnv</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
 <section class="slide" data-screen-label="11 vla-eval">
@@ -298,7 +298,7 @@
     <p class="quote">论文的结论很直接：<strong>跨 benchmark 评价既需要统一接口，也需要 canonical protocol 与完整配置留存。</strong></p>
     <p class="small" style="margin-top:10px">来源：vla-eval，arXiv:2603.13966，§II–IV。</p>
     <div class="gloss"><b>名词解释</b>canonical protocol = 官方认可的固定协议；normalization = 输入归一化；terminated = 环境告诉策略“本集结束”的标志。</div>
-    <div class="foot"><span>11 vla-eval</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>11 vla-eval</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
 <section class="slide cover divider" data-screen-label="12 第二章">
@@ -307,7 +307,7 @@
     <h1>从论文到我们的选型标准</h1>
     <p class="lead">不是谁排第一，而是伙伴能不能用：固定考场、固定参照、一条准入线、一条采用规则。</p>
     <div class="chip-row"><span class="chip">实际问题</span><span class="chip">标准卡</span><span class="chip">怎么执行</span></div>
-    <div class="foot"><span>12 第二章</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>12 第二章</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
 <section class="slide" data-screen-label="13 实际问题">
@@ -326,7 +326,7 @@
     <div class="formula">选型 = 准入（达不达标）+ 采用（用伙伴还是官方）。</div>
     <p class="sub" style="margin-top:10px"><strong>准入 ≠ 上线：</strong>过线只代表能进入合作候选；能不能部署，还要过绝对分和真机/Sim2Real 验收。</p>
     <div class="gloss"><b>名词解释</b>准入 = 技术门槛；采用 = 用伙伴还是官方；历史伙伴中位数 = 同协议、同 n 的一批伙伴里的中间水平。</div>
-    <div class="foot"><span>13 实际问题</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>13 实际问题</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
 <section class="slide" data-screen-label="14 标准卡">
@@ -343,10 +343,8 @@
     <p class="small" style="margin-top:10px">准入统一 5 task × 50 ep = 250 集；100 ep 只用于对齐全量；partial 不进判定。</p>
     <p class="small" style="margin-top:4px">一次只验一个伙伴，不需要排序；以后要同时比较多个伙伴，再临时加排序规则。</p>
     <div class="gloss"><b>名词解释</b>论文依据 = 为什么这么定；标准卡 = 拿来执行；两者是依据和执行的关系。</div>
-    <div class="foot"><span>14 标准卡</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>14 标准卡</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
-
-
 
 <section class="slide" data-screen-label="15 达标线">
     <div class="eyebrow">选型标准 · 准入线 <span class="tag next" style="margin-left:10px">02 选型标准</span></div>
@@ -367,7 +365,7 @@
     </table>
     <p class="sub" style="margin-top:8px"><strong>准入 ≠ 上线：</strong>过线只代表合作候选；上线另过绝对分 + 真机/Sim2Real 验收。以后伙伴多了，加历史伙伴中位数做辅助线（同协议、同 n、按日期冻结、N≥5），只看位置，不替代准入线。</p>
     <div class="gloss"><b>名词解释</b>准入 = 技术门槛；持平 = Δ 的 95% CI 跨 0；辅助线 = 历史伙伴中位数，不用于判达标。</div>
-    <div class="foot"><span>15 达标线</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>15 达标线</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
 <section class="slide" data-screen-label="16 官方参照">
@@ -406,7 +404,7 @@
     <p style="margin-top:6px;font-size:17px;line-height:1.6;color:var(--muted)">官方值不手抄：统一从固定版快照读取，再生成对照行。完整清单见<a href="../tutorial/official-baselines.html" style="color:var(--primary)">《官方基线清单》</a>。</p>
     <p class="quote" style="margin-top:12px">官方值是作者机器上的结果，不是我们机器上的真值；所以要拿官方 ckpt 在我们机器上再跑一遍。</p>
     <div class="gloss"><b>名词解释</b>快照 = 官方 JSON 在某天的只读副本；锚点 = 用来核对尺子的固定 task；50 task 均值 = 官方排名口径，不是单个 task 的分数。</div>
-    <div class="foot"><span>16 官方参照</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>16 官方参照</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
 <section class="slide" data-screen-label="17 对照链">
@@ -428,7 +426,7 @@
     <div class="formula" style="font-size:26px;margin:16px 0 8px">Δ(伙伴, 官方) ≈ [伙伴 − 我们复现] + [我们复现 − 官方]</div>
     <p class="sub" style="margin-top:0">第一项同栈直接测；第二项是校准偏移；两项相加只能给区间，不能给精确值。不能拿伙伴分数直接减榜单值。</p>
     <div class="gloss"><b>名词解释</b>同栈 = 同机器、同镜像、同协议；ep = trial = 一次完整尝试；校准 = 用官方 ckpt 验我们的尺子；偏移在噪声内按 0 处理。完整清单见<a href="../tutorial/official-baselines.html" style="color:var(--primary)">《官方基线清单》</a>。</div>
-    <div class="foot"><span>17 对照链</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>17 对照链</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
 <section class="slide" data-screen-label="18 考场与样本量">
@@ -459,7 +457,7 @@
     </div>
     <p class="sub" style="margin-top:10px"><strong>5 task 不等于 50 task。</strong>5 task 的 250 集不能拿去对 50-task 均值；跨考场、跨本体、Sim2Real 要另开实验，不能混进这张卡。准入统一 5 task × 50 ep；100 ep 只用于对齐全量；partial 不进判定。</p>
     <div class="gloss"><b>名词解释</b>CI = 置信区间；本表是单臂二项近似，实际按 task 分层 bootstrap；持平看 Δ 的 CI 是否跨 0；覆盖度 = 考了多少 task，不等于泛化能力。</div>
-    <div class="foot"><span>18 考场与样本量</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>18 考场与样本量</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
 <section class="slide" data-screen-label="19 指标与统计">
@@ -476,7 +474,7 @@
     </div>
     <div class="formula">Δ 的 95% CI 下限 ≥ 0 → 达标；上限 &lt; 0 → 不达标；跨 0 → 持平。</div>
     <div class="gloss"><b>名词解释</b>CI = 置信区间；macro-average = 每 task 先算再平均；持平 = Δ 的 95% CI 跨 0。</div>
-    <div class="foot"><span>19 指标与统计</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>19 指标与统计</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
 <section class="slide" data-screen-label="20 选型结论">
@@ -504,7 +502,7 @@
     </div>
     <div class="formula">结论 = 选伙伴 / 用官方 / 持平可用官方 + 支撑指标 + 风险提示</div>
     <div class="gloss"><b>名词解释</b>失败分析不是结论，是风险检查：它决定“平均达标但某个 task 崩了”要不要一票否决；结论本身只写选 / 不选 / 持平。</div>
-    <div class="foot"><span>20 选型结论</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>20 选型结论</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
 <section class="slide" data-screen-label="21 例子：标准卡走一遍">
@@ -527,21 +525,19 @@
     <div class="formula" style="font-size:24px;margin-top:14px">填表三步：同 5 task / 50 ep 跑 → 减参照 93.2% → Δ 的 95% CI 对 0 → 判定</div>
     <p class="quote" style="margin-top:12px">没有同口径的数，宁可不填，也不要拿不可比的数凑。</p>
     <div class="gloss"><b>名词解释</b>参照行 = 同栈跑的官方 ckpt；校准偏移 = 参照 − 官方（在噪声内按 0）；不可比 = 口径不同。</div>
-    <div class="foot"><span>21 例子：标准卡走一遍</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>21 例子：标准卡走一遍</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
-
-
 
 <section class="slide cover divider" data-screen-label="22 第三章">
     <div class="chapter-no">03</div>
     <div class="eyebrow">Chapter 03 · 怎么落地</div>
-    <h1>把标准卡跑成可信的分数</h1>
-    <p class="lead">第二章定要什么数，第三章证明这套架构能把这套数跑出来、且可追可信。架构只是手段，填满标准卡才是目的。</p>
-    <div class="flow" style="flex-wrap:wrap"><div class="node"><b>提交</b><span>yaml + 权重版本</span></div><div class="arr">→</div><div class="node"><b>预检</b><span>spec 对齐</span></div><div class="arr">→</div><div class="node"><b>smoke</b><span>1 task × 1ep</span></div><div class="arr">→</div><div class="node"><b>全量</b><span>5 task × 50ep</span></div><div class="arr">→</div><div class="node"><b>出分</b><span>aggregate + 报告</span></div><div class="arr">→</div><div class="node"><b>对照</b><span>同栈参照</span></div><div class="arr">→</div><div class="node"><b>判定</b><span>Δ 与选/不选</span></div></div>
-    <div class="chip-row"><span class="chip">25 考场行</span><span class="chip">26 参照行</span><span class="chip">27 指标行</span><span class="chip">28 准入行</span><span class="chip">29 采用行</span><span class="chip">30 填好的卡</span></div>
+    <h1>把标准跑成可信的结果</h1>
+    <p class="lead">第二章定标准：评什么、怎么判。第三章只讲执行：怎么开一轮、跑完收什么；架构只是把标准跑出来的手段。</p>
+    <div class="flow" style="flex-wrap:wrap"><div class="node"><b>提交</b><span>yaml + 权重</span></div><div class="arr">→</div><div class="node"><b>预检</b><span>spec 对齐</span></div><div class="arr">→</div><div class="node"><b>smoke</b><span>1 task × 1ep</span></div><div class="arr">→</div><div class="node"><b>全量</b><span>5 task × 50ep</span></div><div class="arr">→</div><div class="node"><b>出分</b><span>aggregate + 报告</span></div></div>
+    <div class="chip-row"><span class="chip">23 核心架构</span><span class="chip">24 已适配</span><span class="chip">25 一次跑分</span><span class="chip">26 开一轮</span><span class="chip">27 收结果</span><span class="chip">28 收口</span></div>
     <p class="small" style="margin-top:10px">教程对应：<a href="../tutorial/index.html" style="color:var(--primary)">评测教程 index（核心架构 / 三条路）</a></p>
-    <div class="gloss"><b>名词解释</b>架构 = 跑出分数的机器；标准卡 = 第二章定的五行规则；选型报告 = 填满标准卡的答卷。</div>
-    <div class="foot"><span>22 第三章</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="gloss"><b>名词解释</b>架构 = 跑出分数的机器；标准卡 = 第二章定的五行规则；试点报告 = 这一章跑出来的第一份结果。</div>
+    <div class="foot"><span>22 第三章</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
 <section class="slide" data-screen-label="23 核心架构">
@@ -562,7 +558,7 @@
     </div>
     <p class="small" style="margin-top:8px">教程对应：<a href="../tutorial/index.html" style="color:var(--primary)">index（核心架构）</a> · <a href="../tutorial/anatomy.html" style="color:var(--primary)">anatomy（三容器图）</a></p>
     <div class="gloss"><b>名词解释</b>serve = 把权重跑成服务的容器；client = 发观测、收动作、记分的编排；env = SAPIEN 仿真器，判分在此（由 client 经 docker.sock 拉起）；SAPIEN = 仿真后端。</div>
-    <div class="foot"><span>23 核心架构</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>23 核心架构</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
 <section class="slide" data-screen-label="24 已经适配的模型">
@@ -590,7 +586,7 @@
     <div class="formula" style="font-size:24px;margin:14px 0 8px">官方支持 ≠ 有 RobotWin 配置：族目录有 yaml，只代表那个榜能用。</div>
     <p class="small" style="margin-top:0">RobotWin 目前只有 DB-CogACT 与 X-VLA 两份配置；其余族要先补考场配置或 server 适配。完整清单与改法见<a href="../tutorial/partner/01-serve-yaml.html" style="color:var(--primary)">partner/01（官方支持哪些）</a> · <a href="../tutorial/official-baselines.html" style="color:var(--primary)">官方基线清单</a>。</p>
     <div class="gloss"><b>名词解释</b>适配 = 上游有该族的 server 脚本（把权重跑成服务）；模板 = 本考场可抄的 serve yaml；族目录 = <code>configs/model_servers/&lt;family&gt;/</code>；草稿 = 字段填齐但还不可跑的 yaml。</div>
-    <div class="foot"><span>24 已经适配的模型</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>24 已经适配的模型</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
 <section class="slide" data-screen-label="25 一次跑分">
@@ -646,139 +642,88 @@
     </div>
     <p class="small" style="margin-top:8px">入口：GitHub Actions（Smoke / Full / Matrix）或一条 gh 命令；未来迁 CodeArts 只换触发层，执行面不变。权重交付详见<a href="../partner-weight-obs.html" style="color:var(--primary)">《伙伴权重 OBS 交付》</a>。教程对应：<a href="../tutorial/operator/02-duty-dispatch.html" style="color:var(--primary)">operator/02（派完就走）</a> · <a href="../tutorial/partner/01-serve-yaml.html" style="color:var(--primary)">partner/01（交付）</a></p>
     <div class="gloss"><b>名词解释</b>spec = 考场与模型之间的输入输出约定（相机/状态/动作维度），对齐才跑；smoke = 1 task × 1ep，只验链路不通就 1 天内打回；打回三种：serve 起不来（路径/权限）、跑满全 0（口径错）、全 ERROR（infra 或坏种子）；OBS = 存权重与产物的对象存储（伙伴权重只从 OBS 收，临时凭证限前缀、限期，manifest/sha256 对不上拒跑）；HF 只放公开基线；Δ = 伙伴 − 官方同栈参照。</div>
-    <div class="foot"><span>25 一次跑分</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="foot"><span>25 一次跑分</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-<section class="slide" data-screen-label="26 考场行">
-    <div class="eyebrow">标准卡 · 考场行 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
-    <h2>考场行：架构把“同考场”锁死</h2>
-    <table style="font-size:17px">
-      <tr><th style="width:18%">要素</th><th style="width:46%">架构怎么锁</th><th>证据</th></tr>
-      <tr><td><strong>task 集</strong></td><td>5 task：grab_roller / adjust_bottle / place_phone_stand / click_bell / handover_block；Easy（demo_clean）</td><td>run yaml + registry</td></tr>
-      <tr><td><strong>集数种子</strong></td><td>每 task 50 ep；同批 bundled 种子；准入 250 集；partial 不进判定</td><td>run yaml / manifest</td></tr>
-      <tr><td><strong>栈</strong></td><td>同镜像 <code>vla-eval-robotwin:0.8.0-ee-slim</code>、同分片；serve 独占卡 0、env 放卡 1</td><td>镜像 tag（digest 已登记，per-run 落盘待补）+ 日志</td></tr>
+  <section class="slide" data-screen-label="26 开一轮">
+    <div class="eyebrow">标准卡 · 执行 · 怎么开 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
+    <h2>开一轮：入口 → 参数 → dispatch</h2>
+    <p class="sub" style="margin:0 0 6px">运维开卡视角：伙伴不点这里，伙伴只交 yaml + 权重。卷子固定 5 task × 50 ep（Easy），你不用选。</p>
+    <div class="cols3" style="margin-top:10px">
+      <div class="card" style="padding:14px 16px"><div class="t">① 入口</div><div class="v" style="font-size:17px">Actions 选 workflow：<br/><code>RobotWin Smoke (DB-CogACT)</code><br/><span class="muted">1 task × 1 ep，只填 obs_prefix</span><br/><code>RobotWin Full (chunked)</code><br/><span class="muted">一块 5 task × 50 ep</span><br/><code>Model Matrix</code><br/><span class="muted">多模型批量</span><br/>或 CLI：<code style="font-size:13px">gh workflow run pi0-robotwin-full.yml …</code></div></div>
+      <div class="card" style="padding:14px 16px"><div class="t">② 参数（全量）</div><div class="v" style="font-size:17px"><code>tasks / episodes / shards / video / obs_prefix</code><br/>可抄：<code>episodes=50</code>、<code>shards=8</code>（EE 用 4）、<code>video=0</code><br/><code style="font-size:13px">obs_prefix=obs://so101-sim-pipeline/eval</code><br/><span class="muted">必须 obs:// 开头，填错开跑前就拦</span></div></div>
+      <div class="card" style="padding:14px 16px"><div class="t">③ dispatch</div><div class="v" style="font-size:17px">点 Run workflow / 命令回车。<br/><b style="color:var(--warning)">一次只派一个</b>：进 running 再派下一个，第三个会把排队中的顶掉。<br/><b>smoke 不过就停</b>，不烧全量。<br/>之后自动开机（~12 min 到 ACTIVE）→ 跑 → 关机，人可以走。</div></div>
+    </div>
+    <table style="font-size:17px;margin-top:12px">
+      <tr><th style="width:16%"></th><th style="width:42%">Smoke</th><th>Full</th></tr>
+      <tr><td><strong>目的</strong></td><td>验链路，不出分</td><td>出分，进报告</td></tr>
+      <tr><td><strong>规模 / 时间</strong></td><td>1 task × 1 ep，1 天内回执</td><td>5 task × 50 ep，3–7h/task</td></tr>
+      <tr><td><strong>参数</strong></td><td>只填 <code>obs_prefix</code></td><td><code>tasks / episodes / shards / video / obs_prefix</code></td></tr>
     </table>
-    <div class="formula" style="font-size:24px">同模型 + 同协议 + 不同环境 = 不同考试；栈一动 6~97pp（镜像 6pp，精度 97pp 是 fp16 非法精度断崖，日常同栈比较不受此数影响）</div>
-    <p class="small" style="margin-top:8px">教程对应：<a href="../tutorial/leaderboard.html" style="color:var(--primary)">leaderboard（考场四固定）</a> · <a href="../tutorial/operator/01-system-and-run.html" style="color:var(--primary)">operator/01（分卡）</a> · <a href="../tutorial/explanation/01-stack-effects.html" style="color:var(--primary)">explanation/01（栈差异 6~97pp）</a></p>
-    <div class="gloss"><b>名词解释</b>digest = 镜像指纹；protocol_version = 考场 + n + 种子 + task_config + 镜像 digest；partial = 没跑满目标 n。</div>
-    <div class="foot"><span>26 考场行</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+    <div class="formula" style="font-size:24px;margin:16px 0 10px">dispatch 完就下班：开机、跑、关机全自动；结果下一页收。</div>
+    <p class="small" style="margin-top:0">卡住两行：15 min 没到 ACTIVE → 看 start-ecs 日志（配额 / 安全组 / region）；runner 不上线 → <code>ops.yml</code> 打 <code>action=repair-0002</code>（或 0001）。完整步骤见<a href="../tutorial/operator/02-duty-dispatch.html" style="color:var(--primary)">operator/02（派完就走）</a> · <a href="../tutorial/operator/01-system-and-run.html" style="color:var(--primary)">operator/01（手动开卡）</a>。</p>
+    <div class="gloss"><b>名词解释</b>dispatch = 手动触发 workflow；ACTIVE = 云主机开机完成；workflow = GitHub Actions 里的一条流水线；chunk = 一块 task × ep。</div>
+    <div class="foot"><span>26 开一轮</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-<section class="slide" data-screen-label="27 参照行">
-    <div class="eyebrow">标准卡 · 参照行 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
-    <h2>参照行：官方 ckpt 同栈再跑一遍</h2>
-    <div class="cols" style="grid-template-columns:1.1fr .9fr;gap:26px">
+  <section class="slide" data-screen-label="27 收结果">
+    <div class="eyebrow">标准卡 · 执行 · 收什么 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
+    <h2>跑完收什么：一个前缀，四样东西</h2>
+    <p class="sub" style="margin:0 0 6px">结果自动落 OBS，不在 V100 磁盘过夜；smoke 与全量路径不同。</p>
+    <div class="cols" style="grid-template-columns:1fr 1fr;gap:26px">
       <div class="col">
-        <table style="font-size:17px">
-          <tr><th>参照</th><th>值</th></tr>
-          <tr><td><strong>日常 5 task</strong></td><td>X-VLA 同栈 <strong>93.2%</strong>（233/250，95% CI [89.4, 95.7] pooled Wilson，零 error）</td></tr>
-          <tr><td><strong>全量校准</strong></td><td>X-VLA 50 task <strong>66.56%</strong> vs 官方 67.96% = <strong>−1.40pp</strong></td></tr>
-          <tr><td><strong>官方 5 task 均值</strong></td><td>92.0%；差 +1.2pp 在噪声内，<strong>按 0 处理，不参与判定</strong></td></tr>
-        </table>
+        <h3>结果目录</h3>
+        <div class="tree" style="font-size:17px;line-height:1.7;padding:20px 24px">&lt;obs_prefix&gt;/
+  robotwin-smoke/
+    aggregate.json
+    episodes/…
+  robotwin-full/results/robotwin-&lt;chunk&gt;-x&lt;ep&gt;/
+    aggregate.json
+    episodes/…
+    *.mp4</div>
       </div>
       <div class="col">
-        <ul>
-          <li>伙伴 <strong>cotrain</strong>（一个策略做 50 题）对 X-VLA；<strong>sft</strong>（一题一模型）对 sft 官方 ckpt；sft 参照当前阻塞（无 50-demo 公开权重，阻塞期只出分层报告、不判定）</li>
-          <li>DB-CogACT 公开只覆盖 3/5 task；缺头记“—”、不凑均值（基线清单另有含考场外 task 的 4 task 平均，不进 5-task 均值）</li>
-          <li>serve 镜像 X-VLA 用 <code>:0.8.0-ee16</code>（16D 转换在此）</li>
-        </ul>
-      </div>
-    </div>
-    <p class="small" style="margin-top:8px">教程对应：<a href="../tutorial/official-baselines.html" style="color:var(--primary)">官方基线清单（三步用法）</a> · <a href="../tutorial/explanation/01-stack-effects.html" style="color:var(--primary)">explanation/01（为什么必须同栈）</a></p>
-    <div class="gloss"><b>名词解释</b>sft = 每 task 一个 ckpt；cotrain = 一个策略训 50 task；校准偏移 = 我们复现 − 官方（在噪声内按 0）。</div>
-    <div class="foot"><span>27 参照行</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
-  </section>
-
-<section class="slide" data-screen-label="28 指标行">
-    <div class="eyebrow">标准卡 · 指标行 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
-    <h2>指标行：env 判分，client 只透传</h2>
-    <div class="flow"><div class="node"><b>env 判</b><span><code>check_success</code><br/>二值 0/1</span></div><div class="arr">→</div><div class="node"><b>client 透传</b><span>不发明分数<br/>只平均落盘</span></div><div class="arr">→</div><div class="node"><b>aggregate</b><span>5-task 均值 +<br/>按 task 分层 95% CI<br/>（当前 pooled 实现）</span></div></div>
-    <div class="cols">
-      <div class="col">
-        <ul>
-          <li>先算每 task 成功率，再对 5 task 平均（不用总 trial 平均）</li>
-          <li>报数必带 <strong>n + errors</strong>：n=50 单 task 约 ±8.3pp（Wald；Wilson ±5–11pp，handover 格最宽）；判定一律以按 task 分层 bootstrap CI 为准</li>
-        </ul>
-      </div>
-      <div class="col">
-        <ul>
-          <li><strong>先看 errors，再看 mean</strong>：error（infra/坏种）单列，fail 才记 0</li>
-          <li>0 分先查 <code>Spec mismatch</code>（口径），再查模型；录像 mp4 看“怎么 0 的”</li>
-        </ul>
-      </div>
-    </div>
-    <p class="small" style="margin-top:8px">教程对应：<a href="../tutorial/partner/02-full-and-report.html" style="color:var(--primary)">partner/02（报告字段 / 先看 errors）</a> · <a href="../tutorial/anatomy.html" style="color:var(--primary)">anatomy（error vs fail 在此分家）</a></p>
-    <div class="gloss"><b>名词解释</b>aggregate = 汇总指标文件；error = 没跑成（不怪模型）；fail = 模型没做出来（记 0）；Spec mismatch = 口径错配告警。当前 aggregate 为 pooled Wilson，分层 bootstrap 接入后更新。</div>
-    <div class="foot"><span>28 指标行</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
-  </section>
-
-<section class="slide" data-screen-label="29 准入行">
-    <div class="eyebrow">标准卡 · 准入行 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
-    <h2>准入行：先保可比，再算 Δ</h2>
-    <div class="cols" style="grid-template-columns:1.1fr .9fr;gap:26px">
-      <div class="col">
-        <h3>可比性由架构保证</h3>
-        <ul>
-          <li><strong>protocol_version</strong> 锁死（机器验）+ 镜像 tag 锁死（digest 登记于 registry，per-run 携带待补）：考场 / n / 种子 / task_config / 镜像</li>
-          <li>版本真源 <code>docker/versions.yaml</code>；运行机不打镜像、不装包</li>
-          <li><strong>18 道门禁中 7 道保可比</strong>（protocol / registry / images / coverage / leaderboard / reports / calibration），其余保工程卫生；如种子 / 镜像对不上直接拒收；partial 只进附录</li>
-        </ul>
-      </div>
-      <div class="col">
-        <h3>可比后再算</h3>
-        <div class="formula" style="font-size:24px;margin:0">Δ = 伙伴 X − 93.2%</div>
-        <ul>
-          <li>判定看 Δ 的 95% CI（规则见第二章 14–15 页）</li>
-          <li>准入统一 250 集；100 ep 只用于对齐全量</li>
-        </ul>
-      </div>
-    </div>
-    <p class="small" style="margin-top:8px">教程对应：<a href="../tutorial/operator/03-images.html" style="color:var(--primary)">operator/03（查版 / 钉版本）</a> · <a href="../tutorial/official-baselines.html" style="color:var(--primary)">官方基线清单（Δ 三步）</a> · <a href="../tutorial/reference/error-codes.html" style="color:var(--primary)">reference（15 条排障，含 4b）</a></p>
-    <div class="gloss"><b>名词解释</b>门禁 = 阻止坏结果进表的机器检查（入口 scripts/gates/run_all.py）；registry = 模型与版本真源表；Δ = 伙伴 − 官方同栈复现。</div>
-    <div class="foot"><span>29 准入行</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
-  </section>
-
-<section class="slide" data-screen-label="30 采用行">
-    <div class="eyebrow">标准卡 · 采用行 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
-    <h2>采用行：输出一份选型报告</h2>
-    <div class="cols" style="grid-template-columns:.9fr 1.1fr;gap:28px">
-      <div class="col">
-        <h3>结论只有三种</h3>
-        <div class="card good"><div class="t">选伙伴</div><div class="v">Δ 的 95% CI 下限 ≥ 0，且无致命短板。</div></div>
-        <div class="card warn" style="margin-top:8px"><div class="t">持平：官方也行</div><div class="v">Δ 的 95% CI 跨 0；按成本/部署/定制决定用谁。</div></div>
-        <div class="card bad" style="margin-top:8px"><div class="t">不选 / 用官方</div><div class="v">Δ 的 95% CI 上限 &lt; 0，或出现致命短板。</div></div>
-      </div>
-      <div class="col">
-        <h3>报告里有什么</h3>
-        <table style="font-size:16.5px">
-          <tr><th style="width:30%">字段</th><th>内容</th></tr>
-          <tr><td><strong>分数</strong></td><td>model / task / mean_success / n / errors（先 errors 后 mean）</td></tr>
-          <tr><td><strong>可复现</strong></td><td>versions / machine / seeds / date / artifacts（OBS 链接；harness 当前 0.0.0 已知，以 benchmark tag 为准）</td></tr>
-          <tr><td><strong>权重</strong></td><td><code>weight_uri</code>（obs 前缀）+ <code>weight_digest</code>（sha256）</td></tr>
-          <tr><td><strong>披露</strong></td><td>GPU / dtype / 镜像 tag / ckpt 精确版本 + 训练口径 / 权重来源（境内 OBS / 公开 HF）</td></tr>
-          <tr><td><strong>风险</strong></td><td>分 task、失败模式、mp4；准入 ≠ 上线（真机另过）</td></tr>
+        <h3>四样东西</h3>
+        <table style="font-size:17.5px">
+          <tr><th style="width:36%">产物</th><th>看什么</th></tr>
+          <tr><td><code>aggregate.json</code></td><td>每 task <code>mean_success</code> / <code>n</code> / <code>errors</code>；<strong>先看 errors</strong></td></tr>
+          <tr><td>逐集 json + sqlite</td><td>复现、追错</td></tr>
+          <tr><td>mp4</td><td>失败模式（<code>video=1</code> 才有）</td></tr>
+          <tr><td>报告</td><td><code>weight_uri</code> + <code>weight_digest</code> + versions / machine / seeds</td></tr>
         </table>
       </div>
     </div>
-    <p class="small" style="margin-top:8px">教程对应：<a href="../tutorial/partner/02-full-and-report.html" style="color:var(--primary)">partner/02（报告字段 / 披露清单）</a></p>
-    <div class="gloss"><b>名词解释</b>选型报告 = 填好的标准卡；artifacts = 产物链接；披露清单 = 跨栈比较必须带上的版本信息。</div>
-    <div class="foot"><span>30 采用行</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></span></div>
+    <div class="formula" style="font-size:24px;margin:16px 0 10px">收菜顺序：先看 errors（没跑成），再看 mean_success（跑成但失败）；partial 不进判定。</div>
+    <div class="cols3" style="margin-top:8px">
+      <div class="card" style="padding:12px 14px"><div class="t">serve 起不来</div><div class="v" style="font-size:15.5px">路径三段式 / OBS 403/404 → 查前缀与凭证</div></div>
+      <div class="card" style="padding:12px 14px"><div class="t">跑满但全 0</div><div class="v" style="font-size:15.5px">口径错（EE 当关节喂等）→ 回 serve yaml</div></div>
+      <div class="card" style="padding:12px 14px"><div class="t">全 ERROR</div><div class="v" style="font-size:15.5px">infra 或坏种子 → 看 errors 列，单列重跑</div></div>
+    </div>
+    <p class="small" style="margin-top:0">结果没进 OBS → 看 workflow 尾部 validation（红=地址错；上传错被 <code>|| true</code> 吞 → issue #8）。对照与判定规则见第二章。</p>
+    <div class="gloss"><b>名词解释</b>aggregate = 按 task 汇总的分数；errors = 没跑成的集（不是 0 分）；partial = 没跑满目标 n；weight_digest = 权重包的 sha256。</div>
+    <div class="foot"><span>27 收结果</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></span></div>
   </section>
 
-<section class="slide" data-screen-label="31 收口">
-    <div class="eyebrow">收口 · 第一份选型报告（试点） <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
-    <h2>第三章的产出：第一份选型报告（试点）</h2>
-    <table style="font-size:16px">
-      <tr><th style="width:9%">行</th><th style="width:48%">值（参照真数据；候选待满覆盖）</th><th>证据</th></tr>
-      <tr><td><strong>考场</strong></td><td>5 task × 50 ep = 250 集；Easy；同镜像 / 分片 / 种子</td><td>run yaml + manifest + tag（+digest 待补）</td></tr>
-      <tr><td><strong>参照</strong></td><td>官方 X-VLA 同栈 <strong>93.2%</strong>（233/250，CI [89.4, 95.7]）</td><td>参照 run / aggregate / OBS</td></tr>
-      <tr><td><strong>指标</strong></td><td>首批对照：X-VLA 自检均值 93.2%（Δ=0 恒等）；DB-CogACT 3/5 缺头记“—”，不凑均值、不排名</td><td>aggregate.json + 逐集 + mp4</td></tr>
-      <tr><td><strong>准入</strong></td><td>本轮无满覆盖候选，不触发判定；满覆盖后 Δ = X − 93.2%，Δ 的 CI 定三态</td><td>protocol_version + 门禁（7 道保可比）</td></tr>
-      <tr><td><strong>采用</strong></td><td>本轮：维持官方；sft 阻塞期只出分层报告、不判定</td><td>选型报告（试点）</td></tr>
+  <section class="slide" data-screen-label="28 收口">
+    <div class="eyebrow">第三章 · 收口 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
+    <h2>第三章的产出：第一份试点报告 + 一条能跑的链路</h2>
+    <table style="font-size:19px">
+      <tr><th style="width:16%">产出</th><th>内容</th></tr>
+      <tr><td><strong>链路</strong></td><td>smoke 1 天回执；全量 250 集、3–7h/task；结果落 OBS；报告可追（<code>weight_uri</code> + <code>weight_digest</code>）</td></tr>
+      <tr><td><strong>试点结论</strong></td><td>本轮无满覆盖候选 → 维持官方；X-VLA 自检 Δ=0；DB-CogACT 3/5 缺头记“—”，不凑均值、不排名</td></tr>
+      <tr><td><strong>已知缺口</strong></td><td>sft 参照阻塞（无 50-demo 公开权重） / per-run digest 待补 / 分层 CI 待接入 / harness 0.0.0</td></tr>
+      <tr><td><strong>下一步</strong></td><td>跑完前 5 个伙伴后复核阈值与持平带</td></tr>
     </table>
-    <div class="formula" style="font-size:23px">第二章定要什么数，第三章证明这套架构能把这套数跑出来、且可追可信。已知缺口：sft 参照阻塞 / per-run digest 待补 / 分层 CI 待接入 / harness 0.0.0——以试点 + 缺口清单放行。</div>
-    <p class="small" style="margin-top:8px">分工：伙伴交 yaml + 权重（OBS 前缀 + manifest + sha256，回执走对接渠道）；我们跑（smoke 1 天回执，全量约 3–7h/task，与 leaderboard 矩阵排期口径待收敛；分片由我们排）并出报告。教程：<a href="../tutorial/partner/02-full-and-report.html" style="color:var(--primary)">partner/02</a> · <a href="../tutorial/leaderboard.html" style="color:var(--primary)">leaderboard</a> · <a href="../tutorial/official-baselines.html" style="color:var(--primary)">官方基线清单</a></p>
-    <div class="foot"><span>31 收口</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span></div>
+    <div class="kpi-row" style="grid-template-columns:repeat(3,1fr);margin-top:14px">
+      <div class="kpi"><div class="n">1 天</div><div class="l">smoke 回执</div></div>
+      <div class="kpi"><div class="n">250</div><div class="l">全量集数（5 × 50）</div></div>
+      <div class="kpi warn"><div class="n">4</div><div class="l">已知缺口</div></div>
+    </div>
+    <div class="formula" style="font-size:25px">第二章定要什么数，第三章证明这套链路能把它跑出来、且可追可信。</div>
+    <p class="quote">链路可信，分数才有意义。</p>
+    <p class="small" style="margin-top:8px">分工：伙伴交 yaml + OBS 权重；我们开跑、收结果、出报告；判定按第二章规则。教程：<a href="../tutorial/partner/02-full-and-report.html" style="color:var(--primary)">partner/02</a> · <a href="../tutorial/leaderboard.html" style="color:var(--primary)">leaderboard</a>。</p>
+    <div class="gloss"><b>名词解释</b>试点 = 前 5 个伙伴的小范围验证；满覆盖 = 5 个 task 都有有效 n；分层 CI = 按 task 分层再汇总的区间。</div>
+    <div class="foot"><span>28 收口</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span></div>
   </section>
 
 
@@ -804,7 +749,7 @@
 })();
 </script>
 <script type="module">
-/* 24 页泳道：mermaid swimlane-beta 语法，pele 渲染（Obsidian 出品，opencode 桌面版同款）。
+/* 25 页泳道：mermaid swimlane-beta 语法，pele 渲染（Obsidian 出品，opencode 桌面版同款）。
    pele 按实测字宽排版并支持真泳道，避免 mermaid 官方 swimlane-beta 的固定槽位裁字问题。
    CDN 拉取失败时露出文字版 fallback。 */
 const SWIM_SRC = document.getElementById('swim24-src').textContent;

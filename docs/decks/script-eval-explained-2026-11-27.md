@@ -1,12 +1,12 @@
 ---
-title: 模型评测科普逐字稿（30 页，约 45 分钟）
+title: 模型评测科普逐字稿（28 页，约 40 分钟）
 nav_exclude: true
 status: living
 ---
 
 # 模型评测，到底在评什么？· 论文驱动版逐字稿
 
-> 对应 `eval-explained-2026-11-27.html`（30 页）。
+> 对应 `eval-explained-2026-11-27.html`（28 页）。
 > 受众：第一次接触 VLA/机器人模型评测的同事与伙伴。
 > 方括号是动作提示；每页底部有「名词解释」，可按读者水平决定是否展开。
 
@@ -224,6 +224,7 @@ status: living
 > 支撑指标有六项：主指标（5-task 均值、Δ、95% CI）、分 task（最低 task、比官方掉超过 10pp 的 task 数）、稳定性（重复轮差值、error/timeout 数）、失败结构（最差 task 的失败模式）、采用理由（持平时看成本/部署/定制）、上线边界（准入不等于上线，真机/Sim2Real 另过）。
 >
 > 失败分析只做风险检查：平均达标但某个 task 崩了，可能一票否决；不达标但失败集中在一个可修点，决定要不要给复跑或整改。结论本身只写选 / 不选 / 持平。
+
 ---
 
 ## 21 例子：标准卡走一遍（2 分钟）
@@ -238,9 +239,9 @@ status: living
 
 ## 22 第三章 · 怎么落地（20 秒）
 
-> 第二章定要什么数，第三章证明这套架构能把这套数跑出来、且可追可信。
+> 第二章定标准：评什么、怎么判。第三章只讲执行：怎么开一轮、跑完收什么；架构只是把标准跑出来的手段。
 >
-> 架构只是手段，填满标准卡才是目的：25 考场行、26 参照行、27 指标行、28 准入行、29 采用行，30 是第一份选型报告（试点）。
+> 这一章六页：23 架构、24 已适配、25 一次跑分、26 开一轮、27 收结果、28 收口（第一份试点报告）。
 
 ---
 
@@ -277,63 +278,41 @@ status: living
 > 跨道只有两根箭头：yaml + 权重下去，链接 + 判定上来。入口是 GitHub Actions 或一条 gh 命令；未来迁 CodeArts 只换触发层。
 
 ---
-## 26 考场行（1.5 分钟）
 
-> 标准卡考场行由架构锁死：5 task（grab_roller / adjust_bottle / place_phone_stand / click_bell / handover_block）、Easy、每 task 50 ep、同批 bundled 种子、准入 250 集。
+## 26 开一轮（1.5 分钟）
+
+> 运维视角，伙伴不点这里。卷子固定 5 task × 50ep，不用选。
 >
-> 同镜像 vla-eval-robotwin:0.8.0-ee-slim、同分片；serve 独占卡 0、env 放卡 1；protocol_version + 镜像 digest 锁死可比性；partial 不进判定。
+> ① 入口：Actions 里 smoke 选 `RobotWin Smoke (DB-CogACT)`（1 task×1ep，只填 obs_prefix），全量选 `RobotWin Full (chunked)`（一块 5 task×50ep），批量用 `Model Matrix`；也可以 `gh workflow run`。
 >
-> 为什么必须同栈：栈差异实测镜像差 6pp、精度差 97pp（29/30 vs 0/30）。同模型 + 同协议 + 不同环境 = 不同考试。
+> ② 参数：tasks / episodes / shards / video / obs_prefix；可抄 episodes=50、shards=8（EE 用 4）、video=0、obs_prefix=obs://so101-sim-pipeline/eval。obs_prefix 必须 obs:// 开头，填错开跑前就拦。
+>
+> ③ dispatch：一次只派一个，进 running 再派下一个；之后自动开机（~12 分钟到 ACTIVE）→ 跑 → 关机，人可以走。
+>
+> 卡住两行：15 分钟没到 ACTIVE 看 start-ecs 日志（配额 / 安全组 / region）；runner 不上线打 `ops.yml` 的 `action=repair-0002`（或 0001）。
 
 ---
 
-## 27 参照行（1.5 分钟）
+## 27 收结果（1.5 分钟）
 
-> 参照是官方 ckpt 在我们栈上同考场再跑一遍：日常 5 task 用 X-VLA cotrain 同栈 93.2%（233/250，95% CI [89.4, 95.7]，零 error）。
+> 结果自动落 OBS：smoke 在 `<obs_prefix>/robotwin-smoke/`，全量在 `<obs_prefix>/robotwin-full/results/robotwin-<chunk>-x<ep>/`。
 >
-> 全量校准 X-VLA 50 task 66.56% vs 官方 67.96% = −1.40pp；日常官方 5 task 均值 92.0%，差 +1.2pp 在噪声内按 0 处理，不参与判定。
+> 四样东西：aggregate.json（每 task mean_success / n / errors）、逐集 json + sqlite、mp4（video=1 才有）、报告字段（weight_uri + weight_digest + versions/machine/seeds）。
 >
-> 参照必须同 sft/cotrain：cotrain 对 X-VLA，sft 对 sft 官方 ckpt；ACT/DP 公开是 100-demo，只能作参考；DB-CogACT 公开只覆盖 3/5 task，缺头记“—”不凑均值。
+> 收菜顺序：先看 errors（没跑成），再看 mean_success（跑成但失败）；partial 不进判定。结果没进 OBS，看 workflow 尾部 validation（红=地址错；上传错被 `|| true` 吞 → issue #8）。对照与判定规则在第二章。
 
 ---
 
-## 28 指标行（1.5 分钟）
+## 28 收口（2 分钟）
 
-> env 按任务代码判（check_success，二值 0/1），client 只透传、不发明分数，aggregate 出 5-task 均值 + 按 task 分层 95% CI。
+> 这一章的产出：第一份试点报告 + 一条能跑的链路。链路：smoke 1 天回执、全量 250 集 3–7h/task、结果落 OBS、报告可追（weight_uri + weight_digest）。
 >
-> 报数必带 n + errors：n=50 单 task 约 ±8.3pp（Wald；Wilson ±5–11pp）；先看 errors 再看 mean；error（infra/坏种，单列）不是 fail（模型没做出来，记 0）。
+> 试点结论：本轮无满覆盖候选 → 维持官方；X-VLA 自检 Δ=0；DB-CogACT 3/5 缺头记“—”，不凑均值、不排名。
 >
-> 0 分先查 Spec mismatch（口径），再查模型；录像 mp4 看“怎么 0 的”。
-
----
-
-## 29 准入行（1.5 分钟）
-
-> 可比性由架构保证后再算 Δ：protocol_version 锁死（机器验）+ 镜像 tag 锁死（digest 登记于 registry，per-run 携带待补）；18 道门禁中 7 道保可比（protocol/registry/images/coverage/leaderboard/reports/calibration），如种子/镜像对不上直接拒收；partial 只进附录。
+> 已知缺口：sft 参照阻塞（无 50-demo 公开权重）、per-run digest 待补、分层 CI 待接入、harness 0.0.0。下一步：跑完前 5 个伙伴后复核阈值与持平带。
 >
-> Δ = 伙伴 X − 93.2%；判定看 Δ 的 95% CI（规则在第二章 14–15 页）；准入统一 250 集，100 ep 只用于对齐全量。
+> 分工：伙伴交 yaml + OBS 权重；我们开跑、收结果、出报告；判定按第二章规则。
 
----
-
-## 30 采用行（1.5 分钟）
-
-> 采用行输出一份选型报告：结论只有三种——选伙伴（Δ 的 CI 下限 ≥ 0 且无致命短板）、持平官方也行（CI 跨 0，按成本/部署/定制选）、不选（CI 上限 < 0 或致命短板）。
->
-> 报告里有分数（model/task/mean_success/n/errors）、可复现（versions/machine/seeds/date/artifacts）、披露清单（GPU/dtype/镜像 tag/ckpt 精确版本 + 训练口径 + 权重来源境内 OBS/公开 HF）、权重（weight_uri 前缀 + weight_digest sha256）、风险（分 task、失败模式、mp4；准入 ≠ 上线，真机另过）。
->
-> 伙伴权重只收我们的 OBS（临时凭证，限前缀/限期）；manifest + sha256 对不上拒跑；HF 仅公开基线（境内镜像）。
-
----
-
-## 31 收口：填好的标准卡（2 分钟）
-
-> 第三章的产出是第一份选型报告（试点）：考场（5×50=250，run yaml + manifest + digest）、参照（官方 X-VLA 同栈 93.2%，233/250，参照 run / aggregate / OBS）、指标（X-VLA 自检 93.2% Δ=0 恒等；DB-CogACT 3/5 缺头记“—”不凑均值不排名）、准入（本轮无满覆盖候选不触发判定；满覆盖后 Δ=X−93.2%）、采用（本轮维持官方；sft 阻塞期只出分层报告不判定）。已知缺口：sft 参照阻塞 / per-run digest 待补 / 分层 CI 待接入 / harness 0.0.0。
->
-> 参照行是真数据 93.2%（run 45266034430 系）；DB-CogACT 缺头不可比是真实结论；满覆盖伙伴行待跑，但机制真实可追：同 run yaml、同 protocol 跑出。
->
-> 分工：伙伴交 yaml + OBS 权重（前缀 + manifest + sha256）；我们跑，smoke 1 天回执，全量约 3–7h/task，并出报告。
->
-> 一句话：第二章定要什么数，第三章证明这套架构能把这套数跑出来、且可追可信。模型评测不是“跑个分”，是用一套标准挑出能用的模型。
 # 论文来源
 
 - RoboTwin 2.0：https://arxiv.org/abs/2506.18088 （§4.3–4.5）
