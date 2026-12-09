@@ -59,9 +59,10 @@
   .lane{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;background:rgba(26,33,48,.6)}
   .lane .lname{font-family:var(--mono);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
   .lane.partner{border-left:4px solid var(--primary)} .lane.ours{border-left:4px solid var(--success)}
-  /* 24 页泳道：PlantUML 活动图（客户端 WASM 渲染）。选它的原因：mermaid swimlane-beta 节点槽位固定 628px
-     且字号写死、框不随字长，图固有宽 3300+ 被压到 0.15 缩放不可读；dskripchenko/diagrams 的 PlantUML
-     渲染按真实字宽排版，字号调多少框长多少，且能画真泳道 + 跨道弯箭头。 */
+  /* 24 页流程图：源码是 mermaid flowchart 语法，渲染用 dskripchenko/diagrams（按真实字宽排版）。
+     为什么不用 mermaid 官方运行时：swimlane-beta 节点槽位固定 628px、字号写死、框不随字长，
+     图固有宽 3300+ 会被压到 0.15 缩放不可读；本库的 flowchart 布局按文字实测宽度排版，
+     能用 subgraph 表达横向泳道带、流程从左到右，字号调整时框同步。 */
   .swim-puml{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;
     background:rgba(26,33,48,.6);
     --dg-font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
@@ -587,7 +588,7 @@
     smoke --> full["开 Full/Matrix"] --> report["aggregate+报告"]
   end
   give -->|yaml+权重| pre
-  report -->|链接+判定| recv</pre></pre></pre>
+  report -->|链接+判定| recv</pre>
       <div id="swim24-out"></div>
       <div class="mermaid-fallback" id="swim24-fallback" hidden>
         <ol>
@@ -759,8 +760,8 @@
 </script>
 <script type="module">
 /* 24 页泳道：PlantUML 活动图，客户端 WASM 渲染（无服务端、无外网渲染请求）。
-   为什么换掉 mermaid：swimlane-beta 节点槽位固定 628px、字号写死、框不随字长，图固有宽 3300+ 被压到
-   0.15 缩放完全看不清。本库按真实字宽排版，字号 17 时框同步放大，且能画真泳道与跨道弯箭头。 */
+   源码为 mermaid flowchart 语法；渲染用 dskripchenko/diagrams（按真实字宽排版，subgraph 作横向泳道带）。
+   不用 mermaid 官方运行时：swimlane-beta 槽位固定 628px、字号写死，图会被压到 0.15 不可读。 */
 const PLANTUML_SRC = document.getElementById('swim24-src').textContent;
 let swimDone = false;
 async function renderSwim24() {
