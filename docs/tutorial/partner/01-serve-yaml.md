@@ -92,7 +92,7 @@ args:
 | 问题 | 答案 |
 |---|---|
 | `model_path` 写一个还是多个？ | 看权重形态：**单仓共享**（X-VLA）写一个 repo，全 task 共用；**按 task 分目录**（DB-CogACT）逐个列，缺头的 task 不跑。表里"按 task 分头逐个列"只适用于后者 |
-| 精确 commit 写在哪？ | serve yaml **没有** revision 字段；commit 只填在对接表单，由我们钉进 registry / 榜单（示例：X-VLA `a157c58…`、DB-CogACT `4c6404…`）。不要写成 `repo@sha`，解析不了 |
+| 权重版本怎么钉？ | serve yaml **没有** revision 字段。伙伴权重以 **OBS 前缀 + manifest + sha256** 为准（表单里填）；公开基线才用 Hub commit 溯源（示例：X-VLA `a157c58…`、DB-CogACT `4c6404…`）。不要写成 `repo@sha`，解析不了 |
 | 动作维度/rot6d 不知道怎么办？ | 填**原生产出**；不确定就写"不确定"，不要猜。spec 由 benchmark 定，smoke 会暴露不匹配。先例：X-VLA 原生 20D EE（rot6d），考场要 16D（quat），差异在 `-ee16` 变体镜像里转换 |
 | C 例为什么没有 `camera_keys`？ | 相机与状态由 benchmark 下发；`camera_keys` 是 CogACT server 自己的参数，只有需要它的族才填 |
 | `send_state` 是关节角还是 EE？ | benchmark 决定。RobotWin2 下发 **14 维关节角**；EE 模型由适配层转换，伙伴不用在 yaml 里声明 |
@@ -106,8 +106,10 @@ yaml 已经写了的（相机、chunk、profile、domain_id）不用再填表，
 | 要交的 | 怎么准备 |
 |---|---|
 | serve yaml | 按 B / C 模板改好★ |
-| 权重版本 | Hub：ID + 精确 commit（分支名不行）+ 访问权限；本地：快照哈希；OBS：保证能拉取。按 task 分头的逐个列 |
+| 权重版本 | **OBS 前缀 + manifest**（每个 task 的子前缀 + 文件名 + sha256）；按 task 分头的逐个列。临时凭证由我们发，限前缀/限期 |
 | 自测分数（可选） | 你们跑过的分数 + 配置（task/集数/seed），只作对照锚点 |
+
+权重只从 OBS 收；HF 只用于公开基线（境内镜像加速），不作为伙伴权重通道。
 
 新族／官方没有的模型：另填 [对接表单](https://github.com/link-seek/partner-vla-eval/blob/main/docs/partner-onboarding.md)，字段全一些，不知道的空着。
 
@@ -124,7 +126,7 @@ smoke 不过的三种情况：
 
 | 现象 | 根因 | 下一步 |
 |---|---|---|
-| serve 起不来（`HFValidationError` / 401） | 路径三段式 / 权重无权限 | 补精确版本 + 开授权 |
+| serve 起不来（403 / 404 / 路径三段式） | OBS 前缀不对、凭证过期，或没按 manifest 传全 | 核对前缀与凭证有效期，补传 manifest 后重跑 |
 | 跑满但全 0 分、零异常 | 口径错（EE 当关节喂等） | 按模板改 serve yaml，重交 |
 | 全 ERROR 但 exit 0 | error 当数据 | 先看 errors 列；infra / 坏种子单列重跑 |
 
@@ -142,7 +144,7 @@ yaml 只是配置壳：真正跑起来靠它 `extends` 的 `_base.yaml` 里那�
 
 草稿 yaml 要写对信息类字段，它们是我们写适配的输入：
 
-- `model_path`：权重 ID（按 task 分头的逐个列，和表单一致）
+- `model_path`：OBS 子前缀（按 task 分头的逐个列，和表单一致；预热由我们做）
 - `chunk_size`：一次出几个动作
 - `camera_keys`：照实写相机名（名字对不上会黑图）
 - 动作维度/含义（qpos / EE / rot6d / quat）：表单里填，yaml 里不体现，但必须说清
@@ -151,7 +153,7 @@ yaml 只是配置壳：真正跑起来靠它 `extends` 的 `_base.yaml` 里那�
 
 ## 提交前自检
 
-- [ ] 权重版本精确：Hub 给 ID + commit（不是分支名），本地给快照哈希，OBS 给可拉取地址；私仓已给 `link-seek` 授权。
+- [ ] 权重可拉：OBS 前缀 + manifest + sha256 已填，临时凭证未过期；按 task 分头的列齐。
 - [ ] 按 task 分头的都列齐了；缺头的 task 不跑。
 - [ ] yaml 只改了★：`script` / `extends` 没动，B 的 `chunk_size` 是 16、C 是 30。
 - [ ] 有 GPU 的话本地 `vla-eval test -c` 过了；没有就注明“无 GPU，等 smoke 代验”。
