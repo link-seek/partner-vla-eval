@@ -67,9 +67,10 @@
     --dg-font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
     --dg-text:#f8fafc;--dg-text-muted:#93a1bb;--dg-background:transparent;--dg-line:#93a1bb;
     --dg-node-fill:#1a2130;--dg-node-stroke:#60a5fa;--dg-node-text:#f8fafc;
-    --dg-cluster-fill:transparent;--dg-cluster-stroke:#26304a;--dg-cluster-text:#93a1bb;
+    --dg-cluster-fill:rgba(96,165,250,.05);--dg-cluster-stroke:#3b4a6b;--dg-cluster-text:#a8b8d4;
     --dg-edge-label-fill:#121722;--dg-block-stroke:#26304a;--dg-block-label-fill:#1a2130}
-  .swim-puml svg{max-width:100%;height:auto;display:block;margin:0 auto}
+  .swim-puml{height:722px;display:flex;align-items:center;justify-content:center}
+  .swim-puml svg{height:700px !important;width:auto !important;max-width:none !important}
   .swim-puml #swim24-src{display:none}
   .mermaid-fallback ol{margin:8px 0 0 18px;font-size:16px;color:#dbe3f0;line-height:1.6;list-style:decimal}
   .mermaid-fallback li{padding-left:4px;margin-bottom:8px}
@@ -572,21 +573,17 @@
     <h2>一次跑分：一条泳道走完</h2>
     <div class="swim-puml" id="swim24">
       <pre id="swim24-src">@startuml
-' 横向：泳道并排、流程从左到右，贴合 1920 宽屏
-left to right direction
-|我们|
-start
-:补 server 适配
-No 分支：1–4 步实现, 之后 merge 回 Smoke;
-|伙伴|
+' 泳道 = 归属：伙伴 / 我们。PlantUML 活动图泳道只能是竖列（横向官方未实现，issue #2119）
+|#1e2b45|伙伴|
 :交 yaml + OBS 权重
 yaml + 前缀 + manifest;
-|我们|
+|#24344f|我们|
 :预检 spec
 对齐才跑;
 if (有模板？) then (Yes)
 else (No)
-  :补 server 适配 (见上);
+  :补 server 适配
+  1–4 步实现, 之后 merge 回 Smoke;
 endif
 :开 Smoke
 1 task × 1ep;
@@ -594,7 +591,7 @@ endif
 250 集离线跑;
 :aggregate + 报告
 汇总 + 披露;
-|伙伴|
+|#1e2b45|伙伴|
 :收 OBS 链接 + 判定
 OBS + 报告;
 stop
