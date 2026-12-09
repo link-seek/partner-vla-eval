@@ -33,7 +33,7 @@ Copy the closest example, change only these (everything else stays):
 | 3 | `state_key` | Joint angles / EE pose / none |
 | 4 | `chunk_size` | Match the benchmark cadence |
 | 5 | dtype | fp32 vs fp16 is not interchangeable (X-VLA fp16 crashes at first inference; CogACT fp32 OOMs single-GPU) |
-| 6 | weights | Exact Hub commit (never branch name); per-task heads listed one by one |
+| 6 | weights | OBS prefix + manifest (per-task sub-prefix + sha256); we issue prefix-scoped, time-limited credentials |
 
 ```yaml
 # LeRobot bridge (single arm), closest generic example
