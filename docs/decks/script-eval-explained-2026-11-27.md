@@ -258,7 +258,17 @@ status: living
 
 ---
 
-## 24 一次跑分：一条泳道走完（1.5 分钟）
+## 24 已经适配的模型（1.5 分钟）
+
+> 先说结论：RobotWin 能直接抄的只有两份——DB-CogACT（`db_cogact/robotwin2.yaml`）和 X-VLA（`xvla/robotwin.yaml`）。其余族官方有 server，但没有 RobotWin 配置，要先补考场配置或适配。
+>
+> 三种状态对应三种交付：有脚本 + 有考场配置 → 改★进 Smoke；有脚本缺配置 → 补 profile/domain_id/chunk；连脚本都没有 → yaml 先算草稿，我们补 1–4 步适配。
+>
+> 一句话：官方支持 ≠ 有 RobotWin 配置。族目录里有 yaml，只代表那个榜能用。
+
+---
+
+## 25 一次跑分：一条泳道走完（1.5 分钟）
 
 > 上道是伙伴：交 yaml + OBS 权重（yaml + 前缀 + manifest），等 smoke 回执，收 OBS 链接 + 判定。
 >
@@ -267,7 +277,7 @@ status: living
 > 跨道只有两根箭头：yaml + 权重下去，链接 + 判定上来。入口是 GitHub Actions 或一条 gh 命令；未来迁 CodeArts 只换触发层。
 
 ---
-## 25 考场行（1.5 分钟）
+## 26 考场行（1.5 分钟）
 
 > 标准卡考场行由架构锁死：5 task（grab_roller / adjust_bottle / place_phone_stand / click_bell / handover_block）、Easy、每 task 50 ep、同批 bundled 种子、准入 250 集。
 >
@@ -277,7 +287,7 @@ status: living
 
 ---
 
-## 26 参照行（1.5 分钟）
+## 27 参照行（1.5 分钟）
 
 > 参照是官方 ckpt 在我们栈上同考场再跑一遍：日常 5 task 用 X-VLA cotrain 同栈 93.2%（233/250，95% CI [89.4, 95.7]，零 error）。
 >
@@ -287,7 +297,7 @@ status: living
 
 ---
 
-## 27 指标行（1.5 分钟）
+## 28 指标行（1.5 分钟）
 
 > env 按任务代码判（check_success，二值 0/1），client 只透传、不发明分数，aggregate 出 5-task 均值 + 按 task 分层 95% CI。
 >
@@ -297,7 +307,7 @@ status: living
 
 ---
 
-## 28 准入行（1.5 分钟）
+## 29 准入行（1.5 分钟）
 
 > 可比性由架构保证后再算 Δ：protocol_version 锁死（机器验）+ 镜像 tag 锁死（digest 登记于 registry，per-run 携带待补）；18 道门禁中 7 道保可比（protocol/registry/images/coverage/leaderboard/reports/calibration），如种子/镜像对不上直接拒收；partial 只进附录。
 >
@@ -305,7 +315,7 @@ status: living
 
 ---
 
-## 29 采用行（1.5 分钟）
+## 30 采用行（1.5 分钟）
 
 > 采用行输出一份选型报告：结论只有三种——选伙伴（Δ 的 CI 下限 ≥ 0 且无致命短板）、持平官方也行（CI 跨 0，按成本/部署/定制选）、不选（CI 上限 < 0 或致命短板）。
 >
@@ -315,7 +325,7 @@ status: living
 
 ---
 
-## 30 收口：填好的标准卡（2 分钟）
+## 31 收口：填好的标准卡（2 分钟）
 
 > 第三章的产出是第一份选型报告（试点）：考场（5×50=250，run yaml + manifest + digest）、参照（官方 X-VLA 同栈 93.2%，233/250，参照 run / aggregate / OBS）、指标（X-VLA 自检 93.2% Δ=0 恒等；DB-CogACT 3/5 缺头记“—”不凑均值不排名）、准入（本轮无满覆盖候选不触发判定；满覆盖后 Δ=X−93.2%）、采用（本轮维持官方；sft 阻塞期只出分层报告不判定）。已知缺口：sft 参照阻塞 / per-run digest 待补 / 分层 CI 待接入 / harness 0.0.0。
 >
