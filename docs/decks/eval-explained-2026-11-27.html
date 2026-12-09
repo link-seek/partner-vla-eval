@@ -59,20 +59,16 @@
   .lane{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;background:rgba(26,33,48,.6)}
   .lane .lname{font-family:var(--mono);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
   .lane.partner{border-left:4px solid var(--primary)} .lane.ours{border-left:4px solid var(--success)}
-  /* 24 页流程图：源码是 mermaid flowchart 语法，渲染用 dskripchenko/diagrams（按真实字宽排版）。
-     为什么不用 mermaid 官方运行时：swimlane-beta 节点槽位固定 628px、字号写死、框不随字长，
-     图固有宽 3300+ 会被压到 0.15 缩放不可读；本库的 flowchart 布局按文字实测宽度排版，
-     能用 subgraph 表达横向泳道带、流程从左到右，字号调整时框同步。 */
-  .swim-puml{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;
+  /* 24 页泳道：mermaid 原生 swimlane-beta 语法 + pele 渲染（Obsidian 的 mermaid 渲染器，
+     与 opencode 桌面版同款）。它按实测字宽排版、支持真泳道带与跨道弯箭头，
+     不像 mermaid 官方 swimlane-beta 那样把节点槽位写死导致文字裁切。 */
+  .pele-wrap{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px;
     background:rgba(26,33,48,.6);
-    --dg-font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
-    --dg-text:#f8fafc;--dg-text-muted:#93a1bb;--dg-background:transparent;--dg-line:#93a1bb;
-    --dg-node-fill:#1a2130;--dg-node-stroke:#60a5fa;--dg-node-text:#f8fafc;
-    --dg-cluster-fill:rgba(96,165,250,.05);--dg-cluster-stroke:#3b4a6b;--dg-cluster-text:#a8b8d4;
-    --dg-edge-label-fill:#121722;--dg-block-stroke:#26304a;--dg-block-label-fill:#1a2130}
-  .swim-puml{display:block}
-  .swim-puml svg{display:block;width:100% !important;height:auto !important}
-  .swim-puml #swim24-src{display:none}
+    --pele-bg:transparent;--pele-fg:#f8fafc;--pele-muted:#93a1bb;--pele-line:#93a1bb;
+    --pele-surface:#1a2130;--pele-surface-alt:#22304a;--pele-border:#3b4a6b;--pele-accent:#60a5fa;
+    --pele-font:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;--pele-radius:8px}
+  .pele-wrap svg{display:block;width:100% !important;height:auto !important}
+  .pele-wrap #swim24-src{display:none}
   .mermaid-fallback ol{margin:8px 0 0 18px;font-size:16px;color:#dbe3f0;line-height:1.6;list-style:decimal}
   .mermaid-fallback li{padding-left:4px;margin-bottom:8px}
   .mermaid-fallback li::before{display:none}
@@ -572,22 +568,29 @@
 <section class="slide" data-screen-label="24 一次跑分">
     <div class="eyebrow">架构地基 · 一次跑分怎么发生 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
     <h2>一次跑分：一条泳道走完</h2>
-    <div class="swim-puml" id="swim24">
-      <pre id="swim24-src">flowchart LR
-  subgraph L2["伙伴"]
-    direction TB
-    give["交 yaml+OBS权重"]
-    recv["收 OBS链接+判定"]
+    <div class="pele-wrap" id="swim24">
+      <pre id="swim24-src">swimlane-beta LR
+  accTitle: 一次跑分泳道
+  subgraph L1 [我们·分支]
+    fix[补 server 适配]
   end
-  subgraph L3["我们"]
-    direction TB
-    pre["预检 spec"] --> dec{"有模板？"}
-    dec -->|Yes| smoke["开 Smoke"]
-    dec -->|No| fix["补 server 适配"]
-    fix -->|merge| smoke
-    smoke --> full["开 Full/Matrix"] --> report["aggregate+报告"]
+  subgraph L2 [伙伴]
+    give[交 yaml+OBS权重]
+    recv[收 OBS链接+判定]
+  end
+  subgraph L3 [我们·主路]
+    pre[预检 spec]
+    decide{有模板？}
+    smoke[开 Smoke]
+    full[开 Full/Matrix]
+    report[aggregate+报告]
   end
   give -->|yaml+权重| pre
+  pre --> decide
+  decide -->|Yes| smoke
+  decide -->|No| fix
+  fix -->|merge| smoke
+  smoke --> full --> report
   report -->|链接+判定| recv</pre>
       <div id="swim24-out"></div>
       <div class="mermaid-fallback" id="swim24-fallback" hidden>
@@ -600,7 +603,7 @@
       <noscript><p class="small">文字版：伙伴交权重→预检→有模板则开 Smoke 否则补适配→全量→报告回伙伴。</p></noscript>
     </div>
     <p class="small" style="margin-top:8px">入口：GitHub Actions（Smoke / Full / Matrix）或一条 gh 命令；未来迁 CodeArts 只换触发层，执行面不变。权重交付详见<a href="../partner-weight-obs.html" style="color:var(--primary)">《伙伴权重 OBS 交付》</a>。教程对应：<a href="../tutorial/operator/02-duty-dispatch.html" style="color:var(--primary)">operator/02（派完就走）</a> · <a href="../tutorial/partner/01-serve-yaml.html" style="color:var(--primary)">partner/01（交付）</a></p>
-    <div class="gloss"><b>名词解释</b>泳道读法：左右是时间（提交→smoke→全量→出分），上下是归属：上道是我们、下道是伙伴；跨道箭头是交接：yaml+权重下去、链接+判定上来，中间 No 分支上去补适配再下来。yaml = 两份配置文件；OBS = 存权重与产物的对象存储；smoke = 1 task × 1ep，只验链路。</div>
+    <div class="gloss"><b>名词解释</b>泳道读法：左右是时间（提交→smoke→全量→出分），上下是归属：上道我们·分支、中道伙伴、下道我们·主路；跨道箭头是交接：yaml+权重下去、链接+判定上来，中间 No 分支上去补适配再下来。yaml = 两份配置文件；OBS = 存权重与产物的对象存储；smoke = 1 task × 1ep，只验链路。</div>
     <div class="foot"><span>24 一次跑分</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
@@ -759,23 +762,26 @@
 })();
 </script>
 <script type="module">
-/* 24 页泳道：PlantUML 活动图，客户端 WASM 渲染（无服务端、无外网渲染请求）。
-   源码为 mermaid flowchart 语法；渲染用 dskripchenko/diagrams（按真实字宽排版，subgraph 作横向泳道带）。
-   不用 mermaid 官方运行时：swimlane-beta 槽位固定 628px、字号写死，图会被压到 0.15 不可读。 */
-const PLANTUML_SRC = document.getElementById('swim24-src').textContent;
+/* 24 页泳道：mermaid swimlane-beta 语法，pele 渲染（Obsidian 出品，opencode 桌面版同款）。
+   pele 按实测字宽排版并支持真泳道，避免 mermaid 官方 swimlane-beta 的固定槽位裁字问题。
+   CDN 拉取失败时露出文字版 fallback。 */
+const SWIM_SRC = document.getElementById('swim24-src').textContent;
 let swimDone = false;
 async function renderSwim24() {
   if (swimDone) return;
   const out = document.getElementById('swim24-out');
   if (!out) return;
   try {
-    const mod = await import('https://cdn.jsdelivr.net/npm/@dskripchenko/diagrams@1.4.0/+esm');
-    out.innerHTML = mod.render(PLANTUML_SRC, { fontSize: 17 }).svg;
+    const pele = await import('https://cdn.jsdelivr.net/npm/pele@1.13.0/+esm');
+    out.innerHTML = pele.render(SWIM_SRC, {
+      fontSize: 17,
+      fontFamily: "'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif"
+    }).svg;
     swimDone = true;
   } catch (e) {
     const fb = document.getElementById('swim24-fallback');
     if (fb) fb.hidden = false;
-    console.error('[swim24] plantuml render failed:', e);
+    console.error('[swim24] pele render failed:', e);
   }
 }
 function swim24Visible() {
