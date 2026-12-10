@@ -645,61 +645,53 @@
     <div class="foot"><span>25 一次跑分</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <section class="slide" data-screen-label="26 开一轮">
+    <section class="slide" data-screen-label="26 开一轮">
     <div class="eyebrow">标准卡 · 执行 · 怎么开 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
-    <h2>开一轮：入口 → 参数 → dispatch</h2>
-    <p class="sub" style="margin:0 0 6px">运维开卡视角：伙伴不点这里，伙伴只交 yaml + 权重。卷子固定 5 task × 50 ep（Easy），你不用选。</p>
+    <h2>开一轮：拿 X-VLA 5 task 走一遍</h2>
+    <p class="sub" style="margin:0 0 6px">要跑的是 X-VLA 同栈参照：5 task × 50 ep（Easy）。下面按这个例子填，换模型只换 task 和权重。</p>
     <div class="cols3" style="margin-top:10px">
-      <div class="card" style="padding:14px 16px"><div class="t">① 入口</div><div class="v" style="font-size:17px">Actions 选 workflow：<br/><code>RobotWin Smoke (DB-CogACT)</code><br/><span class="muted">1 task × 1 ep，只填 obs_prefix</span><br/><code>RobotWin Full (chunked)</code><br/><span class="muted">一块 5 task × 50 ep</span><br/><code>Model Matrix</code><br/><span class="muted">多模型批量</span><br/>或 CLI：<code style="font-size:13px">gh workflow run pi0-robotwin-full.yml …</code></div></div>
-      <div class="card" style="padding:14px 16px"><div class="t">② 参数（全量）</div><div class="v" style="font-size:17px"><code>tasks / episodes / shards / video / obs_prefix</code><br/>可抄：<code>episodes=50</code>、<code>shards=8</code>（EE 用 4）、<code>video=0</code><br/><code style="font-size:13px">obs_prefix=obs://so101-sim-pipeline/eval</code><br/><span class="muted">必须 obs:// 开头，填错开跑前就拦</span></div></div>
-      <div class="card" style="padding:14px 16px"><div class="t">③ dispatch</div><div class="v" style="font-size:17px">点 Run workflow / 命令回车。<br/><b style="color:var(--warning)">一次只派一个</b>：进 running 再派下一个，第三个会把排队中的顶掉。<br/><b>smoke 不过就停</b>，不烧全量。<br/>之后自动开机（~12 min 到 ACTIVE）→ 跑 → 关机，人可以走。</div></div>
+      <div class="card" style="padding:20px 20px"><div class="t">① 选 workflow</div><div class="v" style="font-size:17.5px">首次接这个模型：<br/><code>RobotWin Smoke (DB-CogACT)</code><br/><span class="muted">1 task × 1 ep，验链路</span><br/>这轮参照已验过：<br/><code>RobotWin Full (chunked)</code><br/><span class="muted">直接跑全量</span><br/>批量多模型：<code>Model Matrix</code></div></div>
+      <div class="card" style="padding:20px 20px"><div class="t">② 这轮填的参数</div><div class="v" style="font-size:16.5px"><code>tasks</code> = grab_roller, adjust_bottle, place_phone_stand, click_bell, handover_block<br/><code>episodes</code> = 50<br/><code>shards</code> = 4（EE；qpos 用 8）<br/><code>video</code> = 0（复盘改 1）<br/><code>obs_prefix</code> = obs://so101-sim-pipeline/eval</div></div>
+      <div class="card" style="padding:20px 20px"><div class="t">③ dispatch</div><div class="v" style="font-size:17.5px">点 Run workflow / 命令回车。<br/><b style="color:var(--warning)">一次只派一个</b>：进 running 再派下一个。<br/><b>smoke 不过就停</b>，不烧全量。<br/>之后自动开机 → 跑 → 关机。</div></div>
     </div>
-    <table style="font-size:17px;margin-top:12px">
-      <tr><th style="width:16%"></th><th style="width:42%">Smoke</th><th>Full</th></tr>
-      <tr><td><strong>目的</strong></td><td>验链路，不出分</td><td>出分，进报告</td></tr>
-      <tr><td><strong>规模 / 时间</strong></td><td>1 task × 1 ep，1 天内回执</td><td>5 task × 50 ep，3–7h/task</td></tr>
-      <tr><td><strong>参数</strong></td><td>只填 <code>obs_prefix</code></td><td><code>tasks / episodes / shards / video / obs_prefix</code></td></tr>
-    </table>
-    <div class="formula" style="font-size:24px;margin:16px 0 10px">dispatch 完就下班：开机、跑、关机全自动；结果下一页收。</div>
-    <p class="small" style="margin-top:0">卡住两行：15 min 没到 ACTIVE → 看 start-ecs 日志（配额 / 安全组 / region）；runner 不上线 → <code>ops.yml</code> 打 <code>action=repair-0002</code>（或 0001）。完整步骤见<a href="../tutorial/operator/02-duty-dispatch.html" style="color:var(--primary)">operator/02（派完就走）</a> · <a href="../tutorial/operator/01-system-and-run.html" style="color:var(--primary)">operator/01（手动开卡）</a>。</p>
-    <div class="gloss"><b>名词解释</b>dispatch = 手动触发 workflow；ACTIVE = 云主机开机完成；workflow = GitHub Actions 里的一条流水线；chunk = 一块 task × ep。</div>
+    <div class="formula" style="font-size:23px;margin:16px 0 10px">这轮 = 5 task × 50 ep = 250 集；串行按 3–7h/task 排，跑完去下一页收。</div>
+    <div class="flow" style="margin:12px 0 8px"><div class="node"><b>dispatch</b><span>点一下</span></div><div class="arr">→</div><div class="node"><b>开机</b><span>~12 min 到 ACTIVE</span></div><div class="arr">→</div><div class="node"><b>5 task 串行</b><span>3–7h/task</span></div><div class="arr">→</div><div class="node"><b>关机</b><span>成功失败都关</span></div><div class="arr">→</div><div class="node"><b>OBS</b><span>结果落盘</span></div></div>
+    <p class="small" style="margin-top:0">卡住两行：15 min 没到 ACTIVE → 看 start-ecs 日志（配额 / 安全组 / region）；runner 不上线 → <code>ops.yml</code> 打 <code>action=repair-0002</code>（或 0001）。细节见<a href="../tutorial/operator/02-duty-dispatch.html" style="color:var(--primary)">operator/02（派完就走）</a>。</p>
+    <div class="gloss"><b>名词解释</b>dispatch = 手动触发 workflow；ACTIVE = 云主机开机完成；shards = 分片数（EE 4 / qpos 8）；obs_prefix = 结果落盘前缀。</div>
     <div class="foot"><span>26 开一轮</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-  <section class="slide" data-screen-label="27 收结果">
+    <section class="slide" data-screen-label="27 收结果">
     <div class="eyebrow">标准卡 · 执行 · 收什么 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
-    <h2>跑完收什么：一个前缀，四样东西</h2>
-    <p class="sub" style="margin:0 0 6px">结果自动落 OBS，不在 V100 磁盘过夜；smoke 与全量路径不同。</p>
-    <div class="cols" style="grid-template-columns:1fr 1fr;gap:26px">
+    <h2>收到什么：X-VLA 这轮的真实结果</h2>
+    <p class="sub" style="margin:0 0 6px">5 task × 50 ep = 250 集，errors 0；结果在 <code>&lt;obs_prefix&gt;/robotwin-full/results/…</code>。</p>
+    <div class="cols" style="grid-template-columns:1.12fr .88fr;gap:26px">
       <div class="col">
-        <h3>结果目录</h3>
-        <div class="tree" style="font-size:17px;line-height:1.7;padding:20px 24px">&lt;obs_prefix&gt;/
-  robotwin-smoke/
-    aggregate.json
-    episodes/…
-  robotwin-full/results/robotwin-&lt;chunk&gt;-x&lt;ep&gt;/
-    aggregate.json
-    episodes/…
-    *.mp4</div>
+        <h3>先看分 task，别只看均值</h3>
+        <table style="font-size:16.5px">
+          <tr><th style="width:42%">task</th><th>mean_success</th><th>n</th><th>errors</th></tr>
+          <tr><td>grab_roller</td><td><strong>98%</strong>（49/50）</td><td>50</td><td>0</td></tr>
+          <tr><td>adjust_bottle</td><td><strong>98%</strong>（49/50）</td><td>50</td><td>0</td></tr>
+          <tr><td>place_phone_stand</td><td><strong>96%</strong>（48/50）</td><td>50</td><td>0</td></tr>
+          <tr><td>click_bell</td><td><strong>96%</strong>（48/50）</td><td>50</td><td>0</td></tr>
+          <tr><td>handover_block</td><td><strong style="color:var(--warning)">78%</strong>（39/50）</td><td>50</td><td>0</td></tr>
+          <tr><td><strong>合计</strong></td><td><strong>93.2%</strong>（233/250）</td><td>250</td><td>0</td></tr>
+        </table>
+        <p class="small" style="margin-top:6px">均值 93.2% 盖住了 handover_block 78% 的短板，差 15pp。</p>
       </div>
       <div class="col">
-        <h3>四样东西</h3>
-        <table style="font-size:17.5px">
-          <tr><th style="width:36%">产物</th><th>看什么</th></tr>
-          <tr><td><code>aggregate.json</code></td><td>每 task <code>mean_success</code> / <code>n</code> / <code>errors</code>；<strong>先看 errors</strong></td></tr>
-          <tr><td>逐集 json + sqlite</td><td>复现、追错</td></tr>
-          <tr><td>mp4</td><td>失败模式（<code>video=1</code> 才有）</td></tr>
-          <tr><td>报告</td><td><code>weight_uri</code> + <code>weight_digest</code> + versions / machine / seeds</td></tr>
+        <h3>收到四样</h3>
+        <table style="font-size:16px">
+          <tr><th style="width:40%">产物</th><th>这轮的值 / 怎么用</th></tr>
+          <tr><td><code>aggregate.json</code></td><td>233/250，errors=0</td></tr>
+          <tr><td>逐集 json + sqlite</td><td>5 task × 50 集；追错、复现</td></tr>
+          <tr><td>mp4</td><td>这轮 video=0，没录；0 分复盘时开 1</td></tr>
+          <tr><td>报告</td><td><code>weight_uri</code> + <code>weight_digest</code> + 版本/机器/种子</td></tr>
         </table>
       </div>
     </div>
-    <div class="formula" style="font-size:24px;margin:16px 0 10px">收菜顺序：先看 errors（没跑成），再看 mean_success（跑成但失败）；partial 不进判定。</div>
-    <div class="cols3" style="margin-top:8px">
-      <div class="card" style="padding:12px 14px"><div class="t">serve 起不来</div><div class="v" style="font-size:15.5px">路径三段式 / OBS 403/404 → 查前缀与凭证</div></div>
-      <div class="card" style="padding:12px 14px"><div class="t">跑满但全 0</div><div class="v" style="font-size:15.5px">口径错（EE 当关节喂等）→ 回 serve yaml</div></div>
-      <div class="card" style="padding:12px 14px"><div class="t">全 ERROR</div><div class="v" style="font-size:15.5px">infra 或坏种子 → 看 errors 列，单列重跑</div></div>
-    </div>
-    <p class="small" style="margin-top:0">结果没进 OBS → 看 workflow 尾部 validation（红=地址错；上传错被 <code>|| true</code> 吞 → issue #8）。对照与判定规则见第二章。</p>
+    <div class="formula" style="font-size:22px;margin:14px 0 10px">收菜顺序：errors（0）→ 均值（93.2%）→ 分 task（最差 78%）→ partial 不进判定</div>
+    <p class="small" style="margin-top:0">errors&gt;0 先分三类：serve 起不来 / 口径全 0 / infra 坏种子；0 分不是 error。结果没进 OBS → 看 workflow 尾部 validation（红=地址错）。</p>
     <div class="gloss"><b>名词解释</b>aggregate = 按 task 汇总的分数；errors = 没跑成的集（不是 0 分）；partial = 没跑满目标 n；weight_digest = 权重包的 sha256。</div>
     <div class="foot"><span>27 收结果</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></span></div>
   </section>

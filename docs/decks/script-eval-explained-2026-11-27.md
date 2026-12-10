@@ -2,6 +2,7 @@
 title: 模型评测科普逐字稿（28 页，约 40 分钟）
 nav_exclude: true
 status: living
+
 ---
 
 # 模型评测，到底在评什么？· 论文驱动版逐字稿
@@ -281,13 +282,13 @@ status: living
 
 ## 26 开一轮（1.5 分钟）
 
-> 运维视角，伙伴不点这里。卷子固定 5 task × 50ep，不用选。
+> 这轮拿 X-VLA 走一遍：5 task × 50ep（Easy），参照已验过，直接跑全量。
 >
-> ① 入口：Actions 里 smoke 选 `RobotWin Smoke (DB-CogACT)`（1 task×1ep，只填 obs_prefix），全量选 `RobotWin Full (chunked)`（一块 5 task×50ep），批量用 `Model Matrix`；也可以 `gh workflow run`。
+> ① 选 workflow：首次接模型先 `RobotWin Smoke (DB-CogACT)` 验链路；这轮跑 `RobotWin Full (chunked)`。
 >
-> ② 参数：tasks / episodes / shards / video / obs_prefix；可抄 episodes=50、shards=8（EE 用 4）、video=0、obs_prefix=obs://so101-sim-pipeline/eval。obs_prefix 必须 obs:// 开头，填错开跑前就拦。
+> ② 参数：tasks = grab_roller / adjust_bottle / place_phone_stand / click_bell / handover_block；episodes=50；shards=4（EE，qpos 用 8）；video=0；obs_prefix=obs://so101-sim-pipeline/eval。
 >
-> ③ dispatch：一次只派一个，进 running 再派下一个；之后自动开机（~12 分钟到 ACTIVE）→ 跑 → 关机，人可以走。
+> ③ dispatch：一次只派一个；之后自动开机 ~12 分钟、5 task 串行（3–7h/task）、自动关机。
 >
 > 卡住两行：15 分钟没到 ACTIVE 看 start-ecs 日志（配额 / 安全组 / region）；runner 不上线打 `ops.yml` 的 `action=repair-0002`（或 0001）。
 
@@ -295,11 +296,11 @@ status: living
 
 ## 27 收结果（1.5 分钟）
 
-> 结果自动落 OBS：smoke 在 `<obs_prefix>/robotwin-smoke/`，全量在 `<obs_prefix>/robotwin-full/results/robotwin-<chunk>-x<ep>/`。
+> 真实结果：5 task × 50ep = 250 集，233/250 = 93.2%，errors=0。逐 task：grab_roller 98%、adjust_bottle 98%、place_phone_stand 96%、click_bell 96%、handover_block 78%。
 >
-> 四样东西：aggregate.json（每 task mean_success / n / errors）、逐集 json + sqlite、mp4（video=1 才有）、报告字段（weight_uri + weight_digest + versions/machine/seeds）。
+> 先看 errors（0），再看均值（93.2%），再看分 task——handover_block 78% 是短板，比均值低 15pp；partial 不进判定。
 >
-> 收菜顺序：先看 errors（没跑成），再看 mean_success（跑成但失败）；partial 不进判定。结果没进 OBS，看 workflow 尾部 validation（红=地址错；上传错被 `|| true` 吞 → issue #8）。对照与判定规则在第二章。
+> 四样东西：aggregate（233/250，errors=0）、逐集 json + sqlite、mp4（这轮 video=0，没录）、报告（weight_uri + weight_digest + 版本/机器/种子）。
 
 ---
 
