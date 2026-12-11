@@ -300,6 +300,8 @@ status: living
 >
 > 先看 errors（0），再看均值（93.2%），再看分 task——handover_block 78% 是短板，比均值低 15pp；partial 不进判定。
 >
+> 再和官方比：官方同 5 task（100 trials）92.0%，这轮 93.2%，+1.2pp 是校准偏移（噪声内按 0）；伙伴判定用同栈参照 93.2%，Δ = X − 93.2，CI 跨 0 = 持平，规则见第二章。
+>
 > 四样东西：aggregate（233/250，errors=0）、逐集 json + sqlite、mp4（这轮 video=0，没录）、报告（weight_uri + weight_digest + 版本/机器/种子）。
 
 ---
