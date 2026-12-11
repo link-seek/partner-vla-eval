@@ -677,7 +677,7 @@
           <tr><td>handover_block</td><td><strong style="color:var(--warning)">78%</strong>（39/50）</td><td>50</td><td>0</td></tr>
           <tr><td><strong>合计</strong></td><td><strong>93.2%</strong>（233/250）</td><td>250</td><td>0</td></tr>
         </table>
-        <p class="small" style="margin-top:6px">均值 93.2% 盖住了 handover_block 78% 的短板，差 15pp。</p>
+        <p class="small" style="margin-top:6px">官方同 5 task（100 trials）92.0% → 这轮 93.2%，<strong>+1.2pp</strong>（校准偏移，噪声内按 0）；均值还盖住 handover_block 78% 的短板（差 15pp）。</p>
       </div>
       <div class="col">
         <h3>收到四样</h3>
@@ -690,9 +690,9 @@
         </table>
       </div>
     </div>
-    <div class="formula" style="font-size:22px;margin:14px 0 10px">收菜顺序：errors（0）→ 均值（93.2%）→ 分 task（最差 78%）→ partial 不进判定</div>
-    <p class="small" style="margin-top:0">errors&gt;0 先分三类：serve 起不来 / 口径全 0 / infra 坏种子；0 分不是 error。结果没进 OBS → 看 workflow 尾部 validation（红=地址错）。</p>
-    <div class="gloss"><b>名词解释</b>aggregate = 按 task 汇总的分数；errors = 没跑成的集（不是 0 分）；partial = 没跑满目标 n；weight_digest = 权重包的 sha256。</div>
+    <div class="formula" style="font-size:22px;margin:14px 0 10px">收菜顺序：errors（0）→ 均值（93.2%）→ 分 task（最差 78%）→ 和参照比（Δ）→ partial 不进判定</div>
+    <p class="small" style="margin-top:0">伙伴判定：Δ = X − 93.2%，95% CI 跨 0 = 持平（规则见第二章 P15/P17）。errors&gt;0 先分三类：serve 起不来 / 口径全 0 / infra 坏种子。结果没进 OBS → 看 workflow 尾部 validation（红=地址错）。</p>
+    <div class="gloss"><b>名词解释</b>aggregate = 按 task 汇总的分数；errors = 没跑成的集（不是 0 分）；partial = 没跑满目标 n；校准偏移 = 我们复现 − 官方同口径值（这轮 +1.2pp，按 0）。</div>
     <div class="foot"><span>27 收结果</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></span></div>
   </section>
 
