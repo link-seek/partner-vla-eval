@@ -13,7 +13,6 @@
 | `pi0-robotwin-smoke.yml` | RobotWin smoke（1 task×1ep，只验链路） | 无 |
 | `pi-libero-smoke.yml` | LIBERO smoke | 无 |
 | `pi-calvin-smoke.yml` | CALVIN smoke | 无 |
-| `pi0-molmo-smoke.yml` | Molmo 路 smoke（待转 SWR serve） | 无 |
 
 ## 镜像（外网构建机，别在 V100 上点）
 
@@ -24,14 +23,12 @@
 | `build-payload.yml` | 打 `vla-payload`（V100 取脚本用） |
 | `sync-images.yml` | skopeo 直拷 ghcr→SWR（不落盘） |
 | `mirror-swr-ghcr.yml` | SWR→GHCR 公开镜像（对外可拉） |
-| `export-assets.yml` | 资产打包（一次性） |
 
 ## 底座（开关机与维护）
 
 | 文件 | 用途 |
 |---|---|
 | `power.yml` | 可复用开关机（被上面各 workflow `uses:`，勿单独点） |
-| `power-selftest.yml` | 开关机自检 |
 | `ops.yml` | **运维唯一入口**（rare）：`action=audit｜repair-0002｜repair-0001｜tailnet-join`；逻辑在 `scripts/ops/`，手工步骤见 `docs/howto/` |
 
 ## 排障（一次性，用完即弃）

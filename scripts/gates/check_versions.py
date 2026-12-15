@@ -106,7 +106,7 @@ for _f in ["scripts/ci/ci_libero.sh", "scripts/ci/ci_calvin.sh", "scripts/ci/ci_
 
 # 8. 全链路零 checkout（HW21 start-ecs 已内联，不再下代码；V100 走 payload 镜像）
 import glob as _glob
-for _wf in ["pi-libero-smoke.yml", "pi-calvin-smoke.yml", "pi0-robotwin-smoke.yml", "pi0-robotwin-full.yml", "pi0-molmo-smoke.yml"]:
+for _wf in ["pi-libero-smoke.yml", "pi-calvin-smoke.yml", "pi0-robotwin-smoke.yml", "pi0-robotwin-full.yml"]:
     _wt = open(f".github/workflows/{_wf}").read()
     if _wt.count("actions/checkout") != 0:
         fails.append(f"{_wf}: 含 actions/checkout（HW21 出境限速下必死；开关机已内联，V100 走 payload）")
