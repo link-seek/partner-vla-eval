@@ -13,9 +13,6 @@
     "build-serve": {
       "kind": "routine"
     },
-    "export-assets": {
-      "kind": "routine"
-    },
     "idle-guard": {
       "kind": "routine"
     },
@@ -34,9 +31,6 @@
     "pi-libero-smoke": {
       "kind": "routine"
     },
-    "pi0-molmo-smoke": {
-      "kind": "routine"
-    },
     "pi0-robotwin-full": {
       "kind": "routine"
     },
@@ -47,9 +41,6 @@
       "kind": "routine"
     },
     "power": {
-      "kind": "routine"
-    },
-    "power-selftest": {
       "kind": "routine"
     },
     "queue-conductor": {
