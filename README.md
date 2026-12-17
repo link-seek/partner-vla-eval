@@ -49,14 +49,14 @@ docs/                     GitHub Pages 源（just-the-docs）
   adr/                    决策记录（编号 + 冻结，不进公开站）
   howto/                  运维手册（不进公开站，如 runner 装机）
   archive/                论文 tex 等历史归档
-.github/workflows/        25 个 workflow（生产 + 镜像构建 + 一次性排障）
+.github/workflows/        19 个 workflow（生产 + 镜像构建 + 排障）
 ```
 
 **约定**：`README` 里出现的每个路径都受 lint 校验；新增目录请同步本节，否则 `check_paths.py` 会报 `PATH-DRIFT`。
 
 ## 跑法
 
-- smoke（单 task×1ep）：dispatch `pi0-molmo-smoke` / `pi0-robotwin-smoke`
+- smoke（单 task×1ep）：dispatch `pi0-robotwin-smoke`
 - 全量（1 task×50ep/轮）：dispatch `pi0-robotwin-full`（tasks/episodes/shards/video 参数化）
 - 镜像同步：dispatch `sync-images`（skopeo 直拷 ghcr→SWR）
 - runner 掉了：dispatch `ops.yml`（`action=repair-0002` / `repair-0001`；token 现开、用完删 secret）

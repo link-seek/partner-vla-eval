@@ -18,9 +18,9 @@ markdown: kramdown
 kramdown:
   input: GFM
 
-# Mermaid 原生渲染（```mermaid 块）
+# Mermaid 原生渲染（```mermaid 块；swimlane-beta 需 11.16+，pin 死 12.2.0）
 mermaid:
-  version: "10"
+  version: "12.2.0"
 
 # 回顶链接（官方）
 back_to_top: true
