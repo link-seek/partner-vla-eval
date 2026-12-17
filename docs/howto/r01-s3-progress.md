@@ -98,3 +98,51 @@ DP 链条已于 09:49Z 启动（先跑 grab_roller clean_50，已排除干跑产
 
 - 里程碑 1：ACT 10 个 ckpt 完成 + 至少 3 个 serve 1 集 smoke → 开 PR
 - 里程碑 2：DP 完成 + S4 评测 → 再开 PR（含最终报告）
+
+## S4 最终结果（2026-12-17，40 组 × 50 集）
+
+来源：`s4_rollup.py` 从 `/root/r01/smoke_s4` 的 40 个 aggregate 生成（`/root/r01/r01-ckpt/logs/s4_full_table.md`）。
+ACT 20 组 + DP 20 组，**每组 50 个不同种子、num_errors=0**（瞬态 sapien 错误组已 REDO 干净）。
+
+| policy | task | regime | 难度 | 成功 | 成功率 | 不同种子 | num_errors |
+|---|---|---|---|---|---|---|---|
+| act | adjust_bottle | b550 | Easy | 50/50 | 100.0% | 50 | 0 |
+| act | adjust_bottle | b550 | Hard | 49/50 | 98.0% | 50 | 0 |
+| act | adjust_bottle | clean_50 | Easy | 50/50 | 100.0% | 50 | 0 |
+| act | adjust_bottle | clean_50 | Hard | 18/50 | 36.0% | 50 | 0 |
+| act | click_bell | b550 | Easy | 49/50 | 98.0% | 50 | 0 |
+| act | click_bell | b550 | Hard | 48/50 | 96.0% | 50 | 0 |
+| act | click_bell | clean_50 | Easy | 42/50 | 84.0% | 50 | 0 |
+| act | click_bell | clean_50 | Hard | 13/50 | 26.0% | 50 | 0 |
+| act | grab_roller | b550 | Easy | 48/50 | 96.0% | 50 | 0 |
+| act | grab_roller | b550 | Hard | 48/50 | 96.0% | 50 | 0 |
+| act | grab_roller | clean_50 | Easy | 42/50 | 84.0% | 50 | 0 |
+| act | grab_roller | clean_50 | Hard | 17/50 | 34.0% | 50 | 0 |
+| act | handover_block | b550 | Easy | 20/50 | 40.0% | 50 | 0 |
+| act | handover_block | b550 | Hard | 13/50 | 26.0% | 50 | 0 |
+| act | handover_block | clean_50 | Easy | 9/50 | 18.0% | 50 | 0 |
+| act | handover_block | clean_50 | Hard | 0/50 | 0.0% | 50 | 0 |
+| act | place_phone_stand | b550 | Easy | 15/50 | 30.0% | 50 | 0 |
+| act | place_phone_stand | b550 | Hard | 15/50 | 30.0% | 50 | 0 |
+| act | place_phone_stand | clean_50 | Easy | 3/50 | 6.0% | 50 | 0 |
+| act | place_phone_stand | clean_50 | Hard | 0/50 | 0.0% | 50 | 0 |
+| dp | adjust_bottle | b550 | Easy | 36/50 | 72.0% | 50 | 0 |
+| dp | adjust_bottle | b550 | Hard | 40/50 | 80.0% | 50 | 0 |
+| dp | adjust_bottle | clean_50 | Easy | 49/50 | 98.0% | 50 | 0 |
+| dp | adjust_bottle | clean_50 | Hard | 0/50 | 0.0% | 50 | 0 |
+| dp | click_bell | b550 | Easy | 49/50 | 98.0% | 50 | 0 |
+| dp | click_bell | b550 | Hard | 50/50 | 100.0% | 50 | 0 |
+| dp | click_bell | clean_50 | Easy | 31/50 | 62.0% | 50 | 0 |
+| dp | click_bell | clean_50 | Hard | 0/50 | 0.0% | 50 | 0 |
+| dp | grab_roller | b550 | Easy | 0/50 | 0.0% | 50 | 0 |
+| dp | grab_roller | b550 | Hard | 0/50 | 0.0% | 50 | 0 |
+| dp | grab_roller | clean_50 | Easy | 45/50 | 90.0% | 50 | 0 |
+| dp | grab_roller | clean_50 | Hard | 0/50 | 0.0% | 50 | 0 |
+| dp | handover_block | b550 | Easy | 0/50 | 0.0% | 50 | 0 |
+| dp | handover_block | b550 | Hard | 0/50 | 0.0% | 50 | 0 |
+| dp | handover_block | clean_50 | Easy | 2/50 | 4.0% | 50 | 0 |
+| dp | handover_block | clean_50 | Hard | 0/50 | 0.0% | 50 | 0 |
+| dp | place_phone_stand | b550 | Easy | 0/50 | 0.0% | 50 | 0 |
+| dp | place_phone_stand | b550 | Hard | 0/50 | 0.0% | 50 | 0 |
+| dp | place_phone_stand | clean_50 | Easy | 5/50 | 10.0% | 50 | 0 |
+| dp | place_phone_stand | clean_50 | Hard | 0/50 | 0.0% | 50 | 0 |
