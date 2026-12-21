@@ -648,7 +648,7 @@
     <section class="slide" data-screen-label="26 开一轮">
     <div class="eyebrow">标准卡 · 执行 · 怎么开 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
     <h2>开一轮：拿 X-VLA 5 task 走一遍</h2>
-    <p class="sub" style="margin:0 0 6px">要跑的是 X-VLA 同栈参照：5 task × 50 ep（Easy）。下面按这个例子填，换模型只换 task 和权重。</p>
+    <p class="sub" style="margin:0 0 6px">先拿参照练手：X-VLA 同栈参照，5 task × 50 ep（Easy）。伙伴来了只换 task 和权重，流程一样。</p>
     <div class="cols3" style="margin-top:10px">
       <div class="card" style="padding:20px 20px"><div class="t">① 选 workflow</div><div class="v" style="font-size:17.5px">首次接这个模型：<br/><code>RobotWin Smoke (DB-CogACT)</code><br/><span class="muted">1 task × 1 ep，验链路</span><br/>这轮参照已验过：<br/><code>RobotWin Full (chunked)</code><br/><span class="muted">直接跑全量</span><br/>批量多模型：<code>Model Matrix</code></div></div>
       <div class="card" style="padding:20px 20px"><div class="t">② 这轮填的参数</div><div class="v" style="font-size:16.5px"><code>tasks</code> = grab_roller, adjust_bottle, place_phone_stand, click_bell, handover_block<br/><code>episodes</code> = 50<br/><code>shards</code> = 4（EE；qpos 用 8）<br/><code>video</code> = 0（复盘改 1）<br/><code>obs_prefix</code> = obs://so101-sim-pipeline/eval</div></div>
@@ -661,38 +661,39 @@
     <div class="foot"><span>26 开一轮</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
   </section>
 
-    <section class="slide" data-screen-label="27 收结果">
+      <section class="slide" data-screen-label="27 收结果">
     <div class="eyebrow">标准卡 · 执行 · 收什么 <span class="tag next" style="margin-left:10px">03 怎么落地</span></div>
-    <h2>收到什么：X-VLA 这轮的真实结果</h2>
-    <p class="sub" style="margin:0 0 6px">5 task × 50 ep = 250 集，errors 0；结果在 <code>&lt;obs_prefix&gt;/robotwin-full/results/…</code>。</p>
-    <div class="cols" style="grid-template-columns:1.12fr .88fr;gap:26px">
+    <h2>收到伙伴结果：先放参照行，再填候选行</h2>
+    <p class="sub" style="margin:0 0 6px">参照行已经跑完（P26）；伙伴来了只换权重和 task，照这张表填。</p>
+    <div class="cols" style="grid-template-columns:1.18fr .82fr;gap:24px">
       <div class="col">
-        <h3>先看分 task，别只看均值</h3>
-        <table style="font-size:16.5px">
-          <tr><th style="width:42%">task</th><th>mean_success</th><th>n</th><th>errors</th></tr>
-          <tr><td>grab_roller</td><td><strong>98%</strong>（49/50）</td><td>50</td><td>0</td></tr>
-          <tr><td>adjust_bottle</td><td><strong>98%</strong>（49/50）</td><td>50</td><td>0</td></tr>
-          <tr><td>place_phone_stand</td><td><strong>96%</strong>（48/50）</td><td>50</td><td>0</td></tr>
-          <tr><td>click_bell</td><td><strong>96%</strong>（48/50）</td><td>50</td><td>0</td></tr>
-          <tr><td>handover_block</td><td><strong style="color:var(--warning)">78%</strong>（39/50）</td><td>50</td><td>0</td></tr>
-          <tr><td><strong>合计</strong></td><td><strong>93.2%</strong>（233/250）</td><td>250</td><td>0</td></tr>
+        <h3>两行主表</h3>
+        <table style="font-size:16px">
+          <tr><th style="width:13%">行</th><th style="width:31%">模型</th><th>5-task 均值</th><th>n</th><th>errors</th><th>Δ</th><th>结论</th></tr>
+          <tr><td><strong>参照</strong></td><td>官方 X-VLA 同栈</td><td><strong>93.2%</strong>（233/250）</td><td>250</td><td>0</td><td>0</td><td>基准</td></tr>
+          <tr><td><strong>候选</strong></td><td>伙伴 A（待跑）</td><td>—</td><td>—</td><td>—</td><td>待填</td><td>CI 三态</td></tr>
         </table>
-        <p class="small" style="margin-top:6px">官方同 5 task（100 trials）92.0% → 这轮 93.2%，<strong>+1.2pp</strong>（校准偏移，噪声内按 0）；均值还盖住 handover_block 78% 的短板（差 15pp）。</p>
+        <h3 style="margin-top:14px">逐 task 模板</h3>
+        <table style="font-size:15.5px">
+          <tr><th style="width:40%">task</th><th>参照</th><th>候选</th></tr>
+          <tr><td>grab_roller</td><td><strong>98%</strong>（49/50）</td><td>—</td></tr>
+          <tr><td>adjust_bottle</td><td><strong>98%</strong>（49/50）</td><td>—</td></tr>
+          <tr><td>place_phone_stand</td><td><strong>96%</strong>（48/50）</td><td>—</td></tr>
+          <tr><td>click_bell</td><td><strong>96%</strong>（48/50）</td><td>—</td></tr>
+          <tr><td>handover_block</td><td><strong style="color:var(--warning)">78%</strong>（39/50）</td><td>—</td></tr>
+          <tr><td><strong>合计</strong></td><td><strong>93.2%</strong>（233/250）</td><td>待填</td></tr>
+        </table>
       </div>
       <div class="col">
-        <h3>收到四样</h3>
-        <table style="font-size:16px">
-          <tr><th style="width:40%">产物</th><th>这轮的值 / 怎么用</th></tr>
-          <tr><td><code>aggregate.json</code></td><td>233/250，errors=0</td></tr>
-          <tr><td>逐集 json + sqlite</td><td>5 task × 50 集；追错、复现</td></tr>
-          <tr><td>mp4</td><td>这轮 video=0，没录；0 分复盘时开 1</td></tr>
-          <tr><td>报告</td><td><code>weight_uri</code> + <code>weight_digest</code> + 版本/机器/种子</td></tr>
-        </table>
+        <h3>三步读法</h3>
+        <div class="card" style="padding:12px 14px;margin-bottom:10px"><div class="t">① 先看 errors</div><div class="v" style="font-size:15.5px">0 才算跑成；&gt;0 先分 serve 起不来 / 口径全 0 / infra 坏种子。</div></div>
+        <div class="card" style="padding:12px 14px;margin-bottom:10px"><div class="t">② 再看均值 + 分 task</div><div class="v" style="font-size:15.5px">参照自己 handover_block 只有 78%；均值会盖住短板。</div></div>
+        <div class="card warn" style="padding:12px 14px"><div class="t">③ 最后算 Δ</div><div class="v" style="font-size:15.5px"><code>Δ = 候选 − 93.2%</code><br/>95% CI 下限 ≥ 0 优于参照；跨 0 持平；上限 &lt; 0 低于参照。</div></div>
+        <p class="small" style="margin-top:10px">产物：<code>aggregate</code> / 逐集 json+sqlite / mp4 / 报告字段。</p>
       </div>
     </div>
-    <div class="formula" style="font-size:22px;margin:14px 0 10px">收菜顺序：errors（0）→ 均值（93.2%）→ 分 task（最差 78%）→ 和参照比（Δ）→ partial 不进判定</div>
-    <p class="small" style="margin-top:0">伙伴判定：Δ = X − 93.2%，95% CI 跨 0 = 持平（规则见第二章 P15/P17）。errors&gt;0 先分三类：serve 起不来 / 口径全 0 / infra 坏种子。结果没进 OBS → 看 workflow 尾部 validation（红=地址错）。</p>
-    <div class="gloss"><b>名词解释</b>aggregate = 按 task 汇总的分数；errors = 没跑成的集（不是 0 分）；partial = 没跑满目标 n；校准偏移 = 我们复现 − 官方同口径值（这轮 +1.2pp，按 0）。</div>
+    <p class="small" style="margin-top:8px">官方同 5 task 92.0% 与 +1.2pp 校准偏移见第二章 P17；本页只用同栈参照 93.2% 判定。partial 不进判定。</p>
+    <div class="gloss"><b>名词解释</b>参照行 = 同栈跑的官方 ckpt（尺子）；候选行 = 伙伴结果；partial = 没跑满目标 n；CI = 按 task 分层的 95% 区间。</div>
     <div class="foot"><span>27 收结果</span><span class="dot"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></span></div>
   </section>
 

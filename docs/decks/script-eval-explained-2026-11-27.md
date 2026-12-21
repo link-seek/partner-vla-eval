@@ -282,7 +282,7 @@ status: living
 
 ## 26 开一轮（1.5 分钟）
 
-> 这轮拿 X-VLA 走一遍：5 task × 50ep（Easy），参照已验过，直接跑全量。
+> 先拿参照练手：X-VLA 5 task × 50ep（Easy）。伙伴来了只换权重和 task，流程一样。
 >
 > ① 选 workflow：首次接模型先 `RobotWin Smoke (DB-CogACT)` 验链路；这轮跑 `RobotWin Full (chunked)`。
 >
@@ -296,13 +296,11 @@ status: living
 
 ## 27 收结果（1.5 分钟）
 
-> 真实结果：5 task × 50ep = 250 集，233/250 = 93.2%，errors=0。逐 task：grab_roller 98%、adjust_bottle 98%、place_phone_stand 96%、click_bell 96%、handover_block 78%。
+> 这一页是“伙伴结果怎么填”。参照行已经跑完（P26）：官方 X-VLA 同栈 93.2%（233/250，n=250，errors=0）。候选行写“伙伴 A（待跑）”，逐 task 模板里参照列是真数、候选列留空。
 >
-> 先看 errors（0），再看均值（93.2%），再看分 task——handover_block 78% 是短板，比均值低 15pp；partial 不进判定。
+> 三步读法：先看 errors（0 才算跑成）；再看均值 + 分 task（参照自己 handover_block 78% 是短板）；最后算 Δ = 候选 − 93.2%，CI 下限 ≥0 优于参照、跨 0 持平、上限 <0 低于参照。
 >
-> 再和官方比：官方同 5 task（100 trials）92.0%，这轮 93.2%，+1.2pp 是校准偏移（噪声内按 0）；伙伴判定用同栈参照 93.2%，Δ = X − 93.2，CI 跨 0 = 持平，规则见第二章。
->
-> 四样东西：aggregate（233/250，errors=0）、逐集 json + sqlite、mp4（这轮 video=0，没录）、报告（weight_uri + weight_digest + 版本/机器/种子）。
+> 产物四样：aggregate、逐集 json + sqlite、mp4、报告字段。官方 92.0 与 +1.2pp 校准回第二章 P17，本页只用 93.2 判定；partial 不进判定。
 
 ---
 
