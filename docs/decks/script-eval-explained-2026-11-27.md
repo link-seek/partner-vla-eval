@@ -300,7 +300,7 @@ status: living
 >
 > 三步读法：先看 errors（0 才算跑成）；再看均值 + 分 task（参照自己 handover_block 78% 是短板）；最后算 Δ = 候选 − 93.2%，CI 下限 ≥0 优于参照、跨 0 持平、上限 <0 低于参照。
 >
-> 产物四样：aggregate、逐集 json + sqlite、mp4、报告字段。官方 92.0 与 +1.2pp 校准回第二章 P17，本页只用 93.2 判定；partial 不进判定。
+> 产物四样：aggregate、逐集 json + sqlite、mp4、报告字段。基准不是每轮重跑：考场/镜像/协议/种子不变就一直用 93.2；换 task 集/集数、镜像/协议/种子或参考 ckpt 就重跑参照。partial 不进判定。
 
 ---
 
